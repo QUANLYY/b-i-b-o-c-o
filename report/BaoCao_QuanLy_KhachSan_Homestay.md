@@ -3,7 +3,7 @@
 > **Trường:** Trường Đại học Kinh tế Công nghiệp Long An (DLA) — Khoa Kỹ thuật Công nghệ  
 > **Giảng viên hướng dẫn:** ThS. Ngô Văn Linh  
 > **Nhóm thực hiện (Lớp `24TH`):** Huỳnh Gia Huy (`2452010008`) & Nguyễn Hoàng Phúc (`2452010030`)  
-> **Tài liệu đính kèm:** [Bản Word chuẩn DLA (.docx)](BaoCao_QuanLy_KhachSan_Homestay.docx) | [Bản PDF — 75 trang A4 (.pdf)](BaoCao_QuanLy_KhachSan_Homestay.pdf)
+> **Tài liệu đính kèm:** [Bản Word chuẩn DLA (.docx)](BaoCao_QuanLy_KhachSan_Homestay.docx) | [Bản PDF — 76 trang A4 (.pdf)](BaoCao_QuanLy_KhachSan_Homestay.pdf)
 
 ---
 
@@ -69,6 +69,7 @@
   - Phụ lục A: Danh mục 30 cơ sở Homestay tiêu biểu trên hệ thống LuxStay
   - Phụ lục B: Đặc tả chỉ mục tối ưu CSDL và tiêu chí tổng hợp báo cáo doanh thu
   - Phụ lục C: Danh mục định tuyến (Routes & Endpoints) toàn hệ thống
+- **TÀI LIỆU THAM KHẢO**
 
 ---
 
@@ -1143,3 +1144,32 @@ Bảng PL.3 tổng hợp danh mục các đường dẫn định tuyến (URL Ro
 | GET/POST | /Admin/Homestays | AdminHomestayController | Host, Admin | Quản lý cơ sở lưu trú, hạng phòng, phòng vật lý và tiện nghi |
 | GET/POST | /Admin/Promotions | AdminPromotionController | Admin | Quản lý mã khuyến mãi, mức giảm và giới hạn lượt dùng |
 | GET/POST | /Admin/Users | AdminUserController | Admin | Quản lý tài khoản người dùng và phân quyền vai trò RBAC |
+
+
+# TÀI LIỆU THAM KHẢO
+
+
+**Tiếng Việt**
+
+[1] Nguyễn Văn Ba (2021), Phát triển hệ thống hướng đối tượng với UML 2.0 và C++, Nhà xuất bản Đại học Quốc gia Hà Nội.
+
+[2] Cục Du lịch Quốc gia Việt Nam (2025), Báo cáo thường niên Du lịch Việt Nam và xu hướng chuyển đổi số ngành lưu trú, Nhà xuất bản Văn hóa – Thông tin.
+
+[3] Đặng Văn Đức (2022), Phân tích thiết kế hướng đối tượng bằng UML, Nhà xuất bản Giáo dục Việt Nam.
+
+[4] Phạm Hữu Khang (2024), Lập trình ứng dụng Web với ASP.NET Core và SQL Server, Nhà xuất bản Khoa học và Kỹ thuật.
+
+
+**Tiếng Anh**
+
+[5] Bootstrap Team (2025), Bootstrap 5.3 Official Documentation — Responsive Grid System and UI Components, https://getbootstrap.com/docs/5.3/.
+
+[6] Fowler, M. (2002), Patterns of Enterprise Application Architecture, Addison-Wesley Professional.
+
+[7] Freeman, A. (2024), Pro ASP.NET Core 7 & 8: Develop Cloud-Ready Web Applications Using MVC, Blazor, and Razor Pages (10th Edition), Apress.
+
+[8] Microsoft Learn (2025), ASP.NET Core 8.0 Official Documentation — MVC, Dependency Injection, Middleware and Security, Microsoft Corporation, https://learn.microsoft.com/en-us/aspnet/core/.
+
+[9] Microsoft Learn (2025), Entity Framework Core 8.0 Documentation — Modeling, Migrations, Querying and Transactions, Microsoft Corporation, https://learn.microsoft.com/en-us/ef/core/.
+
+[10] OWASP Foundation (2024), OWASP Top 10 Web Application Security Risks, https://owasp.org/www-project-top-ten/.
