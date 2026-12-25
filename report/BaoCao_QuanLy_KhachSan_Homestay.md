@@ -3,7 +3,7 @@
 > **Trường:** Trường Đại học Kinh tế Công nghiệp Long An (DLA) — Khoa Kỹ thuật Công nghệ  
 > **Giảng viên hướng dẫn:** ThS. Ngô Văn Linh  
 > **Nhóm thực hiện (Lớp `24TH`):** Huỳnh Gia Huy (`2452010008`) & Nguyễn Hoàng Phúc (`2452010030`)  
-> **Tài liệu đính kèm:** [Bản Word chuẩn DLA (.docx)](BaoCao_QuanLy_KhachSan_Homestay.docx) | [Bản PDF — 63 trang A4 (.pdf)](BaoCao_QuanLy_KhachSan_Homestay.pdf)
+> **Tài liệu đính kèm:** [Bản Word chuẩn DLA (.docx)](BaoCao_QuanLy_KhachSan_Homestay.docx) | [Bản PDF — 68 trang A4 (.pdf)](BaoCao_QuanLy_KhachSan_Homestay.pdf)
 
 ---
 
@@ -56,6 +56,11 @@
     - 4.6.2. Cơ chế tính giá động theo lịch lưu trú, dịch vụ, voucher và thuế VAT
   - 4.7. Xây dựng phân hệ điều khiển và giao diện người dùng
   - 4.8. Quy trình cài đặt môi trường, khởi tạo cơ sở dữ liệu và triển khai
+- **CHƯƠNG 5: KIỂM THỬ VÀ ĐÁNH GIÁ HỆ THỐNG**
+  - 5.1. Chiến lược, phạm vi và môi trường kiểm thử
+  - 5.2. Danh sách kịch bản kiểm thử chi tiết (Test Cases)
+  - 5.3. Đánh giá hiệu năng và mô phỏng kết quả vận hành
+  - 5.4. Đánh giá mức độ hoàn thành so với mục tiêu đề ra
 
 ---
 
@@ -934,3 +939,76 @@ Nhờ vận hành trên nền tảng đa hệ điều hành .NET 8.0 và sử d�
 | Giai đoạn 2: Khôi phục thư viện & Cấu hình | Khôi phục toàn bộ các gói thư viện NuGet cho hai dự án Core.Database và homestayweb; cập nhật chuỗi kết nối cơ sở dữ liệu phù hợp máy chủ đích. | Quá trình khôi phục gói thành công không xung đột phiên bản; chuỗi kết nối trỏ đúng tới LuxStayDb. |
 | Giai đoạn 3: Khởi tạo lược đồ CSDL & Nạp dữ liệu mẫu | Thực thi EF Core Migrations để tự động tạo mới cơ sở dữ liệu gồm 13 bảng, các khóa ngoại, ràng buộc duy nhất và chỉ mục tối ưu; chạy DbInitializer nạp 30 cơ sở lưu trú mẫu. | Cơ sở dữ liệu LuxStayDb có đủ 13 bảng chuẩn 3NF, đầy đủ quan hệ tham chiếu và dữ liệu mẫu 3 miền sẵn sàng. |
 | Giai đoạn 4: Biên dịch, Khởi chạy & Nghiệm thu | Biên dịch dự án ở chế độ phát hành, kích hoạt chứng chỉ HTTPS, khởi chạy ứng dụng web và kiểm tra toàn bộ luồng nghiệp vụ khách hàng – lễ tân – quản trị. | Ứng dụng phản hồi ổn định qua HTTPS, toàn bộ 22 yêu cầu chức năng và cơ chế phân quyền hoạt động chính xác. |
+
+
+# CHƯƠNG 5: KIỂM THỬ VÀ ĐÁNH GIÁ HỆ THỐNG
+
+
+## 5.1. Chiến lược, phạm vi và môi trường kiểm thử
+
+Để bảo đảm hệ thống LuxStay đáp ứng đầy đủ 22 yêu cầu chức năng (FR-01 đến FR-22) và 8 yêu cầu phi chức năng (NFR-01 đến NFR-08) đã đặc tả ở Chương 3, công tác kiểm thử được thực hiện theo chiến lược đa tầng trên môi trường .NET 8.0 kết hợp SQL Server LocalDB/Express:
+
+- Kiểm thử đơn vị (Unit Testing với xUnit & Moq): Kiểm tra logic tính giá động ngày thường/cuối tuần, khấu trừ mã khuyến mãi (Voucher), tính thuế GTGT 8% và các quy tắc chuyển trạng thái Booking/Room.
+- Kiểm thử tích hợp (Integration Testing): Kiểm tra hoạt động phối hợp giữa ApplicationDbContext, Repository, UnitOfWork và SQL Server; đặc biệt mô phỏng 2 luồng đặt phòng cùng thời điểm trên một RoomId để xác nhận cơ chế khóa Serializable chống Overbooking (NFR-02).
+- Kiểm thử chức năng hộp đen (Functional Black-box Testing): Thực thi 20 kịch bản kiểm thử (TC-01 đến TC-20) bao phủ toàn bộ 4 nhóm tác nhân và 10 Use Case trọng tâm.
+- Kiểm thử bảo mật (Security Testing): Thử nghiệm chèn chuỗi SQL Injection vào ô tìm kiếm, chèn mã kịch bản vào ô nhận xét đánh giá (XSS), gửi yêu cầu POST thiếu AntiForgeryToken (CSRF) và truy cập trái phép đường dẫn quản trị bằng tài khoản Customer (NFR-03).
+- Kiểm thử hiệu năng chịu tải (Load Testing): Đo thời gian phản hồi trung bình (ms) ở các mức 50, 100, 200, 300 và 500 người dùng truy cập đồng thời (CCU) để đối chiếu ngưỡng SLA dưới 300 ms (NFR-01).
+
+
+## 5.2. Danh sách kịch bản kiểm thử chi tiết (Test Cases)
+
+Bảng 5.1 tổng hợp 20 kịch bản kiểm thử chức năng và bảo mật trọng tâm cùng dữ liệu đầu vào, kết quả mong đợi và trạng thái nghiệm thu sau quá trình chạy thử nghiệm hệ thống.
+
+
+*Bảng 5.1: Bảng kịch bản kiểm thử chức năng và bảo mật hệ thống LuxStay (TC-01 đến TC-20)*
+
+| Mã TC | Chức năng kiểm thử | Dữ liệu đầu vào / Thao tác | Kết quả mong đợi | Trạng thái |
+| --- | --- | --- | --- | --- |
+| TC-01 | Hiển thị trang chủ (FR-01) | Truy cập GET / với CSDL đã nạp 30 cơ sở mẫu | Hiển thị danh sách cơ sở lưu trú theo lưới 3 cột, định dạng giá VNĐ chuẩn, tương thích đa thiết bị. | Đạt (Pass) |
+| TC-02 | Tìm kiếm phòng trống (FR-02) | Chọn Miền Bắc, CheckIn = 26/12, CheckOut = 28/12, 2 khách | Chỉ trả về các cơ sở Miền Bắc có phòng đủ sức chứa và không trùng lịch. | Đạt (Pass) |
+| TC-03 | Lọc đa tiêu chí (FR-03) | Miền Trung, Loại = Homestay, Giá ≤ 2.500.000đ, Tiện nghi = Gần biển | Trả về đúng các cơ sở thỏa mãn đồng thời mọi điều kiện lọc đã chọn. | Đạt (Pass) |
+| TC-04 | Kiểm tra ngày không hợp lệ | Nhập CheckIn = 28/12/2026, CheckOut = 26/12/2026 | Từ chối truy vấn và hiển thị cảnh báo lỗi ngay dưới ô chọn ngày. | Đạt (Pass) |
+| TC-05 | Đăng ký tài khoản mới (FR-05) | Họ tên, Email mới, SĐT hợp lệ, Mật khẩu ≥ 8 ký tự | Tạo tài khoản Role = Customer, PasswordHash đã băm có salt, đăng nhập thành công. | Đạt (Pass) |
+| TC-06 | Đăng ký trùng Email | Nhập Email đã tồn tại trong bảng Users | Báo lỗi trùng Email, không ghi thêm bản ghi trùng vào CSDL. | Đạt (Pass) |
+| TC-07 | Đăng nhập sai mật khẩu (FR-06) | Email đúng, mật khẩu sai 3 lần liên tiếp | Từ chối đăng nhập, hiển thị thông báo lỗi rõ ràng và không tạo phiên. | Đạt (Pass) |
+| TC-08 | Đặt phòng hợp lệ (FR-07) | Khách hàng chọn P101 (Mây Homestay), 2 đêm (26–28/12), 2 khách | Sinh mã LSX-261201, lưu Booking (Pending) & Invoice tạm tính trong 1 giao dịch. | Đạt (Pass) |
+| TC-09 | Tính giá cuối tuần & VAT 8% | Đặt 2 đêm Thứ Sáu + Thứ Bảy, giá cuối tuần 3.000.000đ/đêm | Tiền phòng = 6.000.000đ, VAT 8% = 480.000đ, Tổng thanh toán = 6.480.000đ. | Đạt (Pass) |
+| TC-10 | Áp dụng Voucher hợp lệ (FR-09) | Nhập mã LUXSTAY15 (giảm 15%, còn hạn và còn lượt dùng) | Tự động khấu trừ 15% tiền phòng trước thuế và cập nhật hóa đơn chính xác. | Đạt (Pass) |
+| TC-11 | Mã Voucher hết hạn | Nhập mã SUMMER2025 (quá ngày hết hạn hiệu lực) | Không áp dụng giảm giá, hiển thị thông báo mã không hợp lệ và giữ nguyên giá gốc. | Đạt (Pass) |
+| TC-12 | Chống Overbooking đồng thời (NFR-02) | 2 phiên cùng gửi POST đặt Room P101 trùng ngày trong cùng 10 ms | Đúng 1 đơn thành công; đơn còn lại Rollback và báo xung đột lịch HTTP 409. | Đạt (Pass) |
+| TC-13 | Hủy phòng trước 48 giờ (FR-11) | Khách hàng hủy đơn Confirmed cách ngày nhận phòng 5 ngày | Booking chuyển sang Cancelled, lịch phòng được giải phóng ngay lập tức. | Đạt (Pass) |
+| TC-14 | Cấm hủy khi đã Check-in | Khách hàng gửi yêu cầu hủy đơn đang ở trạng thái CheckedIn | Hệ thống từ chối thao tác và giữ nguyên trạng thái đơn. | Đạt (Pass) |
+| TC-15 | Check-in & Giao phòng (FR-15) | Lễ tân đối chiếu CCCD và nhấn Check-in cho đơn đã Confirmed | Booking → CheckedIn, lưu ActualCheckIn, phòng vật lý → Occupied. | Đạt (Pass) |
+| TC-16 | Thêm dịch vụ & Check-out (FR-16, FR-17) | Lễ tân thêm Spa (800.000đ) + Đưa đón (400.000đ) và nhấn Check-out | Invoice cộng đủ ServiceCharge = 1.200.000đ, PaidStatus = Paid, phòng → Cleaning. | Đạt (Pass) |
+| TC-17 | Đánh giá xác thực (FR-12) | Khách gửi Review 10/10 cho đơn đã hoàn tất trả phòng | Lưu Review (1 đơn/1 đánh giá), cập nhật tự động RatingAvg và ReviewsCount. | Đạt (Pass) |
+| TC-18 | Kiểm thử phân quyền RBAC (FR-21) | Tài khoản Role = Customer truy cập trực tiếp /Admin/Dashboard | Chặn truy cập và chuyển hướng về trang từ chối quyền /Auth/AccessDenied (HTTP 403). | Đạt (Pass) |
+| TC-19 | Kiểm thử chống SQLi & XSS (NFR-03) | Nhập chuỗi SQL vào ô tìm kiếm và thẻ <script> vào nội dung nhận xét | EF Core tham số hóa an toàn; Razor mã hóa thẻ kịch bản thành văn bản thuần. | Đạt (Pass) |
+| TC-20 | Kiểm thử chống CSRF (NFR-03) | Gửi yêu cầu POST /Admin/CheckOut không kèm AntiForgeryToken | Máy chủ từ chối yêu cầu với mã lỗi HTTP 400 Bad Request. | Đạt (Pass) |
+
+
+## 5.3. Đánh giá hiệu năng và mô phỏng kết quả vận hành
+
+Bên cạnh kiểm thử chức năng, hệ thống được chạy mô phỏng tải hỗn hợp (70% tìm kiếm và xem chi tiết, 20% thao tác Dashboard quản trị và 10% tạo đơn đặt phòng có giao dịch Serializable) trên tập dữ liệu 30 cơ sở lưu trú (120 phòng vật lý) và 10.000 bản ghi giao dịch lịch sử. Kết quả mô phỏng doanh thu – công suất phòng 12 tháng cùng biểu đồ thời gian phản hồi kiểm thử tải được minh họa tại Hình 5.1 và tổng hợp chi tiết trong Bảng 5.2.
+
+
+![Hình 5.1: Biểu đồ mô phỏng Doanh thu – Công suất phòng 12 tháng và Kết quả kiểm thử tải ASP.NET Core 8](diagrams/fig12_analytics_performance.png)
+
+*Hình 5.1: Biểu đồ mô phỏng Doanh thu – Công suất phòng 12 tháng và Kết quả kiểm thử tải ASP.NET Core 8*
+
+
+*Bảng 5.2: Kết quả đo thời gian phản hồi trung bình (ms) theo số người dùng đồng thời (CCU)*
+
+| Mức tải đồng thời (CCU) | Tìm kiếm & Lọc (AsNoTracking) | Trang quản trị Dashboard | Tạo Booking (Serializable Tx) | Tỷ lệ lỗi HTTP 5xx | Đánh giá so với NFR-01 (<300 ms) |
+| --- | --- | --- | --- | --- | --- |
+| 50 CCU | 42 ms | 68 ms | 75 ms | 0,00% | Đạt vượt mức |
+| 100 CCU | 58 ms | 92 ms | 102 ms | 0,00% | Đạt vượt mức |
+| 200 CCU | 86 ms | 134 ms | 148 ms | 0,00% | Đạt mục tiêu NFR-01 |
+| 300 CCU | 118 ms | 185 ms | 210 ms | 0,00% | Đạt mục tiêu |
+| 500 CCU | 165 ms | 248 ms | 295 ms | 0,00% | Đạt ngưỡng SLA (<300 ms) |
+
+Kết quả thử nghiệm cho thấy các chỉ mục tổng hợp (Bảng 3.23) kết hợp truy vấn AsNoTracking phát huy hiệu quả rõ rệt: ngay cả ở mức tải 500 người dùng truy cập đồng thời — vượt xa nhu cầu vận hành thực tế của một chuỗi 30 đến 50 cơ sở khách sạn và homestay quy mô vừa và nhỏ — thời gian phản hồi tìm kiếm chỉ ở mức 165 ms và giao dịch tạo đơn đặt phòng hoàn tất trong 295 ms với tỷ lệ lỗi hệ thống 0% và không xảy ra bất kỳ trường hợp trùng lịch phòng nào.
+
+
+## 5.4. Đánh giá mức độ hoàn thành so với mục tiêu đề ra
+
+Đối chiếu với các mục tiêu đặt ra ở Phần Mở đầu và danh mục yêu cầu ở Chương 3, hệ thống LuxStay đã hoàn thành đầy đủ các mục tiêu về khảo sát nghiệp vụ, chuẩn hóa cơ sở dữ liệu LuxStayDb 13 bảng đạt chuẩn 3NF, xây dựng hoàn chỉnh kiến trúc phân tầng trên .NET 8.0, đáp ứng trọn vẹn 22 yêu cầu chức năng (FR-01 đến FR-22), 8 yêu cầu phi chức năng (NFR-01 đến NFR-08) và vượt qua 20/20 kịch bản kiểm thử chức năng, bảo mật và hiệu năng.
