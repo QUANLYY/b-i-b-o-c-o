@@ -4,7 +4,7 @@
 - **Trường:** Trường Đại học Kinh tế Công nghiệp Long An (DLA) – Khoa Công nghệ Thông tin
 - **File Word (`.docx`):** [BaoCao_QuanLy_KhachSan_Homestay.docx](BaoCao_QuanLy_KhachSan_Homestay.docx)
 - **File PDF (`.pdf`):** [BaoCao_QuanLy_KhachSan_Homestay.pdf](BaoCao_QuanLy_KhachSan_Homestay.pdf)
-- **Tiến độ cập nhật:** Đợt 5/12 – Tổng 20 trang A4
+- **Tiến độ cập nhật:** Đợt 6/12 – Tổng 24 trang A4
 
 ---
 
@@ -29,6 +29,10 @@
   - 2.4. Hệ quản trị cơ sở dữ liệu Microsoft SQL Server và chuẩn hóa dữ liệu
   - 2.5. Công nghệ thiết kế giao diện web và khả năng đáp ứng thiết bị
   - 2.6. Nguyên tắc đảm bảo an toàn thông tin cho hệ thống web
+- **CHƯƠNG 3: PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG**
+  - 3.1. Xác định các tác nhân và yêu cầu chức năng
+  - 3.2. Yêu cầu phi chức năng của hệ thống
+  - 3.3. Mô hình hóa chức năng bằng sơ đồ Use Case
 
 ---
 
@@ -230,3 +234,90 @@ Do hệ thống lưu trữ thông tin cá nhân khách hàng (họ tên, số đ
 | 4 | Hệ quản trị CSDL | Microsoft SQL Server | Lưu trữ 13 bảng dữ liệu quan hệ LuxStayDb, chỉ mục và khóa toàn vẹn |
 | 5 | Giao diện người dùng | HTML5, CSS3, Bootstrap 5, JavaScript | Xây dựng giao diện khách hàng và bảng điều khiển quản trị tương thích đa thiết bị |
 | 6 | Quản lý phiên bản & Tài liệu | Git, GitHub, Microsoft Word | Lưu trữ tài liệu, phối hợp làm việc nhóm giữa các thành viên |
+
+
+# CHƯƠNG 3: PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG
+
+
+## 3.1. Xác định các tác nhân và yêu cầu chức năng
+
+Dựa trên kết quả khảo sát ở Chương 1, hệ thống Quản lý Khách sạn và Homestay LuxStay phục vụ 4 nhóm tác nhân (Actors) chính với nhiệm vụ và quyền hạn khác nhau: Khách vãng lai (chưa đăng nhập), Khách hàng (đã có tài khoản), Lễ tân / Chủ cơ sở (nhân sự vận hành trực tiếp) và Quản trị viên hệ thống (quản lý danh mục chung, phân quyền và báo cáo). Toàn bộ 22 yêu cầu chức năng của hệ thống được hệ thống hóa trong Bảng 4.
+
+
+**Bảng 4: Danh mục yêu cầu chức năng của hệ thống LuxStay (FR-01 đến FR-22)**
+
+| Mã YC | Nhóm chức năng | Tác nhân | Mô tả chi tiết chức năng |
+| --- | --- | --- | --- |
+| FR-01 | Tra cứu & Tìm kiếm | Khách vãng lai | Xem trang chủ, danh sách cơ sở Khách sạn và Homestay nổi bật theo 3 khu vực Bắc – Trung – Nam. |
+| FR-02 | Tra cứu & Tìm kiếm | Khách vãng lai | Tìm kiếm phòng còn trống theo khu vực, ngày nhận phòng, ngày trả phòng và số lượng khách. |
+| FR-03 | Tra cứu & Tìm kiếm | Khách vãng lai | Lọc danh sách theo loại hình (Khách sạn, Homestay, Villa), khoảng giá, điểm đánh giá và tiện nghi đi kèm. |
+| FR-04 | Tra cứu & Tìm kiếm | Khách vãng lai | Xem trang chi tiết cơ sở lưu trú gồm hình ảnh, mô tả, tiện nghi, danh sách hạng phòng còn trống và đánh giá. |
+| FR-05 | Tài khoản | Khách vãng lai | Đăng ký tài khoản khách hàng mới với kiểm tra trùng địa chỉ Email và ràng buộc độ dài mật khẩu. |
+| FR-06 | Tài khoản | Tất cả tác nhân | Đăng nhập, đăng xuất, đổi mật khẩu và cập nhật thông tin cá nhân (họ tên, số điện thoại, CCCD). |
+| FR-07 | Đặt phòng trực tuyến | Khách hàng | Chọn hạng phòng/số phòng, ngày lưu trú và tạo đơn đặt phòng mới sau khi hệ thống xác nhận không trùng lịch. |
+| FR-08 | Đặt phòng trực tuyến | Khách hàng | Chọn kèm dịch vụ bổ sung khi đặt phòng (đưa đón sân bay, ăn sáng, spa, tiệc BBQ). |
+| FR-09 | Đặt phòng trực tuyến | Khách hàng | Áp dụng mã khuyến mãi (Voucher) còn hạn sử dụng để khấu trừ tự động vào tổng tiền. |
+| FR-10 | Đặt phòng trực tuyến | Khách hàng | Xem danh sách lịch sử đặt phòng cá nhân, tra cứu mã đặt phòng và xem chi tiết hóa đơn. |
+| FR-11 | Đặt phòng trực tuyến | Khách hàng | Gửi yêu cầu hủy đặt phòng trước thời điểm nhận phòng theo chính sách hủy và giải phóng lịch trống. |
+| FR-12 | Đánh giá | Khách hàng | Chấm điểm (thang 1–10) và viết nhận xét cho cơ sở lưu trú sau khi đơn đã hoàn tất trả phòng. |
+| FR-13 | Nghiệp vụ Lễ tân | Lễ tân / Chủ cơ sở | Xem sơ đồ trạng thái phòng trực quan (Room Rack) gồm các trạng thái Sẵn sàng, Đã giữ chỗ, Đang ở, Đang dọn, Bảo trì. |
+| FR-14 | Nghiệp vụ Lễ tân | Lễ tân / Chủ cơ sở | Tiếp nhận đơn đặt phòng mới, kiểm tra tiền đặt cọc và chuyển trạng thái đơn sang Đã xác nhận. |
+| FR-15 | Nghiệp vụ Lễ tân | Lễ tân / Chủ cơ sở | Thực hiện nhận phòng (Check-in): đối chiếu giấy tờ tùy thân, bàn giao phòng và chuyển phòng sang Đang ở. |
+| FR-16 | Nghiệp vụ Lễ tân | Lễ tân / Chủ cơ sở | Ghi nhận các dịch vụ phát sinh thêm trong thời gian khách lưu trú (minibar, giặt ủi, thuê xe, phụ thu). |
+| FR-17 | Nghiệp vụ Lễ tân | Lễ tân / Chủ cơ sở | Thực hiện trả phòng (Check-out): chốt hóa đơn tổng hợp, xác nhận thanh toán và chuyển phòng sang Đang dọn. |
+| FR-18 | Nghiệp vụ Lễ tân | Lễ tân / Chủ cơ sở | Cập nhật phòng đã dọn sạch về trạng thái Sẵn sàng hoặc khóa phòng chuyển sang Bảo trì khi có sự cố. |
+| FR-19 | Quản trị danh mục | Quản trị viên | Quản lý (thêm, sửa, tạm ẩn) danh mục Khu vực, Cơ sở lưu trú, Tiện nghi, Hạng phòng và Số phòng. |
+| FR-20 | Quản trị danh mục | Quản trị viên | Quản lý danh mục Dịch vụ bổ sung, bảng giá ngày thường/cuối tuần và chương trình Khuyến mãi. |
+| FR-21 | Quản trị hệ thống | Quản trị viên | Quản lý tài khoản người dùng, phân quyền vai trò (Admin, Host, Staff, Customer) và khóa tài khoản vi phạm. |
+| FR-22 | Thống kê báo cáo | Quản trị viên | Xem bảng điều khiển tổng hợp doanh thu theo tháng/khu vực, tỷ lệ lấp đầy phòng và chất lượng đánh giá. |
+
+Để tránh chồng chéo quyền hạn khi vận hành thực tế giữa các bộ phận, Bảng 5 quy định rõ ma trận phân quyền truy cập cho 4 nhóm tác nhân trên các phân hệ chính của hệ thống.
+
+
+**Bảng 5: Ma trận phân quyền chức năng theo vai trò người dùng (RBAC)**
+
+| Nhóm chức năng / Phân hệ | Khách vãng lai | Khách hàng | Lễ tân / Chủ cơ sở | Quản trị viên |
+| --- | --- | --- | --- | --- |
+| Xem danh sách, tìm kiếm & lọc phòng trống | Có | Có | Có | Có |
+| Đăng ký, đăng nhập & cập nhật hồ sơ cá nhân | Đăng ký / ĐN | Có | Có | Có |
+| Đặt phòng trực tuyến, áp dụng Voucher & hủy đơn | Không | Có (đơn cá nhân) | Tạo hộ tại quầy | Toàn quyền |
+| Gửi đánh giá sao sau khi hoàn tất lưu trú | Không | Có (đơn đã ở) | Chỉ xem | Kiểm duyệt / Ẩn |
+| Xem Room Rack, Check-in, Check-out & Dịch vụ | Không | Không | Có | Toàn quyền |
+| Quản lý cơ sở, hạng phòng, số phòng & bảng giá | Không | Không | Cơ sở phụ trách | Toàn hệ thống |
+| Quản lý khuyến mãi, phân quyền người dùng & báo cáo | Không | Không | Xem báo cáo cơ sở | Toàn quyền |
+
+
+## 3.2. Yêu cầu phi chức năng của hệ thống
+
+Song song với các yêu cầu chức năng, chất lượng vận hành của hệ thống được ràng buộc bởi 8 yêu cầu phi chức năng trình bày trong Bảng 6 nhằm bảo đảm tính ổn định, an toàn dữ liệu và thuận tiện khi sử dụng.
+
+
+**Bảng 6: Danh mục yêu cầu phi chức năng của hệ thống (NFR-01 đến NFR-08)**
+
+| Mã YC | Nhóm yêu cầu | Nội dung yêu cầu cụ thể |
+| --- | --- | --- |
+| NFR-01 | Hiệu năng phản hồi | Thời gian tải trang danh sách và kết quả tìm kiếm phòng trống trung bình dưới 300ms ở điều kiện truy cập bình thường. |
+| NFR-02 | Tính nhất quán lịch phòng | Đảm bảo không xảy ra tình trạng đặt trùng một phòng trong cùng khoảng ngày khi có nhiều yêu cầu đồng thời. |
+| NFR-03 | An toàn xác thực | Mật khẩu lưu dạng băm có salt; phiên đăng nhập thiết lập thời hạn hợp lý và kiểm tra phân quyền trên mọi đường dẫn quản trị. |
+| NFR-04 | Bảo toàn dữ liệu lịch sử | Không xóa cứng các cơ sở hoặc phòng đã từng phát sinh giao dịch đặt phòng; sử dụng cờ trạng thái tạm ẩn để giữ nguyên dữ liệu kế toán. |
+| NFR-05 | Tương thích giao diện | Giao diện hiển thị rõ ràng trên các trình duyệt thông dụng (Chrome, Edge, Safari, Firefox) và tự động co giãn trên màn hình điện thoại. |
+| NFR-06 | Tính dễ sử dụng | Ngôn ngữ tiếng Việt rõ ràng, quy trình đặt phòng gọn trong 3 bước, hiển thị cảnh báo hợp lệ ngay tại ô nhập liệu bị sai. |
+| NFR-07 | Khả năng bảo trì & Mở rộng | Phân tách rõ tầng giao diện, tầng nghiệp vụ và tầng cơ sở dữ liệu để thuận tiện mở rộng thêm ứng dụng di động về sau. |
+| NFR-08 | Khả năng sao lưu | Cơ sở dữ liệu SQL Server cho phép sao lưu định kỳ và khôi phục nhanh khi gặp sự cố phần cứng. |
+
+
+## 3.3. Mô hình hóa chức năng bằng sơ đồ Use Case
+
+Hình 2 trình bày sơ đồ Use Case tổng quát mô tả mối quan hệ giữa 4 nhóm tác nhân với 14 nhóm chức năng chính của hệ thống LuxStay. Tác nhân Khách hàng kế thừa toàn bộ khả năng tra cứu và lọc phòng của Khách vãng lai, đồng thời thực hiện các chức năng giao dịch như đặt phòng, thanh toán, hủy đơn và đánh giá. Về phía quản lý, Lễ tân / Chủ cơ sở đảm nhiệm vận hành hằng ngày, còn Quản trị viên quản lý danh mục chung, tài khoản và báo cáo.
+
+
+![Hình 2: Sơ đồ Use Case tổng quát hệ thống Quản lý Khách sạn và Homestay LuxStay](diagrams/fig02_usecase_overview.png)
+
+*Hình 2: Sơ đồ Use Case tổng quát hệ thống Quản lý Khách sạn và Homestay LuxStay*
+
+Do nghiệp vụ đặt phòng và thanh toán có nhiều ràng buộc chặt chẽ nhất, Hình 3 phân rã chi tiết phân hệ này để thể hiện rõ các quan hệ bắt buộc (include) và mở rộng tùy chọn (extend). Mỗi khi khách hàng đặt phòng trực tuyến, hệ thống luôn phải thực hiện hai bước bắt buộc là kiểm tra phòng trống và tính tổng tiền kèm thuế VAT; riêng bước nhập mã khuyến mãi chỉ kích hoạt khi khách có Voucher.
+
+
+![Hình 3: Sơ đồ Use Case chi tiết phân hệ Đặt phòng, Lưu trú và Thanh toán](diagrams/fig03_usecase_booking.png)
+
+*Hình 3: Sơ đồ Use Case chi tiết phân hệ Đặt phòng, Lưu trú và Thanh toán*

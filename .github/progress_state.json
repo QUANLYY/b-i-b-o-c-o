@@ -1,7 +1,7 @@
 {
-  "current_step": 5,
+  "current_step": 6,
   "total_steps": 11,
-  "current_pages": 20,
+  "current_pages": 24,
   "completed": false,
-  "last_message": "Hoàn thiện Chương 2 - Cơ sở lý thuyết và công nghệ sử dụng (trang 17-20)"
+  "last_message": "Cập nhật Chương 3 - Yêu cầu chức năng, phân quyền RBAC và sơ đồ Use Case (trang 21-24)"
 }
