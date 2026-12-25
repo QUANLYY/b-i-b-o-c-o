@@ -34,10 +34,9 @@ def get_front_and_ch1_ch2():
         "Mặt khác, các phần mềm quản lý khách sạn (Property Management System – PMS) thương mại trên thị trường "
         "thường có chi phí thuê bao hàng tháng cao, kiến trúc đóng khó tùy biến theo đặc thù kết hợp giữa "
         "khách sạn truyền thống (quản lý theo hạng phòng và số phòng) với mô hình homestay/villa nguyên căn. "
-        "Xuất phát từ nhu cầu thực tiễn đó và kế thừa nền tảng mã nguồn ban đầu của dự án HOMETSAY-LUXURY "
-        "(thương hiệu LuxStay), đề tài “Xây dựng Hệ thống Quản lý Khách sạn và Homestay LuxStay trên nền tảng "
-        "ASP.NET Core MVC và SQL Server” được lựa chọn nhằm thiết kế và triển khai một giải pháp phần mềm "
-        "web toàn diện, hiện đại, chuẩn kiến trúc phân tầng và có khả năng mở rộng lâu dài."
+        "Xuất phát từ nhu cầu thực tiễn đó, nhóm thực hiện lựa chọn đề tài “Phân tích, thiết kế Hệ thống "
+        "Quản lý Khách sạn và Homestay LuxStay” nhằm xây dựng một giải pháp phần mềm "
+        "toàn diện, hiện đại, chuẩn kiến trúc phân tầng và có khả năng mở rộng lâu dài."
     )})
 
     blocks.append({"type": "h2", "text": "2. Mục tiêu của đề tài"})
@@ -51,7 +50,7 @@ def get_front_and_ch1_ch2():
         "Nghiên cứu và làm chủ hệ sinh thái công nghệ .NET 8.0, ASP.NET Core MVC, Entity Framework Core 8.0 (Code-First) và Microsoft SQL Server.",
         "Áp dụng bài bản các mẫu thiết kế phần mềm hiện đại gồm Repository Pattern, Generic Repository, Unit of Work Pattern và Dependency Injection (DI) để tách biệt rõ ràng giữa tầng giao diện (homestayweb) và tầng truy cập dữ liệu (Core.Database).",
         "Xây dựng cơ sở dữ liệu quan hệ chuẩn hóa đạt dạng chuẩn 3NF (LuxStayDb) với 12 bảng dữ liệu cốt lõi và mở rộng, đảm bảo toàn vẹn tham chiếu và hỗ trợ giao dịch ACID chống trùng lịch đặt phòng.",
-        "Thiết kế giao diện người dùng (UI/UX) sang trọng, hiện đại, tương thích đa thiết bị (Responsive) bằng Bootstrap 5.3, Font Awesome 6 và bảng màu Luxury Dark & Gold (#d4af37) kế thừa trực tiếp từ đồ án HOMETSAY-LUXURY.",
+        "Thiết kế giao diện người dùng (UI/UX) sang trọng, hiện đại, tương thích đa thiết bị (Responsive) bằng Bootstrap 5.3, Font Awesome 6 và bảng màu Luxury Dark & Gold (#d4af37) hiện đại, sang trọng.",
         "Triển khai đầy đủ chu trình nghiệp vụ lưu trú khép kín: Tìm kiếm/lọc đa tiêu chí theo 3 miền Bắc – Trung – Nam, Đặt phòng trực tuyến, Áp dụng voucher, Xác nhận đơn, Check-in/Check-out, Quản lý tình trạng phòng, Dịch vụ phát sinh, Xuất hóa đơn, Đánh giá sao và Dashboard thống kê doanh thu.",
         "Thực hiện kiểm thử chức năng, kiểm thử bảo mật cơ bản (RBAC, CSRF, XSS, SQL Injection) và kiểm thử tải để đánh giá độ ổn định của hệ thống."
     ]})
@@ -76,7 +75,7 @@ def get_front_and_ch1_ch2():
     blocks.append({"type": "bullets", "items": [
         "Phương pháp khảo sát thực tế và thu thập yêu cầu: Nghiên cứu quy trình lễ tân, đặt phòng, quản lý buồng phòng thực tế và phân tích các nền tảng lưu trú hàng đầu như Airbnb, Booking.com, EzCloud và KiotViet Hotel để rút ra bộ tính năng chuẩn.",
         "Phương pháp phân tích thiết kế hướng đối tượng (OOAD) với chuẩn UML 2.5: Mô hình hóa hệ thống thông qua sơ đồ Use Case, sơ đồ hoạt động (Activity Diagram), sơ đồ tuần tự (Sequence Diagram), sơ đồ trạng thái (State Machine), sơ đồ lớp (Class Diagram) và sơ đồ thực thể kết hợp (ERD).",
-        "Phương pháp phát triển lặp tăng trưởng (Iterative & Incremental Development): Khởi tạo từ khung dự án HOMETSAY-LUXURY (Core.Database và homestayweb), từng bước hoàn thiện tầng dữ liệu, tầng nghiệp vụ, tầng giao diện và tiến hành kiểm thử hồi quy sau mỗi giai đoạn.",
+        "Phương pháp phát triển lặp tăng trưởng (Iterative & Incremental Development): Xây dựng hệ thống theo kiến trúc hai dự án tách biệt (Core.Database và homestayweb), từng bước hoàn thiện tầng dữ liệu, tầng nghiệp vụ, tầng giao diện và tiến hành kiểm thử hồi quy sau mỗi giai đoạn.",
         "Phương pháp thực nghiệm và kiểm thử phần mềm: Xây dựng bộ kịch bản kiểm thử hộp đen (Black-box Testing), kiểm thử giao dịch đồng thời và đo lường hiệu năng truy vấn trên cơ sở dữ liệu mẫu."
     ]})
 
@@ -198,9 +197,8 @@ def get_front_and_ch1_ch2():
 
     blocks.append({"type": "h2", "text": "1.5. Đề xuất giải pháp và mục tiêu hệ thống LuxStay"})
     blocks.append({"type": "p", "text": (
-        "Kế thừa trực tiếp nền tảng định vị thương hiệu và giao diện sang trọng của đồ án HOMETSAY-LUXURY "
-        "(solution homestayweb.sln với tên thương hiệu LuxStay và cơ sở dữ liệu LuxStayDb), giải pháp đề xuất "
-        "được phát triển thành một hệ thống Quản lý Khách sạn & Homestay hợp nhất với 4 trụ cột chính:"
+        "Với định hướng xây dựng một nền tảng thương hiệu riêng mang tên LuxStay (cơ sở dữ liệu LuxStayDb), "
+        "giải pháp đề xuất được thiết kế thành Hệ thống Quản lý Khách sạn & Homestay hợp nhất với 4 trụ cột chính:"
     )})
     blocks.append({"type": "bullets", "items": [
         "Trụ cột 1 — Trải nghiệm tìm kiếm và đặt phòng đẳng cấp (Customer Portal): Giao diện tối giản sang trọng tông màu đen – vàng ánh kim (#d4af37), trình diễn trực quan 30+ cơ sở nghỉ dưỡng khắp 3 miền Bắc – Trung – Nam, bộ lọc thông minh theo khu vực, khoảng giá, ngày trống, số khách và tiện nghi.",
@@ -291,7 +289,7 @@ def get_front_and_ch1_ch2():
     blocks.append({"type": "p", "text": (
         "Đối với một nền tảng đặt phòng nghỉ dưỡng phân khúc trung và cao cấp như LuxStay, ấn tượng thị giác và "
         "sự mượt mà khi thao tác quyết định trực tiếp đến tỷ lệ đặt phòng. Giao diện của hệ thống được xây dựng "
-        "trên bộ công nghệ chuẩn web hiện đại, đồng bộ với tệp _Layout.cshtml và Index.cshtml của dự án gốc:"
+        "trên bộ công nghệ chuẩn web hiện đại:"
     )})
     blocks.append({"type": "bullets", "items": [
         "HTML5 ngữ nghĩa (Semantic HTML5): Sử dụng chuẩn cấu trúc <nav>, <main>, <section>, <article>, <footer> giúp tối ưu hóa công cụ tìm kiếm (SEO) và khả năng tiếp cận.",

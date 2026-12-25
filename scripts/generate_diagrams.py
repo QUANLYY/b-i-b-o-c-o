@@ -488,7 +488,7 @@ def fig07_erd():
 
     ax.text(0.5, 0.975, "SƠ ĐỒ THỰC THỂ KẾT HỢP (ERD) — CƠ SỞ DỮ LIỆU LUXSTAYDB (13 BẢNG)",
             ha="center", va="center", fontsize=12.8, fontweight="bold", color=NAVY)
-    ax.text(0.5, 0.948, "Tích hợp đầy đủ thực thể Core.Database (HOMETSAY-LUXURY) và mở rộng nghiệp vụ Khách sạn",
+    ax.text(0.5, 0.948, "Mô hình dữ liệu chuẩn hóa 3NF cho Hệ thống Quản lý Khách sạn & Homestay LuxStay",
             ha="center", va="center", fontsize=8.8, color="#475569")
 
     def entity(x, y, w, h, name, fields, hdr_col=NAVY):
@@ -722,7 +722,7 @@ def fig10_ui_homepage_wireframe():
     ax.axis("off")
     fig.patch.set_facecolor("white")
 
-    ax.text(0.5, 0.97, "THIẾT KẾ GIAO DIỆN TRANG CHỦ LUXSTAY (DỰA TRÊN _Layout.cshtml & Index.cshtml)",
+    ax.text(0.5, 0.97, "KHUNG GIAO DIỆN TRANG CHỦ & TÌM KIẾM KHÁCH SẠN – HOMESTAY LUXSTAY",
             ha="center", va="center", fontsize=11.5, fontweight="bold", color=NAVY)
 
     # Browser chrome

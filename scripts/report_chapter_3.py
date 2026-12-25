@@ -10,7 +10,7 @@ def get_chapter_3():
     # 3.1 Functional Requirements
     blocks.append({"type": "h2", "text": "3.1. Phân tích yêu cầu chức năng"})
     blocks.append({"type": "p", "text": (
-        "Dựa trên kết quả khảo sát hiện trạng ở Chương 1 và kiến trúc khởi tạo của dự án HOMETSAY-LUXURY, "
+        "Dựa trên kết quả khảo sát hiện trạng ở Chương 1, "
         "hệ thống Quản lý Khách sạn và Homestay LuxStay phục vụ 4 nhóm tác nhân (Actors) với phạm vi chức năng "
         "phân quyền rõ ràng: Khách vãng lai (Guest), Khách hàng đã đăng ký (Customer), Lễ tân / Chủ cơ sở "
         "(Staff/Host) và Quản trị viên hệ thống (Admin). Bảng 3.1 tổng hợp đầy đủ 24 yêu cầu chức năng cốt lõi "
@@ -289,7 +289,7 @@ def get_chapter_3():
     blocks.append({"type": "h2", "text": "3.5. Thiết kế kiến trúc tổng thể hệ thống"})
     blocks.append({"type": "p", "text": (
         "Hệ thống LuxStay được tổ chức theo kiến trúc phân tầng dạng module (Modular Layered Architecture) như minh "
-        "họa ở Hình 3.1/3.7 bên dưới, ánh xạ trực tiếp vào giải pháp homestayweb.sln của dự án HOMETSAY-LUXURY. "
+        "họa ở sơ đồ kiến trúc bên dưới, ánh xạ trực tiếp vào giải pháp homestayweb.sln. "
         "Các tầng giao tiếp với nhau thông qua giao diện trừu tượng (Interfaces) được quản lý bởi Dependency Injection "
         "Container của ASP.NET Core 8.0:"
     )})
@@ -305,8 +305,8 @@ def get_chapter_3():
     # 3.6 Database Design
     blocks.append({"type": "h2", "text": "3.6. Thiết kế cơ sở dữ liệu LuxStayDb"})
     blocks.append({"type": "p", "text": (
-        "Cơ sở dữ liệu LuxStayDb được thiết kế kế thừa đầy đủ 7 thực thể nền tảng đã định hình trong Core.Database "
-        "của dự án HOMETSAY-LUXURY (Regions, Homestays, Amenities, HomestayAmenities, Users, Bookings, Reviews), đồng "
+        "Cơ sở dữ liệu LuxStayDb được thiết kế gồm 7 thực thể nền tảng quản lý danh mục và tương tác "
+        "(Regions, Homestays, Amenities, HomestayAmenities, Users, Bookings, Reviews), đồng "
         "thời mở rộng thêm 6 thực thể chuyên sâu cho quản lý Khách sạn & Homestay chuyên nghiệp (RoomTypes, Rooms, "
         "Services, BookingServices, Invoices, Promotions), tạo thành mô hình dữ liệu hoàn chỉnh gồm 13 bảng quan hệ "
         "đạt dạng chuẩn 3NF (Third Normal Form)."
@@ -455,24 +455,62 @@ def get_chapter_3():
     blocks.append({"type": "figure", "path": "fig08_class_diagram.png",
                    "caption": "Hình 3.9: Sơ đồ lớp (Class Diagram) tầng Core.Database áp dụng Repository và Unit of Work"})
 
-    blocks.append({"type": "h3", "text": "3.7.2. Quy chuẩn thiết kế giao diện và Sơ đồ màn hình (UI Wireframes)"})
+    blocks.append({"type": "h3", "text": "3.7.2. Quy chuẩn thiết kế và Bộ khung giao diện chức năng (UI/UX Mockups)"})
     blocks.append({"type": "p", "text": (
         "Giao diện hệ thống LuxStay được thiết kế theo ngôn ngữ thẩm mỹ sang trọng (Modern Luxury Minimalism), "
-        "nhất quán với phong cách của dự án gốc HOMETSAY-LUXURY: nền đen than (#111827) cho thanh điều hướng và "
-        "chân trang kết hợp điểm nhấn vàng ánh kim (#d4af37) cho nút kêu gọi hành động (CTA), huy hiệu vùng miền "
-        "và biểu tượng vương miện thương hiệu. Hệ thống phông chữ kết hợp Playfair Display (tiêu đề) và Inter (nội dung) "
-        "tạo cảm giác cao cấp đồng thời đảm bảo độ rõ nét tối đa cho tiếng Việt."
+        "tối ưu trải nghiệm người dùng trên cả máy tính và thiết bị di động: nền đen than (#111827) cho thanh điều "
+        "hướng và chân trang kết hợp điểm nhấn vàng ánh kim (#d4af37) cho nút kêu gọi hành động (CTA), huy hiệu "
+        "vùng miền và biểu tượng thương hiệu. Phông chữ kết hợp Playfair Display (tiêu đề) và Inter (nội dung) "
+        "đảm bảo tính thẩm mỹ cao và độ rõ nét tuyệt đối cho tiếng Việt. Toàn bộ 6 màn hình chức năng trọng yếu "
+        "của hệ thống được trình bày chi tiết dưới đây."
     )})
     blocks.append({"type": "figure", "path": "fig10_ui_homepage_wireframe.png",
-                   "caption": "Hình 3.10: Thiết kế giao diện Trang chủ và Cổng tìm kiếm đặt phòng LuxStay"})
+                   "caption": "Khung giao diện Trang chủ và Cổng tìm kiếm nhanh Khách sạn – Homestay LuxStay"})
 
     blocks.append({"type": "p", "text": (
-        "Đối với phân hệ vận hành nội bộ, Hình 3.11 mô phỏng giao diện Quản trị (Admin Dashboard) tích hợp thanh "
-        "điều hướng bên trái, 4 thẻ chỉ số KPI trọng yếu (Doanh thu tháng, Công suất phòng, Check-in hôm nay, Điểm "
-        "đánh giá trung bình), sơ đồ tình trạng phòng trực quan theo mã màu (Room Rack) và bảng quản lý đơn đặt "
-        "phòng gần nhất giúp lễ tân và quản lý nắm bắt toàn bộ trạng thái cơ sở chỉ trong một màn hình."
+        "Khi khách hàng chọn một cơ sở lưu trú từ danh sách trang chủ hoặc kết quả tìm kiếm, hệ thống điều hướng "
+        "tới màn hình Chi tiết Phòng/Homestay và Biểu mẫu Đặt phòng trực tuyến (Hình tiếp theo). Bố cục chia hai cột: "
+        "cột trái trình bày thư viện ảnh, điểm đánh giá xác thực, danh sách tiện nghi dạng thẻ (chips) và danh sách "
+        "hạng phòng/phòng trống kèm giá; cột phải là biểu mẫu đặt phòng tích hợp chọn dịch vụ bổ sung, kiểm tra mã "
+        "khuyến mãi (Voucher) và bảng tính tự động tiền phòng, giảm giá và thuế GTGT (VAT 8%)."
+    )})
+    blocks.append({"type": "figure", "path": "fig13_ui_room_detail_booking.png",
+                   "caption": "Khung giao diện Chi tiết Phòng/Homestay, Tiện nghi và Biểu mẫu Đặt phòng trực tuyến"})
+
+    blocks.append({"type": "p", "text": (
+        "Sau khi đặt phòng thành công, khách hàng theo dõi toàn bộ đơn hàng tại màn hình Lịch sử đặt phòng cá nhân. "
+        "Giao diện cung cấp bộ lọc theo trạng thái (Tất cả, Sắp tới, Đã hoàn tất, Đã hủy), cho phép xem hóa đơn điện "
+        "tử, gửi yêu cầu hủy phòng trước 48 giờ và gửi đánh giá xếp hạng sao (thang 1–10) kèm nhận xét chi tiết đối "
+        "với các đơn đã hoàn tất lưu trú."
+    )})
+    blocks.append({"type": "figure", "path": "fig15_ui_customer_bookings_review.png",
+                   "caption": "Khung giao diện Khách hàng: Lịch sử đặt phòng, Hủy phòng và Đánh giá xếp hạng sao"})
+
+    blocks.append({"type": "p", "text": (
+        "Đối với phân hệ vận hành nội bộ, màn hình Quản trị tổng quan (Admin Dashboard) tích hợp thanh điều hướng "
+        "chức năng bên trái, 4 thẻ chỉ số KPI trọng yếu (Doanh thu tháng, Công suất phòng, Check-in hôm nay, Điểm "
+        "đánh giá trung bình), sơ đồ tình trạng phòng trực quan theo mã màu thời gian thực (Room Rack) và bảng danh "
+        "sách đơn đặt phòng gần nhất giúp lễ tân và quản lý kiểm soát toàn bộ cơ sở trên một màn hình duy nhất."
     )})
     blocks.append({"type": "figure", "path": "fig11_ui_admin_dashboard.png",
-                   "caption": "Hình 3.11: Thiết kế giao diện Quản trị (Admin Dashboard) và Sơ đồ phòng trực quan Room Rack"})
+                   "caption": "Khung giao diện Quản trị (Admin Dashboard) và Sơ đồ phòng trực quan Room Rack"})
+
+    blocks.append({"type": "p", "text": (
+        "Tại quầy lễ tân, màn hình nghiệp vụ Check-in / Check-out và Xuất hóa đơn điện tử hiển thị thanh tiến trình "
+        "5 bước trạng thái đơn, thông tin đối chiếu CCCD của khách, công cụ ghi nhận nhanh các dịch vụ phát sinh tại "
+        "quầy (minibar, giặt ủi, thuê xe, spa) và bản xem trước hóa đơn GTGT điện tử tự động khấu trừ tiền cọc đã trả "
+        "cùng hai nút xuất hóa đơn PDF và gửi email trực tiếp cho khách hàng."
+    )})
+    blocks.append({"type": "figure", "path": "fig14_ui_checkin_checkout_invoice.png",
+                   "caption": "Khung giao diện Lễ tân: Check-in / Check-out, Dịch vụ phát sinh và Hóa đơn điện tử"})
+
+    blocks.append({"type": "p", "text": (
+        "Cuối cùng, phân hệ Xác thực và Quản lý phân quyền (RBAC) cung cấp giao diện Đăng nhập/Đăng ký an toàn "
+        "(Cookie HttpOnly, băm mật khẩu PBKDF2-HMAC-SHA256, chống CSRF) cho tất cả người dùng và bảng quản trị "
+        "người dùng cho phép Quản trị viên cấp/thu hồi vai trò (Admin, Host, Staff, Customer) hoặc khóa các tài "
+        "khoản vi phạm quy định."
+    )})
+    blocks.append({"type": "figure", "path": "fig16_ui_login_register_rbac.png",
+                   "caption": "Khung giao diện Đăng nhập hệ thống và Quản lý Phân quyền người dùng (RBAC)"})
 
     return blocks

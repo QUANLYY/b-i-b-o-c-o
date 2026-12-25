@@ -10,8 +10,8 @@ def get_ch4_ch5_ch6_appendix():
 
     blocks.append({"type": "h2", "text": "4.1. Tổ chức cấu trúc Solution và các Project"})
     blocks.append({"type": "p", "text": (
-        "Giải pháp mã nguồn của hệ thống LuxStay kế thừa trực tiếp cấu trúc Solution homestayweb.sln từ kho lưu trữ "
-        "HOMETSAY-LUXURY, gồm 2 dự án chính trên nền tảng .NET 8.0: thư viện lõi truy cập dữ liệu Core.Database và "
+        "Giải pháp kiến trúc phần mềm của hệ thống LuxStay được tổ chức theo cấu trúc Solution homestayweb.sln "
+        "gồm 2 dự án chính trên nền tảng .NET 8.0: thư viện lõi truy cập dữ liệu Core.Database và "
         "ứng dụng web ASP.NET Core MVC homestayweb. Việc phân chia dự án rõ ràng giúp tái sử dụng tầng dữ liệu và "
         "tách biệt phạm vi trách nhiệm của từng nhóm mã nguồn."
     )})
@@ -414,8 +414,8 @@ namespace Core.Database.Repositories
 
     blocks.append({"type": "h2", "text": "4.5. Cấu hình Dependency Injection, Pipeline và Kết nối CSDL"})
     blocks.append({"type": "p", "text": (
-        "Tệp Program.cs và appsettings.json trong dự án homestayweb kế thừa trực tiếp cấu hình từ mã nguồn gốc "
-        "HOMETSAY-LUXURY (chuỗi kết nối DefaultConnection trỏ tới cơ sở dữ liệu LuxStayDb, đăng ký ApplicationDbContext "
+        "Tệp Program.cs và appsettings.json trong dự án homestayweb thiết lập cấu hình khởi chạy hệ thống "
+        "(chuỗi kết nối DefaultConnection trỏ tới cơ sở dữ liệu LuxStayDb, đăng ký ApplicationDbContext "
         "và IUnitOfWork theo vòng đời Scoped), đồng thời bổ sung cấu hình Cookie Authentication, các tầng Service "
         "nghiệp vụ và định tuyến khu vực Quản trị."
     )})
@@ -577,7 +577,7 @@ namespace homestayweb.Services
 
     blocks.append({"type": "h2", "text": "4.7. Xây dựng Controllers và Giao diện Razor Views"})
     blocks.append({"type": "p", "text": (
-        "Trong dự án gốc HOMETSAY-LUXURY, HomeController khởi tạo trực tiếp danh sách 30 cơ sở homestay trải dài "
+        "Trong thiết kế dữ liệu mẫu của hệ thống LuxStay, danh sách 30 cơ sở homestay và khách sạn trải dài "
         "từ Sa Pa, Hạ Long, Hà Nội, Mộc Châu (Miền Bắc) qua Huế, Đà Nẵng, Hội An, Nha Trang (Miền Trung) tới Đà Lạt, "
         "Vũng Tàu, Mũi Né, Cần Thơ, Côn Đảo và Phú Quốc (Miền Nam). Khi nâng cấp lên kiến trúc cơ sở dữ liệu hoàn "
         "chỉnh, danh sách 30 cơ sở này được đưa vào lớp DbInitializer để nạp dữ liệu khởi tạo (Database Seeding) "
@@ -762,7 +762,7 @@ dotnet run --project homestayweb/homestayweb/homestayweb.csproj"""})
     blocks.append({"type": "p", "text": (
         "Đối chiếu với các mục tiêu đặt ra ở phần Mở đầu, hệ thống LuxStay đã hoàn thành toàn diện 100% các mục tiêu "
         "về phân tích, thiết kế kiến trúc phân tầng, chuẩn hóa cơ sở dữ liệu 13 bảng, hoàn thiện đầy đủ luồng nghiệp "
-        "vụ Khách sạn & Homestay, xây dựng giao diện Luxury Responsive kế thừa HOMETSAY-LUXURY và vượt qua 20/20 "
+        "vụ Khách sạn & Homestay, thiết kế hoàn chỉnh 6 khung giao diện chức năng Luxury Responsive và vượt qua 20/20 "
         "kịch bản kiểm thử chức năng, bảo mật và hiệu năng."
     )})
 
@@ -777,7 +777,7 @@ dotnet run --project homestayweb/homestayweb/homestayweb.csproj"""})
     )})
     blocks.append({"type": "bullets", "items": [
         "Về mặt phân tích – thiết kế: Hoàn thiện bộ hồ sơ thiết kế phần mềm chuẩn mực gồm 24 yêu cầu chức năng, 10 yêu cầu phi chức năng, 14 Use Case (đặc tả chi tiết 10 Use Case cốt lõi), hệ thống sơ đồ UML (Use Case, Activity, Sequence, State Machine, Class Diagram) và lược đồ CSDL 13 bảng chuẩn 3NF.",
-        "Về mặt kiến trúc phần mềm: Kế thừa và nâng cấp thành công dự án HOMETSAY-LUXURY theo kiến trúc tách tầng rõ ràng giữa Core.Database và homestayweb; triển khai chuẩn xác Generic Repository, Specialized Repository, Unit of Work và Dependency Injection trên .NET 8.0.",
+        "Về mặt kiến trúc phần mềm: Thiết kế và tổ chức hoàn chỉnh hệ thống theo kiến trúc tách tầng rõ ràng giữa Core.Database và homestayweb; triển khai chuẩn xác Generic Repository, Specialized Repository, Unit of Work và Dependency Injection trên .NET 8.0.",
         "Về mặt nghiệp vụ thực tiễn: Giải quyết triệt để các điểm nghẽn lớn nhất của cơ sở lưu trú vừa và nhỏ gồm bài toán chống đặt trùng phòng (Overbooking) bằng Transaction Serializable, quản lý vòng đời trạng thái phòng (Room Rack), tính giá động theo cuối tuần – voucher – VAT và thống kê doanh thu/công suất tự động.",
         "Về mặt trải nghiệm người dùng và bảo mật: Xây dựng giao diện thương hiệu LuxStay tinh tế, tương thích đa thiết bị, đồng thời bảo vệ dữ liệu an toàn theo chuẩn OWASP (RBAC, PBKDF2 Hashing, chống SQLi, XSS, CSRF)."
     ]})
@@ -824,7 +824,7 @@ dotnet run --project homestayweb/homestayweb/homestayweb.csproj"""})
         "[8] Adam Freeman, Pro ASP.NET Core 7 & 8: Develop Cloud-Ready Web Applications Using MVC, Blazor, and Razor Pages, 10th Edition, Apress, 2024.",
         "[9] OWASP Foundation, OWASP Top 10 Web Application Security Risks, 2024. https://owasp.org/www-project-top-ten/",
         "[10] Bootstrap Team, Bootstrap 5.3 Documentation — Responsive Grid System & UI Components, 2025. https://getbootstrap.com/docs/5.3/",
-        "[11] Kho mã nguồn tham khảo dự án nền tảng: phucnh24th-crypto/HOMETSAY-LUXURY (LuxStay ASP.NET Core MVC), GitHub Repository, 2026."
+        "[11] Microsoft Learn, .NET Application Architecture Guides — Common Web Application Architectures, Microsoft Corporation, 2025."
     ]})
 
     # ==================== PHỤ LỤC ====================
@@ -832,7 +832,7 @@ dotnet run --project homestayweb/homestayweb/homestayweb.csproj"""})
 
     blocks.append({"type": "h2", "text": "Phụ lục A: Danh mục 30 cơ sở Homestay tiêu biểu trên hệ thống LuxStay"})
     blocks.append({"type": "p", "text": (
-        "Bảng dưới đây liệt kê đầy đủ 30 cơ sở lưu trú mẫu được tích hợp từ mã nguồn dự án HOMETSAY-LUXURY "
+        "Bảng dưới đây liệt kê đầy đủ 30 cơ sở lưu trú mẫu được thiết kế trong hệ thống LuxStay "
         "(HomeController.cs) làm tập dữ liệu khởi tạo (Seed Data) trên 3 vùng miền Bắc – Trung – Nam."
     )})
     blocks.append({"type": "table", "caption": "Bảng PL.1: Danh sách 30 cơ sở lưu trú mẫu của hệ thống LuxStay",

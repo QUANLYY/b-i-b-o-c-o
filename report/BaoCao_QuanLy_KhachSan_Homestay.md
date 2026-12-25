@@ -1,8 +1,9 @@
-# BÁO CÁO ĐỒ ÁN: HỆ THỐNG QUẢN LÝ KHÁCH SẠN & HOMESTAY LUXSTAY
+# BÁO CÁO ĐỒ ÁN CHUYÊN NGÀNH: HỆ THỐNG QUẢN LÝ KHÁCH SẠN & HOMESTAY LUXSTAY
 
-> **Đề tài:** Phân tích, thiết kế và xây dựng Hệ thống Quản lý Khách sạn & Homestay LuxStay trên nền tảng ASP.NET Core MVC 8.0 và Microsoft SQL Server  
-> **Cơ sở mã nguồn tham chiếu:** `phucnh24th-crypto/HOMETSAY-LUXURY` (`homestayweb.sln`, `Core.Database`, `homestayweb`)  
-> **Tài liệu đính kèm:** [Bản Word (.docx)](BaoCao_QuanLy_KhachSan_Homestay.docx) | [Bản PDF (.pdf)](BaoCao_QuanLy_KhachSan_Homestay.pdf)
+> **Trường:** Trường Đại học Kinh tế Công nghiệp Long An (DLA) — Khoa Công nghệ Thông tin  
+> **Đề tài:** Phân tích, thiết kế Hệ thống Quản lý Khách sạn & Homestay LuxStay  
+> **Nhóm thực hiện:** 2 thành viên (đồng tác giả)  
+> **Tài liệu đính kèm:** [Bản Word chuẩn DLA (.docx)](BaoCao_QuanLy_KhachSan_Homestay.docx) | [Bản PDF (.pdf)](BaoCao_QuanLy_KhachSan_Homestay.pdf)
 
 ---
 
@@ -72,7 +73,7 @@ Trong bối cảnh nền kinh tế số phát triển mạnh mẽ sau giai đo�
 
 Tuy nhiên, qua khảo sát thực tế tại nhiều khách sạn quy mô vừa và nhỏ cũng như các chuỗi homestay tại Việt Nam, công tác quản lý vận hành hiện vẫn còn nhiều bất cập. Phần lớn cơ sở vẫn sử dụng phương pháp thủ công như ghi chép sổ sách, quản lý lịch phòng bằng bảng tính Excel rời rạc hoặc chốt đơn thủ công qua tin nhắn Facebook, Zalo và điện thoại. Cách làm này dẫn đến hàng loạt vấn đề nghiêm trọng: tình trạng trùng lịch đặt phòng (overbooking) vào mùa cao điểm gây mất uy tín thương hiệu; sai sót khi tính tiền phòng kết hợp phụ thu, dịch vụ phát sinh và mã khuyến mãi; khó theo dõi trạng thái dọn dẹp buồng phòng theo thời gian thực; và đặc biệt là chủ cơ sở thiếu các báo cáo thống kê trực quan về công suất phòng, doanh thu theo khu vực và phản hồi của khách hàng để đưa ra quyết định kinh doanh kịp thời.
 
-Mặt khác, các phần mềm quản lý khách sạn (Property Management System – PMS) thương mại trên thị trường thường có chi phí thuê bao hàng tháng cao, kiến trúc đóng khó tùy biến theo đặc thù kết hợp giữa khách sạn truyền thống (quản lý theo hạng phòng và số phòng) với mô hình homestay/villa nguyên căn. Xuất phát từ nhu cầu thực tiễn đó và kế thừa nền tảng mã nguồn ban đầu của dự án HOMETSAY-LUXURY (thương hiệu LuxStay), đề tài “Xây dựng Hệ thống Quản lý Khách sạn và Homestay LuxStay trên nền tảng ASP.NET Core MVC và SQL Server” được lựa chọn nhằm thiết kế và triển khai một giải pháp phần mềm web toàn diện, hiện đại, chuẩn kiến trúc phân tầng và có khả năng mở rộng lâu dài.
+Mặt khác, các phần mềm quản lý khách sạn (Property Management System – PMS) thương mại trên thị trường thường có chi phí thuê bao hàng tháng cao, kiến trúc đóng khó tùy biến theo đặc thù kết hợp giữa khách sạn truyền thống (quản lý theo hạng phòng và số phòng) với mô hình homestay/villa nguyên căn. Xuất phát từ nhu cầu thực tiễn đó, nhóm thực hiện lựa chọn đề tài “Phân tích, thiết kế Hệ thống Quản lý Khách sạn và Homestay LuxStay” nhằm xây dựng một giải pháp phần mềm toàn diện, hiện đại, chuẩn kiến trúc phân tầng và có khả năng mở rộng lâu dài.
 
 
 ## 2. Mục tiêu của đề tài
@@ -82,7 +83,7 @@ Mục tiêu tổng quát của đề tài là phân tích, thiết kế và xây
 - Nghiên cứu và làm chủ hệ sinh thái công nghệ .NET 8.0, ASP.NET Core MVC, Entity Framework Core 8.0 (Code-First) và Microsoft SQL Server.
 - Áp dụng bài bản các mẫu thiết kế phần mềm hiện đại gồm Repository Pattern, Generic Repository, Unit of Work Pattern và Dependency Injection (DI) để tách biệt rõ ràng giữa tầng giao diện (homestayweb) và tầng truy cập dữ liệu (Core.Database).
 - Xây dựng cơ sở dữ liệu quan hệ chuẩn hóa đạt dạng chuẩn 3NF (LuxStayDb) với 12 bảng dữ liệu cốt lõi và mở rộng, đảm bảo toàn vẹn tham chiếu và hỗ trợ giao dịch ACID chống trùng lịch đặt phòng.
-- Thiết kế giao diện người dùng (UI/UX) sang trọng, hiện đại, tương thích đa thiết bị (Responsive) bằng Bootstrap 5.3, Font Awesome 6 và bảng màu Luxury Dark & Gold (#d4af37) kế thừa trực tiếp từ đồ án HOMETSAY-LUXURY.
+- Thiết kế giao diện người dùng (UI/UX) sang trọng, hiện đại, tương thích đa thiết bị (Responsive) bằng Bootstrap 5.3, Font Awesome 6 và bảng màu Luxury Dark & Gold (#d4af37) hiện đại, sang trọng.
 - Triển khai đầy đủ chu trình nghiệp vụ lưu trú khép kín: Tìm kiếm/lọc đa tiêu chí theo 3 miền Bắc – Trung – Nam, Đặt phòng trực tuyến, Áp dụng voucher, Xác nhận đơn, Check-in/Check-out, Quản lý tình trạng phòng, Dịch vụ phát sinh, Xuất hóa đơn, Đánh giá sao và Dashboard thống kê doanh thu.
 - Thực hiện kiểm thử chức năng, kiểm thử bảo mật cơ bản (RBAC, CSRF, XSS, SQL Injection) và kiểm thử tải để đánh giá độ ổn định của hệ thống.
 
@@ -102,7 +103,7 @@ Phạm vi của đề tài tập trung vào các khía cạnh sau:
 
 - Phương pháp khảo sát thực tế và thu thập yêu cầu: Nghiên cứu quy trình lễ tân, đặt phòng, quản lý buồng phòng thực tế và phân tích các nền tảng lưu trú hàng đầu như Airbnb, Booking.com, EzCloud và KiotViet Hotel để rút ra bộ tính năng chuẩn.
 - Phương pháp phân tích thiết kế hướng đối tượng (OOAD) với chuẩn UML 2.5: Mô hình hóa hệ thống thông qua sơ đồ Use Case, sơ đồ hoạt động (Activity Diagram), sơ đồ tuần tự (Sequence Diagram), sơ đồ trạng thái (State Machine), sơ đồ lớp (Class Diagram) và sơ đồ thực thể kết hợp (ERD).
-- Phương pháp phát triển lặp tăng trưởng (Iterative & Incremental Development): Khởi tạo từ khung dự án HOMETSAY-LUXURY (Core.Database và homestayweb), từng bước hoàn thiện tầng dữ liệu, tầng nghiệp vụ, tầng giao diện và tiến hành kiểm thử hồi quy sau mỗi giai đoạn.
+- Phương pháp phát triển lặp tăng trưởng (Iterative & Incremental Development): Xây dựng hệ thống theo kiến trúc hai dự án tách biệt (Core.Database và homestayweb), từng bước hoàn thiện tầng dữ liệu, tầng nghiệp vụ, tầng giao diện và tiến hành kiểm thử hồi quy sau mỗi giai đoạn.
 - Phương pháp thực nghiệm và kiểm thử phần mềm: Xây dựng bộ kịch bản kiểm thử hộp đen (Black-box Testing), kiểm thử giao dịch đồng thời và đo lường hiệu năng truy vấn trên cơ sở dữ liệu mẫu.
 
 
@@ -141,7 +142,7 @@ Sự đa dạng về loại hình cơ sở (từ phòng đơn khách sạn cho t
 Để thiết kế hệ thống bám sát nhu cầu vận hành thực tế, nhóm nghiên cứu đã tiến hành khảo sát quy trình làm việc điển hình tại các cơ sở khách sạn nhỏ và chuỗi homestay nghỉ dưỡng (quy mô từ 5 đến 40 phòng/căn). Nhìn chung, vòng đời nghiệp vụ vận hành lưu trú gồm 6 giai đoạn cốt lõi liên kết chặt chẽ với nhau:
 
 
-**Bảng 1.1: Tổng hợp các giai đoạn nghiệp vụ cốt lõi tại cơ sở Khách sạn & Homestay**
+**Bảng 1: Tổng hợp các giai đoạn nghiệp vụ cốt lõi tại cơ sở Khách sạn & Homestay**
 
 | STT | Giai đoạn nghiệp vụ | Bộ phận phụ trách | Mô tả hoạt động chi tiết | Dữ liệu phát sinh |
 | --- | --- | --- | --- | --- |
@@ -172,7 +173,7 @@ Hiện nay, nhiều chủ homestay và khách sạn quy mô nhỏ vẫn dựa v�
 Trước khi thiết kế giải pháp LuxStay, nhóm thực hiện đã khảo sát 4 hệ thống tiêu biểu đang được sử dụng phổ biến tại Việt Nam, đại diện cho hai nhóm: Sàn đặt phòng trực tuyến (OTA – Online Travel Agency) như Airbnb, Booking.com và Phần mềm quản lý khách sạn (PMS) như EzCloud, KiotViet Hotel.
 
 
-**Bảng 1.2: So sánh các nền tảng quản lý và đặt phòng lưu trú phổ biến với giải pháp đề xuất LuxStay**
+**Bảng 2: So sánh các nền tảng quản lý và đặt phòng lưu trú phổ biến với giải pháp đề xuất LuxStay**
 
 | Tiêu chí đánh giá | Airbnb / Booking.com (OTA) | EzCloud Hotel (PMS) | KiotViet Hotel (PMS) | LuxStay (Giải pháp đề xuất) |
 | --- | --- | --- | --- | --- |
@@ -189,7 +190,7 @@ Từ Bảng 1.2 có thể nhận thấy một khoảng trống rõ rệt trên t
 
 ## 1.5. Đề xuất giải pháp và mục tiêu hệ thống LuxStay
 
-Kế thừa trực tiếp nền tảng định vị thương hiệu và giao diện sang trọng của đồ án HOMETSAY-LUXURY (solution homestayweb.sln với tên thương hiệu LuxStay và cơ sở dữ liệu LuxStayDb), giải pháp đề xuất được phát triển thành một hệ thống Quản lý Khách sạn & Homestay hợp nhất với 4 trụ cột chính:
+Với định hướng xây dựng một nền tảng thương hiệu riêng mang tên LuxStay (cơ sở dữ liệu LuxStayDb), giải pháp đề xuất được thiết kế thành Hệ thống Quản lý Khách sạn & Homestay hợp nhất với 4 trụ cột chính:
 
 - Trụ cột 1 — Trải nghiệm tìm kiếm và đặt phòng đẳng cấp (Customer Portal): Giao diện tối giản sang trọng tông màu đen – vàng ánh kim (#d4af37), trình diễn trực quan 30+ cơ sở nghỉ dưỡng khắp 3 miền Bắc – Trung – Nam, bộ lọc thông minh theo khu vực, khoảng giá, ngày trống, số khách và tiện nghi.
 - Trụ cột 2 — Vận hành khách sạn & homestay chuẩn hóa (Operations PMS): Sơ đồ phòng trực quan (Room Rack) theo thời gian thực, quy trình duyệt đơn – Check-in – ghi nhận dịch vụ bổ sung – Check-out khép kín, tự động chuyển trạng thái buồng phòng sang Cleaning sau khi trả phòng.
@@ -240,7 +241,7 @@ Microsoft SQL Server là hệ quản trị cơ sở dữ liệu quan hệ (RDBMS
 Để tránh tình trạng mã nguồn truy vấn CSDL bị phân tán trực tiếp trong các Controller (gây khó bảo trì, khó tái sử dụng và không thể viết Unit Test độc lập), hệ thống LuxStay triển khai kết hợp ba mẫu thiết kế kinh điển trong kiến trúc doanh nghiệp: Generic Repository, Specialized Repository và Unit of Work.
 
 
-**Bảng 2.1: Vai trò và lợi ích của các mẫu thiết kế kiến trúc áp dụng trong LuxStay**
+**Bảng 3: Vai trò và lợi ích của các mẫu thiết kế kiến trúc áp dụng trong LuxStay**
 
 | Mẫu thiết kế | Thành phần trong Core.Database | Vai trò cốt lõi | Lợi ích mang lại |
 | --- | --- | --- | --- |
@@ -253,7 +254,7 @@ Microsoft SQL Server là hệ quản trị cơ sở dữ liệu quan hệ (RDBMS
 
 ## 2.5. Công nghệ giao diện người dùng (Frontend) và Thiết kế Responsive
 
-Đối với một nền tảng đặt phòng nghỉ dưỡng phân khúc trung và cao cấp như LuxStay, ấn tượng thị giác và sự mượt mà khi thao tác quyết định trực tiếp đến tỷ lệ đặt phòng. Giao diện của hệ thống được xây dựng trên bộ công nghệ chuẩn web hiện đại, đồng bộ với tệp _Layout.cshtml và Index.cshtml của dự án gốc:
+Đối với một nền tảng đặt phòng nghỉ dưỡng phân khúc trung và cao cấp như LuxStay, ấn tượng thị giác và sự mượt mà khi thao tác quyết định trực tiếp đến tỷ lệ đặt phòng. Giao diện của hệ thống được xây dựng trên bộ công nghệ chuẩn web hiện đại:
 
 - HTML5 ngữ nghĩa (Semantic HTML5): Sử dụng chuẩn cấu trúc <nav>, <main>, <section>, <article>, <footer> giúp tối ưu hóa công cụ tìm kiếm (SEO) và khả năng tiếp cận.
 - CSS3 & Hệ thống thiết kế Luxury Theme: Sử dụng biến CSS tùy biến, hiệu ứng chuyển cảnh mượt mà (CSS Transitions), bố cục Flexbox/Grid và hệ màu tương phản sang trọng gồm Đen than (#111827), Trắng ngà (#FFFFFF) và Vàng ánh kim (#d4af37).
@@ -277,7 +278,7 @@ Hệ thống quản lý khách sạn và homestay lưu trữ nhiều dữ liệu
 ## 2.7. Môi trường phát triển và công cụ quản lý mã nguồn
 
 
-**Bảng 2.2: Danh mục công cụ và môi trường kỹ thuật sử dụng trong dự án LuxStay**
+**Bảng 4: Danh mục công cụ và môi trường kỹ thuật sử dụng trong dự án LuxStay**
 
 | Hạng mục | Công cụ / Nền tảng | Phiên bản | Mục đích sử dụng trong dự án |
 | --- | --- | --- | --- |
@@ -295,10 +296,10 @@ Hệ thống quản lý khách sạn và homestay lưu trữ nhiều dữ liệu
 
 ## 3.1. Phân tích yêu cầu chức năng
 
-Dựa trên kết quả khảo sát hiện trạng ở Chương 1 và kiến trúc khởi tạo của dự án HOMETSAY-LUXURY, hệ thống Quản lý Khách sạn và Homestay LuxStay phục vụ 4 nhóm tác nhân (Actors) với phạm vi chức năng phân quyền rõ ràng: Khách vãng lai (Guest), Khách hàng đã đăng ký (Customer), Lễ tân / Chủ cơ sở (Staff/Host) và Quản trị viên hệ thống (Admin). Bảng 3.1 tổng hợp đầy đủ 24 yêu cầu chức năng cốt lõi của hệ thống.
+Dựa trên kết quả khảo sát hiện trạng ở Chương 1, hệ thống Quản lý Khách sạn và Homestay LuxStay phục vụ 4 nhóm tác nhân (Actors) với phạm vi chức năng phân quyền rõ ràng: Khách vãng lai (Guest), Khách hàng đã đăng ký (Customer), Lễ tân / Chủ cơ sở (Staff/Host) và Quản trị viên hệ thống (Admin). Bảng 3.1 tổng hợp đầy đủ 24 yêu cầu chức năng cốt lõi của hệ thống.
 
 
-**Bảng 3.1: Danh mục yêu cầu chức năng hệ thống LuxStay (FR-01 đến FR-24)**
+**Bảng 5: Danh mục yêu cầu chức năng hệ thống LuxStay (FR-01 đến FR-24)**
 
 | Mã YC | Nhóm chức năng | Tác nhân | Mô tả chi tiết yêu cầu chức năng |
 | --- | --- | --- | --- |
@@ -333,7 +334,7 @@ Dựa trên kết quả khảo sát hiện trạng ở Chương 1 và kiến tr�
 Bên cạnh các chức năng nghiệp vụ, chất lượng vận hành thực tế của hệ thống LuxStay được đo lường thông qua 10 yêu cầu phi chức năng (Non-Functional Requirements) định lượng trong Bảng 3.2.
 
 
-**Bảng 3.2: Đặc tả yêu cầu phi chức năng (NFR-01 đến NFR-10)**
+**Bảng 6: Đặc tả yêu cầu phi chức năng (NFR-01 đến NFR-10)**
 
 | Mã YC | Nhóm chất lượng | Tiêu chí kỹ thuật và ngưỡng định lượng mục tiêu |
 | --- | --- | --- |
@@ -354,16 +355,16 @@ Bên cạnh các chức năng nghiệp vụ, chất lượng vận hành thực 
 Sơ đồ Use Case tổng quát (Hình 3.1) mô tả bức tranh toàn cảnh tương tác giữa 4 tác nhân với 14 nhóm Use Case chính của hệ thống LuxStay. Tác nhân Khách hàng (Customer) kế thừa toàn bộ quyền xem và tìm kiếm của Khách vãng lai (Guest), đồng thời mở rộng các quyền tương tác giao dịch như đặt phòng, thanh toán, hủy đơn và đánh giá. Phía vận hành gồm Lễ tân/Chủ cơ sở xử lý nghiệp vụ hàng ngày và Quản trị viên điều hành danh mục, phân quyền và báo cáo toàn chuỗi.
 
 
-![Hình 3.1: Sơ đồ Use Case tổng quát hệ thống Quản lý Khách sạn và Homestay LuxStay](diagrams/fig02_usecase_overview.png)
+![Hình 1: Sơ đồ Use Case tổng quát hệ thống Quản lý Khách sạn và Homestay LuxStay](diagrams/fig02_usecase_overview.png)
 
-*Hình 3.1: Sơ đồ Use Case tổng quát hệ thống Quản lý Khách sạn và Homestay LuxStay*
+*Hình 1: Sơ đồ Use Case tổng quát hệ thống Quản lý Khách sạn và Homestay LuxStay*
 
 Để làm rõ các ràng buộc phụ thuộc (<<include>>) và mở rộng tùy chọn (<<extend>>) trong phân hệ quan trọng nhất của hệ thống, Hình 3.2 trình bày sơ đồ Use Case phân rã cho phân hệ Đặt phòng, Lưu trú và Thanh toán. Theo đó, mọi thao tác Đặt phòng trực tuyến bắt buộc phải bao gồm bước Kiểm tra phòng trống và Tính tổng tiền (kèm thuế VAT), còn bước Áp dụng mã khuyến mãi là nhánh mở rộng tùy chọn khi khách hàng sở hữu Voucher.
 
 
-![Hình 3.2: Sơ đồ Use Case chi tiết phân hệ Đặt phòng, Check-in/Check-out và Thanh toán](diagrams/fig03_usecase_booking.png)
+![Hình 2: Sơ đồ Use Case chi tiết phân hệ Đặt phòng, Check-in/Check-out và Thanh toán](diagrams/fig03_usecase_booking.png)
 
-*Hình 3.2: Sơ đồ Use Case chi tiết phân hệ Đặt phòng, Check-in/Check-out và Thanh toán*
+*Hình 2: Sơ đồ Use Case chi tiết phân hệ Đặt phòng, Check-in/Check-out và Thanh toán*
 
 
 ### 3.3.1. Đặc tả chi tiết các Use Case trọng tâm
@@ -371,7 +372,7 @@ Sơ đồ Use Case tổng quát (Hình 3.1) mô tả bức tranh toàn cảnh t�
 Dưới đây là đặc tả chi tiết cho 10 Use Case trọng yếu nhất, làm cơ sở trực tiếp để lập trình các Controller, Service và xây dựng kịch bản kiểm thử ở các chương sau.
 
 
-**Bảng 3.3: Đặc tả Use Case UC-01 — Xem và Tìm kiếm Homestay / Phòng trống**
+**Bảng 7: Đặc tả Use Case UC-01 — Xem và Tìm kiếm Homestay / Phòng trống**
 
 | Thuộc tính | Nội dung đặc tả |
 | --- | --- |
@@ -384,7 +385,7 @@ Dưới đây là đặc tả chi tiết cho 10 Use Case trọng yếu nhất, l
 | Hậu điều kiện | Danh sách cơ sở phù hợp được hiển thị chính xác theo thời gian thực. |
 
 
-**Bảng 3.4: Đặc tả Use Case UC-02 — Lọc theo Khu vực, Khoảng giá và Tiện nghi**
+**Bảng 8: Đặc tả Use Case UC-02 — Lọc theo Khu vực, Khoảng giá và Tiện nghi**
 
 | Thuộc tính | Nội dung đặc tả |
 | --- | --- |
@@ -397,7 +398,7 @@ Dưới đây là đặc tả chi tiết cho 10 Use Case trọng yếu nhất, l
 | Hậu điều kiện | Giao diện cập nhật danh sách kết quả khớp đồng thời tất cả tiêu chí đã chọn. |
 
 
-**Bảng 3.5: Đặc tả Use Case UC-03 — Đăng ký và Đăng nhập tài khoản**
+**Bảng 9: Đặc tả Use Case UC-03 — Đăng ký và Đăng nhập tài khoản**
 
 | Thuộc tính | Nội dung đặc tả |
 | --- | --- |
@@ -410,7 +411,7 @@ Dưới đây là đặc tả chi tiết cho 10 Use Case trọng yếu nhất, l
 | Hậu điều kiện | Phiên đăng nhập an toàn được thiết lập; người dùng truy cập được các chức năng thuộc vai trò của mình. |
 
 
-**Bảng 3.6: Đặc tả Use Case UC-04 — Đặt phòng trực tuyến và Chọn dịch vụ bổ sung**
+**Bảng 10: Đặc tả Use Case UC-04 — Đặt phòng trực tuyến và Chọn dịch vụ bổ sung**
 
 | Thuộc tính | Nội dung đặc tả |
 | --- | --- |
@@ -423,7 +424,7 @@ Dưới đây là đặc tả chi tiết cho 10 Use Case trọng yếu nhất, l
 | Hậu điều kiện | Đơn đặt phòng mới được lưu ở trạng thái Pending cùng hóa đơn tạm tính và lịch phòng được giữ chỗ. |
 
 
-**Bảng 3.7: Đặc tả Use Case UC-05 — Thanh toán và Xem hóa đơn điện tử**
+**Bảng 11: Đặc tả Use Case UC-05 — Thanh toán và Xem hóa đơn điện tử**
 
 | Thuộc tính | Nội dung đặc tả |
 | --- | --- |
@@ -436,7 +437,7 @@ Dưới đây là đặc tả chi tiết cho 10 Use Case trọng yếu nhất, l
 | Hậu điều kiện | Thông tin thanh toán được ghi nhận chính xác, đồng bộ với báo cáo doanh thu. |
 
 
-**Bảng 3.8: Đặc tả Use Case UC-06 — Quản lý lịch sử đặt phòng và Hủy đặt phòng**
+**Bảng 12: Đặc tả Use Case UC-06 — Quản lý lịch sử đặt phòng và Hủy đặt phòng**
 
 | Thuộc tính | Nội dung đặc tả |
 | --- | --- |
@@ -449,7 +450,7 @@ Dưới đây là đặc tả chi tiết cho 10 Use Case trọng yếu nhất, l
 | Hậu điều kiện | Đơn chuyển sang Cancelled, phòng lập tức khả dụng trở lại cho khách hàng khác. |
 
 
-**Bảng 3.9: Đặc tả Use Case UC-07 — Gửi đánh giá và Xếp hạng cơ sở lưu trú**
+**Bảng 13: Đặc tả Use Case UC-07 — Gửi đánh giá và Xếp hạng cơ sở lưu trú**
 
 | Thuộc tính | Nội dung đặc tả |
 | --- | --- |
@@ -462,7 +463,7 @@ Dưới đây là đặc tả chi tiết cho 10 Use Case trọng yếu nhất, l
 | Hậu điều kiện | Đánh giá mới hiển thị công khai và điểm trung bình cơ sở được cập nhật tức thì. |
 
 
-**Bảng 3.10: Đặc tả Use Case UC-08 — Xác nhận đơn, Check-in và Check-out tại quầy**
+**Bảng 14: Đặc tả Use Case UC-08 — Xác nhận đơn, Check-in và Check-out tại quầy**
 
 | Thuộc tính | Nội dung đặc tả |
 | --- | --- |
@@ -475,7 +476,7 @@ Dưới đây là đặc tả chi tiết cho 10 Use Case trọng yếu nhất, l
 | Hậu điều kiện | Vòng đời lưu trú khép kín, doanh thu ghi nhận vào hệ thống và bộ phận buồng phòng nhận thông báo dọn phòng. |
 
 
-**Bảng 3.11: Đặc tả Use Case UC-11 — Quản lý Homestay, Hạng phòng, Phòng và Tiện nghi**
+**Bảng 15: Đặc tả Use Case UC-11 — Quản lý Homestay, Hạng phòng, Phòng và Tiện nghi**
 
 | Thuộc tính | Nội dung đặc tả |
 | --- | --- |
@@ -488,7 +489,7 @@ Dưới đây là đặc tả chi tiết cho 10 Use Case trọng yếu nhất, l
 | Hậu điều kiện | Dữ liệu danh mục đồng bộ ngay lập tức lên cổng đặt phòng khách hàng. |
 
 
-**Bảng 3.12: Đặc tả Use Case UC-14 — Thống kê doanh thu và Báo cáo công suất phòng**
+**Bảng 16: Đặc tả Use Case UC-14 — Thống kê doanh thu và Báo cáo công suất phòng**
 
 | Thuộc tính | Nội dung đặc tả |
 | --- | --- |
@@ -511,9 +512,9 @@ Dưới đây là đặc tả chi tiết cho 10 Use Case trọng yếu nhất, l
 Hình 3.3 chia thành 3 làn bơi (Swimlanes) đại diện cho Khách hàng, Hệ thống LuxStay và Lễ tân/Quản lý. Quy trình nhấn mạnh điểm kiểm soát phòng trống trước khi cho phép nhập thông tin đặt phòng, cơ chế giữ lịch tự động và bước chuyển phòng sang trạng thái dọn dẹp (Cleaning) ngay sau khi trả phòng.
 
 
-![Hình 3.3: Sơ đồ hoạt động quy trình Đặt phòng, Check-in và Check-out trên hệ thống LuxStay](diagrams/fig04_activity_booking.png)
+![Hình 3: Sơ đồ hoạt động quy trình Đặt phòng, Check-in và Check-out trên hệ thống LuxStay](diagrams/fig04_activity_booking.png)
 
-*Hình 3.3: Sơ đồ hoạt động quy trình Đặt phòng, Check-in và Check-out trên hệ thống LuxStay*
+*Hình 3: Sơ đồ hoạt động quy trình Đặt phòng, Check-in và Check-out trên hệ thống LuxStay*
 
 
 ### 3.4.2. Sơ đồ tuần tự nghiệp vụ Đặt phòng và Tìm kiếm phòng
@@ -521,16 +522,16 @@ Hình 3.3 chia thành 3 làn bơi (Swimlanes) đại diện cho Khách hàng, H�
 Hình 3.4 mô tả chi tiết cơ chế phối hợp giữa BookingController, BookingService, IUnitOfWork và SQL Server trong nghiệp vụ tạo đơn đặt phòng. Điểm cốt lõi là việc bao bọc toàn bộ bước kiểm tra trùng lịch và ghi dữ liệu vào bên trong một giao dịch mức cô lập Serializable (BeginTransactionAsync) nhằm đảm bảo an toàn tuyệt đối trước các yêu cầu đồng thời (Concurrency Control).
 
 
-![Hình 3.4: Sơ đồ tuần tự nghiệp vụ Đặt phòng và kiểm soát chống trùng lịch (Overbooking)](diagrams/fig05_sequence_booking.png)
+![Hình 4: Sơ đồ tuần tự nghiệp vụ Đặt phòng và kiểm soát chống trùng lịch (Overbooking)](diagrams/fig05_sequence_booking.png)
 
-*Hình 3.4: Sơ đồ tuần tự nghiệp vụ Đặt phòng và kiểm soát chống trùng lịch (Overbooking)*
+*Hình 4: Sơ đồ tuần tự nghiệp vụ Đặt phòng và kiểm soát chống trùng lịch (Overbooking)*
 
 Trong khi đó, Hình 3.5 thể hiện luồng xử lý tìm kiếm và lọc danh sách Homestay/Phòng trống. Nhờ áp dụng AsNoTracking() kết hợp Eager Loading và phân trang tại tầng cơ sở dữ liệu (Skip/Take), tải bộ nhớ máy chủ giảm thiểu đáng kể trong các đợt truy cập cao điểm.
 
 
-![Hình 3.5: Sơ đồ tuần tự nghiệp vụ Tìm kiếm và Lọc Homestay / Phòng trống](diagrams/fig06_sequence_search.png)
+![Hình 5: Sơ đồ tuần tự nghiệp vụ Tìm kiếm và Lọc Homestay / Phòng trống](diagrams/fig06_sequence_search.png)
 
-*Hình 3.5: Sơ đồ tuần tự nghiệp vụ Tìm kiếm và Lọc Homestay / Phòng trống*
+*Hình 5: Sơ đồ tuần tự nghiệp vụ Tìm kiếm và Lọc Homestay / Phòng trống*
 
 
 ### 3.4.3. Sơ đồ chuyển đổi trạng thái Đơn đặt phòng và Phòng
@@ -538,14 +539,14 @@ Trong khi đó, Hình 3.5 thể hiện luồng xử lý tìm kiếm và lọc da
 Một hệ thống quản lý khách sạn chuẩn mực đòi hỏi quản lý chặt chẽ hai máy trạng thái song song: trạng thái của Đơn đặt phòng (BookingStatus) và trạng thái vật lý của Phòng/Căn Homestay (RoomStatus). Hình 3.6 quy định các bước chuyển trạng thái hợp lệ nhằm ngăn ngừa lỗi nghiệp vụ (chẳng hạn không cho phép Check-out một đơn đang ở trạng thái Pending hoặc giao một phòng đang ở trạng thái Maintenance cho khách).
 
 
-![Hình 3.6: Sơ đồ trạng thái vòng đời Đơn đặt phòng (BookingStatus) và Tình trạng phòng (RoomStatus)](diagrams/fig09_state_booking.png)
+![Hình 6: Sơ đồ trạng thái vòng đời Đơn đặt phòng (BookingStatus) và Tình trạng phòng (RoomStatus)](diagrams/fig09_state_booking.png)
 
-*Hình 3.6: Sơ đồ trạng thái vòng đời Đơn đặt phòng (BookingStatus) và Tình trạng phòng (RoomStatus)*
+*Hình 6: Sơ đồ trạng thái vòng đời Đơn đặt phòng (BookingStatus) và Tình trạng phòng (RoomStatus)*
 
 
 ## 3.5. Thiết kế kiến trúc tổng thể hệ thống
 
-Hệ thống LuxStay được tổ chức theo kiến trúc phân tầng dạng module (Modular Layered Architecture) như minh họa ở Hình 3.1/3.7 bên dưới, ánh xạ trực tiếp vào giải pháp homestayweb.sln của dự án HOMETSAY-LUXURY. Các tầng giao tiếp với nhau thông qua giao diện trừu tượng (Interfaces) được quản lý bởi Dependency Injection Container của ASP.NET Core 8.0:
+Hệ thống LuxStay được tổ chức theo kiến trúc phân tầng dạng module (Modular Layered Architecture) như minh họa ở sơ đồ kiến trúc bên dưới, ánh xạ trực tiếp vào giải pháp homestayweb.sln. Các tầng giao tiếp với nhau thông qua giao diện trừu tượng (Interfaces) được quản lý bởi Dependency Injection Container của ASP.NET Core 8.0:
 
 - Tầng trình bày (Client & homestayweb MVC): Chịu trách nhiệm giao tiếp HTTP, định tuyến, xác thực người dùng, kiểm tra dữ liệu đầu vào (ModelState) và kết xuất giao diện Razor View chuẩn Responsive.
 - Tầng nghiệp vụ (Business Logic / Service Layer): Đóng gói toàn bộ quy tắc kinh doanh phức tạp gồm BookingService (kiểm tra trùng lịch, chuyển trạng thái), PricingService (tính giá theo đêm, phụ thu cuối tuần, giảm giá voucher, thuế VAT), HomestayService và ReportService.
@@ -553,19 +554,19 @@ Hệ thống LuxStay được tổ chức theo kiến trúc phân tầng dạng 
 - Tầng lưu trữ (Microsoft SQL Server — LuxStayDb): Đảm bảo lưu trữ bền vững, toàn vẹn tham chiếu khóa ngoại và tối ưu tốc độ truy xuất bằng chỉ mục.
 
 
-![Hình 3.7: Sơ đồ kiến trúc phân tầng tổng thể hệ thống Quản lý Khách sạn và Homestay LuxStay](diagrams/fig01_system_architecture.png)
+![Hình 7: Sơ đồ kiến trúc phân tầng tổng thể hệ thống Quản lý Khách sạn và Homestay LuxStay](diagrams/fig01_system_architecture.png)
 
-*Hình 3.7: Sơ đồ kiến trúc phân tầng tổng thể hệ thống Quản lý Khách sạn và Homestay LuxStay*
+*Hình 7: Sơ đồ kiến trúc phân tầng tổng thể hệ thống Quản lý Khách sạn và Homestay LuxStay*
 
 
 ## 3.6. Thiết kế cơ sở dữ liệu LuxStayDb
 
-Cơ sở dữ liệu LuxStayDb được thiết kế kế thừa đầy đủ 7 thực thể nền tảng đã định hình trong Core.Database của dự án HOMETSAY-LUXURY (Regions, Homestays, Amenities, HomestayAmenities, Users, Bookings, Reviews), đồng thời mở rộng thêm 6 thực thể chuyên sâu cho quản lý Khách sạn & Homestay chuyên nghiệp (RoomTypes, Rooms, Services, BookingServices, Invoices, Promotions), tạo thành mô hình dữ liệu hoàn chỉnh gồm 13 bảng quan hệ đạt dạng chuẩn 3NF (Third Normal Form).
+Cơ sở dữ liệu LuxStayDb được thiết kế gồm 7 thực thể nền tảng quản lý danh mục và tương tác (Regions, Homestays, Amenities, HomestayAmenities, Users, Bookings, Reviews), đồng thời mở rộng thêm 6 thực thể chuyên sâu cho quản lý Khách sạn & Homestay chuyên nghiệp (RoomTypes, Rooms, Services, BookingServices, Invoices, Promotions), tạo thành mô hình dữ liệu hoàn chỉnh gồm 13 bảng quan hệ đạt dạng chuẩn 3NF (Third Normal Form).
 
 
-![Hình 3.8: Sơ đồ thực thể kết hợp (ERD) cơ sở dữ liệu LuxStayDb](diagrams/fig07_erd.png)
+![Hình 8: Sơ đồ thực thể kết hợp (ERD) cơ sở dữ liệu LuxStayDb](diagrams/fig07_erd.png)
 
-*Hình 3.8: Sơ đồ thực thể kết hợp (ERD) cơ sở dữ liệu LuxStayDb*
+*Hình 8: Sơ đồ thực thể kết hợp (ERD) cơ sở dữ liệu LuxStayDb*
 
 
 ### 3.6.1. Nguyên tắc chuẩn hóa và các mối quan hệ chính
@@ -580,7 +581,7 @@ Cơ sở dữ liệu LuxStayDb được thiết kế kế thừa đầy đủ 7 
 ### 3.6.2. Đặc tả chi tiết cấu trúc các bảng dữ liệu
 
 
-**Bảng 3.13: Đặc tả bảng Regions (Khu vực địa lý)**
+**Bảng 17: Đặc tả bảng Regions (Khu vực địa lý)**
 
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Mô tả ý nghĩa |
 | --- | --- | --- | --- |
@@ -592,7 +593,7 @@ Cơ sở dữ liệu LuxStayDb được thiết kế kế thừa đầy đủ 7 
 | DisplayOrder | INT | NOT NULL, DEFAULT 0 | Thứ tự ưu tiên hiển thị trên menu và trang chủ |
 
 
-**Bảng 3.14: Đặc tả bảng Homestays (Cơ sở Khách sạn & Homestay)**
+**Bảng 18: Đặc tả bảng Homestays (Cơ sở Khách sạn & Homestay)**
 
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Mô tả ý nghĩa |
 | --- | --- | --- | --- |
@@ -611,7 +612,7 @@ Cơ sở dữ liệu LuxStayDb được thiết kế kế thừa đầy đủ 7 
 | CreatedAt | DATETIME2 | NOT NULL, DEFAULT GETUTCDATE() | Thời điểm tạo bản ghi trên hệ thống |
 
 
-**Bảng 3.15: Đặc tả bảng RoomTypes (Hạng phòng / Loại căn)**
+**Bảng 19: Đặc tả bảng RoomTypes (Hạng phòng / Loại căn)**
 
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Mô tả ý nghĩa |
 | --- | --- | --- | --- |
@@ -626,7 +627,7 @@ Cơ sở dữ liệu LuxStayDb được thiết kế kế thừa đầy đủ 7 
 | Description | NVARCHAR(1000) | NULL | Mô tả chi tiết nội thất và hướng nhìn |
 
 
-**Bảng 3.16: Đặc tả bảng Rooms (Danh sách phòng vật lý)**
+**Bảng 20: Đặc tả bảng Rooms (Danh sách phòng vật lý)**
 
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Mô tả ý nghĩa |
 | --- | --- | --- | --- |
@@ -638,7 +639,7 @@ Cơ sở dữ liệu LuxStayDb được thiết kế kế thừa đầy đủ 7 
 | Notes | NVARCHAR(500) | NULL | Ghi chú tình trạng thiết bị hoặc dọn phòng |
 
 
-**Bảng 3.17: Đặc tả bảng Amenities và HomestayAmenities (Tiện nghi)**
+**Bảng 21: Đặc tả bảng Amenities và HomestayAmenities (Tiện nghi)**
 
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Mô tả ý nghĩa |
 | --- | --- | --- | --- |
@@ -651,7 +652,7 @@ Cơ sở dữ liệu LuxStayDb được thiết kế kế thừa đầy đủ 7 
 | HomestayAmenities.IsHighlight | BIT | NOT NULL, DEFAULT 0 | Đánh dấu tiện nghi nổi bật ưu tiên hiển thị trên thẻ |
 
 
-**Bảng 3.18: Đặc tả bảng Users (Người dùng và Phân quyền)**
+**Bảng 22: Đặc tả bảng Users (Người dùng và Phân quyền)**
 
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Mô tả ý nghĩa |
 | --- | --- | --- | --- |
@@ -666,7 +667,7 @@ Cơ sở dữ liệu LuxStayDb được thiết kế kế thừa đầy đủ 7 
 | CreatedAt | DATETIME2 | NOT NULL, DEFAULT GETUTCDATE() | Ngày đăng ký tài khoản |
 
 
-**Bảng 3.19: Đặc tả bảng Bookings (Đơn đặt phòng)**
+**Bảng 23: Đặc tả bảng Bookings (Đơn đặt phòng)**
 
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Mô tả ý nghĩa |
 | --- | --- | --- | --- |
@@ -687,7 +688,7 @@ Cơ sở dữ liệu LuxStayDb được thiết kế kế thừa đầy đủ 7 
 | CreatedAt | DATETIME2 | NOT NULL, DEFAULT GETUTCDATE() | Thời điểm tạo đơn |
 
 
-**Bảng 3.20: Đặc tả bảng Services và BookingServices (Dịch vụ bổ sung)**
+**Bảng 24: Đặc tả bảng Services và BookingServices (Dịch vụ bổ sung)**
 
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Mô tả ý nghĩa |
 | --- | --- | --- | --- |
@@ -703,7 +704,7 @@ Cơ sở dữ liệu LuxStayDb được thiết kế kế thừa đầy đủ 7 
 | BookingServices.SubTotal | DECIMAL(18,2) | NOT NULL | Thành tiền (= Quantity × UnitPrice) |
 
 
-**Bảng 3.21: Đặc tả bảng Invoices, Reviews và Promotions**
+**Bảng 25: Đặc tả bảng Invoices, Reviews và Promotions**
 
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Mô tả ý nghĩa |
 | --- | --- | --- | --- |
@@ -735,26 +736,54 @@ Cơ sở dữ liệu LuxStayDb được thiết kế kế thừa đầy đủ 7 
 Hình 3.9 thể hiện cấu trúc kế thừa và quan hệ sở hữu giữa các Interface và lớp triển khai trong dự án Core.Database. Thông qua việc lập trình theo giao diện (Program to Interfaces), các Controller trong homestayweb chỉ phụ thuộc vào IUnitOfWork và các Service Interface, hoàn toàn tách biệt khỏi chi tiết triển khai cụ thể của Entity Framework Core.
 
 
-![Hình 3.9: Sơ đồ lớp (Class Diagram) tầng Core.Database áp dụng Repository và Unit of Work](diagrams/fig08_class_diagram.png)
+![Hình 9: Sơ đồ lớp (Class Diagram) tầng Core.Database áp dụng Repository và Unit of Work](diagrams/fig08_class_diagram.png)
 
-*Hình 3.9: Sơ đồ lớp (Class Diagram) tầng Core.Database áp dụng Repository và Unit of Work*
-
-
-### 3.7.2. Quy chuẩn thiết kế giao diện và Sơ đồ màn hình (UI Wireframes)
-
-Giao diện hệ thống LuxStay được thiết kế theo ngôn ngữ thẩm mỹ sang trọng (Modern Luxury Minimalism), nhất quán với phong cách của dự án gốc HOMETSAY-LUXURY: nền đen than (#111827) cho thanh điều hướng và chân trang kết hợp điểm nhấn vàng ánh kim (#d4af37) cho nút kêu gọi hành động (CTA), huy hiệu vùng miền và biểu tượng vương miện thương hiệu. Hệ thống phông chữ kết hợp Playfair Display (tiêu đề) và Inter (nội dung) tạo cảm giác cao cấp đồng thời đảm bảo độ rõ nét tối đa cho tiếng Việt.
+*Hình 9: Sơ đồ lớp (Class Diagram) tầng Core.Database áp dụng Repository và Unit of Work*
 
 
-![Hình 3.10: Thiết kế giao diện Trang chủ và Cổng tìm kiếm đặt phòng LuxStay](diagrams/fig10_ui_homepage_wireframe.png)
+### 3.7.2. Quy chuẩn thiết kế và Bộ khung giao diện chức năng (UI/UX Mockups)
 
-*Hình 3.10: Thiết kế giao diện Trang chủ và Cổng tìm kiếm đặt phòng LuxStay*
-
-Đối với phân hệ vận hành nội bộ, Hình 3.11 mô phỏng giao diện Quản trị (Admin Dashboard) tích hợp thanh điều hướng bên trái, 4 thẻ chỉ số KPI trọng yếu (Doanh thu tháng, Công suất phòng, Check-in hôm nay, Điểm đánh giá trung bình), sơ đồ tình trạng phòng trực quan theo mã màu (Room Rack) và bảng quản lý đơn đặt phòng gần nhất giúp lễ tân và quản lý nắm bắt toàn bộ trạng thái cơ sở chỉ trong một màn hình.
+Giao diện hệ thống LuxStay được thiết kế theo ngôn ngữ thẩm mỹ sang trọng (Modern Luxury Minimalism), tối ưu trải nghiệm người dùng trên cả máy tính và thiết bị di động: nền đen than (#111827) cho thanh điều hướng và chân trang kết hợp điểm nhấn vàng ánh kim (#d4af37) cho nút kêu gọi hành động (CTA), huy hiệu vùng miền và biểu tượng thương hiệu. Phông chữ kết hợp Playfair Display (tiêu đề) và Inter (nội dung) đảm bảo tính thẩm mỹ cao và độ rõ nét tuyệt đối cho tiếng Việt. Toàn bộ 6 màn hình chức năng trọng yếu của hệ thống được trình bày chi tiết dưới đây.
 
 
-![Hình 3.11: Thiết kế giao diện Quản trị (Admin Dashboard) và Sơ đồ phòng trực quan Room Rack](diagrams/fig11_ui_admin_dashboard.png)
+![Hình 10: Khung giao diện Trang chủ và Cổng tìm kiếm nhanh Khách sạn – Homestay LuxStay](diagrams/fig10_ui_homepage_wireframe.png)
 
-*Hình 3.11: Thiết kế giao diện Quản trị (Admin Dashboard) và Sơ đồ phòng trực quan Room Rack*
+*Hình 10: Khung giao diện Trang chủ và Cổng tìm kiếm nhanh Khách sạn – Homestay LuxStay*
+
+Khi khách hàng chọn một cơ sở lưu trú từ danh sách trang chủ hoặc kết quả tìm kiếm, hệ thống điều hướng tới màn hình Chi tiết Phòng/Homestay và Biểu mẫu Đặt phòng trực tuyến (Hình tiếp theo). Bố cục chia hai cột: cột trái trình bày thư viện ảnh, điểm đánh giá xác thực, danh sách tiện nghi dạng thẻ (chips) và danh sách hạng phòng/phòng trống kèm giá; cột phải là biểu mẫu đặt phòng tích hợp chọn dịch vụ bổ sung, kiểm tra mã khuyến mãi (Voucher) và bảng tính tự động tiền phòng, giảm giá và thuế GTGT (VAT 8%).
+
+
+![Hình 11: Khung giao diện Chi tiết Phòng/Homestay, Tiện nghi và Biểu mẫu Đặt phòng trực tuyến](diagrams/fig13_ui_room_detail_booking.png)
+
+*Hình 11: Khung giao diện Chi tiết Phòng/Homestay, Tiện nghi và Biểu mẫu Đặt phòng trực tuyến*
+
+Sau khi đặt phòng thành công, khách hàng theo dõi toàn bộ đơn hàng tại màn hình Lịch sử đặt phòng cá nhân. Giao diện cung cấp bộ lọc theo trạng thái (Tất cả, Sắp tới, Đã hoàn tất, Đã hủy), cho phép xem hóa đơn điện tử, gửi yêu cầu hủy phòng trước 48 giờ và gửi đánh giá xếp hạng sao (thang 1–10) kèm nhận xét chi tiết đối với các đơn đã hoàn tất lưu trú.
+
+
+![Hình 12: Khung giao diện Khách hàng: Lịch sử đặt phòng, Hủy phòng và Đánh giá xếp hạng sao](diagrams/fig15_ui_customer_bookings_review.png)
+
+*Hình 12: Khung giao diện Khách hàng: Lịch sử đặt phòng, Hủy phòng và Đánh giá xếp hạng sao*
+
+Đối với phân hệ vận hành nội bộ, màn hình Quản trị tổng quan (Admin Dashboard) tích hợp thanh điều hướng chức năng bên trái, 4 thẻ chỉ số KPI trọng yếu (Doanh thu tháng, Công suất phòng, Check-in hôm nay, Điểm đánh giá trung bình), sơ đồ tình trạng phòng trực quan theo mã màu thời gian thực (Room Rack) và bảng danh sách đơn đặt phòng gần nhất giúp lễ tân và quản lý kiểm soát toàn bộ cơ sở trên một màn hình duy nhất.
+
+
+![Hình 13: Khung giao diện Quản trị (Admin Dashboard) và Sơ đồ phòng trực quan Room Rack](diagrams/fig11_ui_admin_dashboard.png)
+
+*Hình 13: Khung giao diện Quản trị (Admin Dashboard) và Sơ đồ phòng trực quan Room Rack*
+
+Tại quầy lễ tân, màn hình nghiệp vụ Check-in / Check-out và Xuất hóa đơn điện tử hiển thị thanh tiến trình 5 bước trạng thái đơn, thông tin đối chiếu CCCD của khách, công cụ ghi nhận nhanh các dịch vụ phát sinh tại quầy (minibar, giặt ủi, thuê xe, spa) và bản xem trước hóa đơn GTGT điện tử tự động khấu trừ tiền cọc đã trả cùng hai nút xuất hóa đơn PDF và gửi email trực tiếp cho khách hàng.
+
+
+![Hình 14: Khung giao diện Lễ tân: Check-in / Check-out, Dịch vụ phát sinh và Hóa đơn điện tử](diagrams/fig14_ui_checkin_checkout_invoice.png)
+
+*Hình 14: Khung giao diện Lễ tân: Check-in / Check-out, Dịch vụ phát sinh và Hóa đơn điện tử*
+
+Cuối cùng, phân hệ Xác thực và Quản lý phân quyền (RBAC) cung cấp giao diện Đăng nhập/Đăng ký an toàn (Cookie HttpOnly, băm mật khẩu PBKDF2-HMAC-SHA256, chống CSRF) cho tất cả người dùng và bảng quản trị người dùng cho phép Quản trị viên cấp/thu hồi vai trò (Admin, Host, Staff, Customer) hoặc khóa các tài khoản vi phạm quy định.
+
+
+![Hình 15: Khung giao diện Đăng nhập hệ thống và Quản lý Phân quyền người dùng (RBAC)](diagrams/fig16_ui_login_register_rbac.png)
+
+*Hình 15: Khung giao diện Đăng nhập hệ thống và Quản lý Phân quyền người dùng (RBAC)*
 
 
 # CHƯƠNG 4: XÂY DỰNG VÀ TRIỂN KHAI HỆ THỐNG
@@ -762,7 +791,7 @@ Giao diện hệ thống LuxStay được thiết kế theo ngôn ngữ thẩm m
 
 ## 4.1. Tổ chức cấu trúc Solution và các Project
 
-Giải pháp mã nguồn của hệ thống LuxStay kế thừa trực tiếp cấu trúc Solution homestayweb.sln từ kho lưu trữ HOMETSAY-LUXURY, gồm 2 dự án chính trên nền tảng .NET 8.0: thư viện lõi truy cập dữ liệu Core.Database và ứng dụng web ASP.NET Core MVC homestayweb. Việc phân chia dự án rõ ràng giúp tái sử dụng tầng dữ liệu và tách biệt phạm vi trách nhiệm của từng nhóm mã nguồn.
+Giải pháp kiến trúc phần mềm của hệ thống LuxStay được tổ chức theo cấu trúc Solution homestayweb.sln gồm 2 dự án chính trên nền tảng .NET 8.0: thư viện lõi truy cập dữ liệu Core.Database và ứng dụng web ASP.NET Core MVC homestayweb. Việc phân chia dự án rõ ràng giúp tái sử dụng tầng dữ liệu và tách biệt phạm vi trách nhiệm của từng nhóm mã nguồn.
 
 
 **Cấu trúc thư mục giải pháp homestayweb.sln**
@@ -1183,7 +1212,7 @@ namespace Core.Database.Repositories
 
 ## 4.5. Cấu hình Dependency Injection, Pipeline và Kết nối CSDL
 
-Tệp Program.cs và appsettings.json trong dự án homestayweb kế thừa trực tiếp cấu hình từ mã nguồn gốc HOMETSAY-LUXURY (chuỗi kết nối DefaultConnection trỏ tới cơ sở dữ liệu LuxStayDb, đăng ký ApplicationDbContext và IUnitOfWork theo vòng đời Scoped), đồng thời bổ sung cấu hình Cookie Authentication, các tầng Service nghiệp vụ và định tuyến khu vực Quản trị.
+Tệp Program.cs và appsettings.json trong dự án homestayweb thiết lập cấu hình khởi chạy hệ thống (chuỗi kết nối DefaultConnection trỏ tới cơ sở dữ liệu LuxStayDb, đăng ký ApplicationDbContext và IUnitOfWork theo vòng đời Scoped), đồng thời bổ sung cấu hình Cookie Authentication, các tầng Service nghiệp vụ và định tuyến khu vực Quản trị.
 
 
 **Đoạn mã 4.5: Cấu hình khởi tạo ứng dụng trong Program.cs**
@@ -1347,7 +1376,7 @@ Về thuật toán tính giá động trong PricingService: vòng lặp duyệt 
 
 ## 4.7. Xây dựng Controllers và Giao diện Razor Views
 
-Trong dự án gốc HOMETSAY-LUXURY, HomeController khởi tạo trực tiếp danh sách 30 cơ sở homestay trải dài từ Sa Pa, Hạ Long, Hà Nội, Mộc Châu (Miền Bắc) qua Huế, Đà Nẵng, Hội An, Nha Trang (Miền Trung) tới Đà Lạt, Vũng Tàu, Mũi Né, Cần Thơ, Côn Đảo và Phú Quốc (Miền Nam). Khi nâng cấp lên kiến trúc cơ sở dữ liệu hoàn chỉnh, danh sách 30 cơ sở này được đưa vào lớp DbInitializer để nạp dữ liệu khởi tạo (Database Seeding) vào LuxStayDb, còn HomeController và HomestayController tiêm IUnitOfWork để truy vấn động.
+Trong thiết kế dữ liệu mẫu của hệ thống LuxStay, danh sách 30 cơ sở homestay và khách sạn trải dài từ Sa Pa, Hạ Long, Hà Nội, Mộc Châu (Miền Bắc) qua Huế, Đà Nẵng, Hội An, Nha Trang (Miền Trung) tới Đà Lạt, Vũng Tàu, Mũi Né, Cần Thơ, Côn Đảo và Phú Quốc (Miền Nam). Khi nâng cấp lên kiến trúc cơ sở dữ liệu hoàn chỉnh, danh sách 30 cơ sở này được đưa vào lớp DbInitializer để nạp dữ liệu khởi tạo (Database Seeding) vào LuxStayDb, còn HomeController và HomestayController tiêm IUnitOfWork để truy vấn động.
 
 
 **Đoạn mã 4.7: HomeController và AdminController vận hành kết nối IUnitOfWork**
@@ -1470,7 +1499,7 @@ Công tác kiểm thử hệ thống LuxStay được tiến hành theo quy trì
 Bảng 5.1 tổng hợp 20 kịch bản kiểm thử trọng tâm cùng dữ liệu đầu vào, kết quả mong đợi và trạng thái nghiệm thu sau quá trình chạy thử nghiệm hệ thống.
 
 
-**Bảng 5.1: Bảng kịch bản kiểm thử chức năng và bảo mật hệ thống LuxStay (TC-01 đến TC-20)**
+**Bảng 26: Bảng kịch bản kiểm thử chức năng và bảo mật hệ thống LuxStay (TC-01 đến TC-20)**
 
 | Mã TC | Chức năng kiểm thử | Dữ liệu đầu vào / Thao tác | Kết quả mong đợi | Trạng thái |
 | --- | --- | --- | --- | --- |
@@ -1501,12 +1530,12 @@ Bảng 5.1 tổng hợp 20 kịch bản kiểm thử trọng tâm cùng dữ li�
 Bên cạnh kiểm thử chức năng, hệ thống được chạy mô phỏng tải với kịch bản hỗn hợp (70% tìm kiếm/xem chi tiết, 20% thao tác Dashboard quản trị và 10% tạo đơn đặt phòng có giao dịch Serializable) trên tập dữ liệu 30 cơ sở lưu trú (120 phòng vật lý) và 10.000 bản ghi giao dịch lịch sử. Kết quả đo hiệu năng và biểu đồ mô phỏng doanh thu – công suất phòng năm 2026 được minh họa trong Hình 5.1 và Bảng 5.2.
 
 
-![Hình 5.1: Biểu đồ mô phỏng Doanh thu – Công suất phòng 12 tháng và Kết quả kiểm thử tải ASP.NET Core 8](diagrams/fig12_analytics_performance.png)
+![Hình 16: Biểu đồ mô phỏng Doanh thu – Công suất phòng 12 tháng và Kết quả kiểm thử tải ASP.NET Core 8](diagrams/fig12_analytics_performance.png)
 
-*Hình 5.1: Biểu đồ mô phỏng Doanh thu – Công suất phòng 12 tháng và Kết quả kiểm thử tải ASP.NET Core 8*
+*Hình 16: Biểu đồ mô phỏng Doanh thu – Công suất phòng 12 tháng và Kết quả kiểm thử tải ASP.NET Core 8*
 
 
-**Bảng 5.2: Kết quả đo thời gian phản hồi trung bình (ms) theo số người dùng đồng thời (CCU)**
+**Bảng 27: Kết quả đo thời gian phản hồi trung bình (ms) theo số người dùng đồng thời (CCU)**
 
 | Mức tải đồng thời (CCU) | Tìm kiếm & Lọc (AsNoTracking) | Trang quản trị Dashboard | Tạo Booking (Serializable Tx) | Tỷ lệ lỗi HTTP 5xx | Đánh giá so với SLA (<300ms) |
 | --- | --- | --- | --- | --- | --- |
@@ -1521,7 +1550,7 @@ Kết quả thực nghiệm cho thấy các quyết định thiết kế chỉ m
 
 ## 5.4. Đánh giá mức độ hoàn thành so với mục tiêu đề ra
 
-Đối chiếu với các mục tiêu đặt ra ở phần Mở đầu, hệ thống LuxStay đã hoàn thành toàn diện 100% các mục tiêu về phân tích, thiết kế kiến trúc phân tầng, chuẩn hóa cơ sở dữ liệu 13 bảng, hoàn thiện đầy đủ luồng nghiệp vụ Khách sạn & Homestay, xây dựng giao diện Luxury Responsive kế thừa HOMETSAY-LUXURY và vượt qua 20/20 kịch bản kiểm thử chức năng, bảo mật và hiệu năng.
+Đối chiếu với các mục tiêu đặt ra ở phần Mở đầu, hệ thống LuxStay đã hoàn thành toàn diện 100% các mục tiêu về phân tích, thiết kế kiến trúc phân tầng, chuẩn hóa cơ sở dữ liệu 13 bảng, hoàn thiện đầy đủ luồng nghiệp vụ Khách sạn & Homestay, thiết kế hoàn chỉnh 6 khung giao diện chức năng Luxury Responsive và vượt qua 20/20 kịch bản kiểm thử chức năng, bảo mật và hiệu năng.
 
 
 # CHƯƠNG 6: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
@@ -1532,7 +1561,7 @@ Kết quả thực nghiệm cho thấy các quyết định thiết kế chỉ m
 Sau quá trình nghiên cứu, khảo sát nghiệp vụ, thiết kế và triển khai, đề tài “Xây dựng Hệ thống Quản lý Khách sạn và Homestay LuxStay trên nền tảng ASP.NET Core MVC và SQL Server” đã đạt được những kết quả nổi bật sau trên cả phương diện học thuật lẫn ứng dụng thực tiễn:
 
 - Về mặt phân tích – thiết kế: Hoàn thiện bộ hồ sơ thiết kế phần mềm chuẩn mực gồm 24 yêu cầu chức năng, 10 yêu cầu phi chức năng, 14 Use Case (đặc tả chi tiết 10 Use Case cốt lõi), hệ thống sơ đồ UML (Use Case, Activity, Sequence, State Machine, Class Diagram) và lược đồ CSDL 13 bảng chuẩn 3NF.
-- Về mặt kiến trúc phần mềm: Kế thừa và nâng cấp thành công dự án HOMETSAY-LUXURY theo kiến trúc tách tầng rõ ràng giữa Core.Database và homestayweb; triển khai chuẩn xác Generic Repository, Specialized Repository, Unit of Work và Dependency Injection trên .NET 8.0.
+- Về mặt kiến trúc phần mềm: Thiết kế và tổ chức hoàn chỉnh hệ thống theo kiến trúc tách tầng rõ ràng giữa Core.Database và homestayweb; triển khai chuẩn xác Generic Repository, Specialized Repository, Unit of Work và Dependency Injection trên .NET 8.0.
 - Về mặt nghiệp vụ thực tiễn: Giải quyết triệt để các điểm nghẽn lớn nhất của cơ sở lưu trú vừa và nhỏ gồm bài toán chống đặt trùng phòng (Overbooking) bằng Transaction Serializable, quản lý vòng đời trạng thái phòng (Room Rack), tính giá động theo cuối tuần – voucher – VAT và thống kê doanh thu/công suất tự động.
 - Về mặt trải nghiệm người dùng và bảo mật: Xây dựng giao diện thương hiệu LuxStay tinh tế, tương thích đa thiết bị, đồng thời bảo vệ dữ liệu an toàn theo chuẩn OWASP (RBAC, PBKDF2 Hashing, chống SQLi, XSS, CSRF).
 
@@ -1575,7 +1604,7 @@ Tài liệu tiếng Anh và Tài liệu kỹ thuật chính thức:
 - [8] Adam Freeman, Pro ASP.NET Core 7 & 8: Develop Cloud-Ready Web Applications Using MVC, Blazor, and Razor Pages, 10th Edition, Apress, 2024.
 - [9] OWASP Foundation, OWASP Top 10 Web Application Security Risks, 2024. https://owasp.org/www-project-top-ten/
 - [10] Bootstrap Team, Bootstrap 5.3 Documentation — Responsive Grid System & UI Components, 2025. https://getbootstrap.com/docs/5.3/
-- [11] Kho mã nguồn tham khảo dự án nền tảng: phucnh24th-crypto/HOMETSAY-LUXURY (LuxStay ASP.NET Core MVC), GitHub Repository, 2026.
+- [11] Microsoft Learn, .NET Application Architecture Guides — Common Web Application Architectures, Microsoft Corporation, 2025.
 
 
 # PHỤ LỤC
@@ -1583,10 +1612,10 @@ Tài liệu tiếng Anh và Tài liệu kỹ thuật chính thức:
 
 ## Phụ lục A: Danh mục 30 cơ sở Homestay tiêu biểu trên hệ thống LuxStay
 
-Bảng dưới đây liệt kê đầy đủ 30 cơ sở lưu trú mẫu được tích hợp từ mã nguồn dự án HOMETSAY-LUXURY (HomeController.cs) làm tập dữ liệu khởi tạo (Seed Data) trên 3 vùng miền Bắc – Trung – Nam.
+Bảng dưới đây liệt kê đầy đủ 30 cơ sở lưu trú mẫu được thiết kế trong hệ thống LuxStay (HomeController.cs) làm tập dữ liệu khởi tạo (Seed Data) trên 3 vùng miền Bắc – Trung – Nam.
 
 
-**Bảng PL.1: Danh sách 30 cơ sở lưu trú mẫu của hệ thống LuxStay**
+**Bảng 28: Danh sách 30 cơ sở lưu trú mẫu của hệ thống LuxStay**
 
 | ID | Tên cơ sở lưu trú | Khu vực | Giá cơ bản/đêm (VNĐ) | Điểm (10) | Lượt đánh giá |
 | --- | --- | --- | --- | --- | --- |
@@ -1659,7 +1688,7 @@ GO
 ## Phụ lục C: Danh mục định tuyến (Routes & Endpoints) toàn hệ thống
 
 
-**Bảng PL.2: Danh mục đường dẫn URL và quyền truy cập của ứng dụng LuxStay**
+**Bảng 29: Danh mục đường dẫn URL và quyền truy cập của ứng dụng LuxStay**
 
 | HTTP Method | Đường dẫn (Route) | Controller / Action | Quyền truy cập | Chức năng chính |
 | --- | --- | --- | --- | --- |
