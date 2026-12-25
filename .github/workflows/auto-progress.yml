@@ -1,21 +1,24 @@
 name: Auto Commit Report Progress (Every 15 Minutes)
 
 on:
-  schedule:
-    - cron: '*/15 * * * *'
   workflow_dispatch:
+    inputs:
+      interval_seconds:
+        description: 'Khoảng cách giữa mỗi lần commit (giây, mặc định 900 = 15 phút)'
+        required: false
+        default: '900'
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: auto-progress-report
   cancel-in-progress: false
 
 jobs:
-  publish-next-4-pages:
+  publish-every-15-minutes:
     runs-on: ubuntu-latest
+    timeout-minutes: 240
     steps:
       - name: Checkout main branch
         uses: actions/checkout@v4
@@ -23,74 +26,67 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Check progress and publish next 4-page milestone
-        id: publish
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run exact 15-minute commit loop until end of Chapter 3
         run: |
+          set -e
+          INTERVAL="${{ github.event.inputs.interval_seconds || '900' }}"
           STATE_FILE=".github/progress_state.json"
-          if [ ! -f "$STATE_FILE" ]; then
-            echo "State file not found. Stopping."
-            exit 0
-          fi
-
-          COMPLETED=$(jq -r '.completed' "$STATE_FILE")
-          CURRENT=$(jq -r '.current_step' "$STATE_FILE")
-          TOTAL=$(jq -r '.total_steps' "$STATE_FILE")
-
-          if [ "$COMPLETED" = "true" ] || [ "$CURRENT" -ge "$TOTAL" ]; then
-            echo "Đã hoàn thành toàn bộ các đợt commit đến hết Chương 3 ($CURRENT/$TOTAL). Tự động dừng."
-            gh workflow disable "auto-progress.yml" 2>/dev/null || true
-            exit 0
-          fi
-
-          NEXT=$((CURRENT + 1))
-          echo "Publishing milestone step $NEXT of $TOTAL..."
-
-          git fetch origin refs/heads/draft-milestones:refs/remotes/origin/draft-milestones
-          git show origin/draft-milestones:milestones/manifest.json > /tmp/manifest.json
-
-          FOLDER=$(jq -r --argjson s "$NEXT" '.steps[] | select(.step == $s) | .folder' /tmp/manifest.json)
-          COMMIT_MSG=$(jq -r --argjson s "$NEXT" '.steps[] | select(.step == $s) | .commit_message' /tmp/manifest.json)
-          PAGES=$(jq -r --argjson s "$NEXT" '.steps[] | select(.step == $s) | .actual_pages' /tmp/manifest.json)
-
-          if [ -z "$FOLDER" ] || [ "$FOLDER" = "null" ]; then
-            echo "No milestone found for step $NEXT. Stopping."
-            exit 0
-          fi
-
-          # Replace report/ with exact next 4-page milestone
-          rm -rf report
-          mkdir -p report
-          git archive origin/draft-milestones "milestones/${FOLDER}/report" | tar -x --strip-components=3 -C report
-
-          # Update state file
-          IS_DONE="false"
-          if [ "$NEXT" -ge "$TOTAL" ]; then
-            IS_DONE="true"
-          fi
-          jq -n \
-            --argjson cur "$NEXT" \
-            --argjson tot "$TOTAL" \
-            --argjson done "$IS_DONE" \
-            --argjson pg "$PAGES" \
-            --arg msg "$COMMIT_MSG" \
-            '{current_step: $cur, total_steps: $tot, current_pages: $pg, completed: $done, last_message: $msg}' \
-            > "$STATE_FILE"
 
           git config user.name "phucnh24th-crypto"
           git config user.email "phucnh24th-crypto@users.noreply.github.com"
 
-          git add report/ "$STATE_FILE"
-          if git diff --cached --quiet; then
-            echo "No changes to commit."
-            exit 0
-          fi
+          git fetch origin refs/heads/draft-milestones:refs/remotes/origin/draft-milestones
+          git show origin/draft-milestones:milestones/manifest.json > /tmp/manifest.json
 
-          git commit -m "$COMMIT_MSG"
-          git push origin main
+          while true; do
+            git pull --rebase origin main
 
-          if [ "$IS_DONE" = "true" ]; then
-            echo "Đã hoàn thành hết Chương 3 ($PAGES trang). Vô hiệu hóa lịch tự động."
-            gh workflow disable "auto-progress.yml" 2>/dev/null || true
-          fi
+            COMPLETED=$(jq -r '.completed' "$STATE_FILE")
+            CURRENT=$(jq -r '.current_step' "$STATE_FILE")
+            TOTAL=$(jq -r '.total_steps' "$STATE_FILE")
+
+            if [ "$COMPLETED" = "true" ] || [ "$CURRENT" -ge "$TOTAL" ]; then
+              echo "Đã hoàn thành hết Chương 3 ($CURRENT/$TOTAL). Dừng tự động."
+              break
+            fi
+
+            NEXT=$((CURRENT + 1))
+            FOLDER=$(jq -r --argjson s "$NEXT" '.steps[] | select(.step == $s) | .folder' /tmp/manifest.json)
+            COMMIT_MSG=$(jq -r --argjson s "$NEXT" '.steps[] | select(.step == $s) | .commit_message' /tmp/manifest.json)
+            PAGES=$(jq -r --argjson s "$NEXT" '.steps[] | select(.step == $s) | .actual_pages' /tmp/manifest.json)
+
+            echo "[$(date -u +'%Y-%m-%d %H:%M:%S UTC')] Publishing step $NEXT/$TOTAL ($PAGES trang): $COMMIT_MSG"
+
+            rm -rf report
+            mkdir -p report
+            git archive origin/draft-milestones "milestones/${FOLDER}/report" | tar -x --strip-components=3 -C report
+
+            IS_DONE="false"
+            if [ "$NEXT" -ge "$TOTAL" ]; then
+              IS_DONE="true"
+            fi
+
+            jq -n \
+              --argjson cur "$NEXT" \
+              --argjson tot "$TOTAL" \
+              --argjson done "$IS_DONE" \
+              --argjson pg "$PAGES" \
+              --arg msg "$COMMIT_MSG" \
+              '{current_step: $cur, total_steps: $tot, current_pages: $pg, completed: $done, last_message: $msg}' \
+              > "$STATE_FILE"
+
+            git add report/ "$STATE_FILE"
+            if ! git diff --cached --quiet; then
+              git commit -m "$COMMIT_MSG"
+              git push origin main
+              echo "Đã push thành công đợt $NEXT/$TOTAL ($PAGES trang)."
+            fi
+
+            if [ "$IS_DONE" = "true" ]; then
+              echo "Đã hoàn tất đến hết Chương 3 ($PAGES trang). Tự động dừng!"
+              break
+            fi
+
+            echo "Đang chờ đúng ${INTERVAL} giây (15 phút) trước đợt tiếp theo..."
+            sleep "$INTERVAL"
+          done
