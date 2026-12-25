@@ -4,7 +4,7 @@
 - **Trường:** Trường Đại học Kinh tế Công nghiệp Long An (DLA) – Khoa Công nghệ Thông tin
 - **File Word (`.docx`):** [BaoCao_QuanLy_KhachSan_Homestay.docx](BaoCao_QuanLy_KhachSan_Homestay.docx)
 - **File PDF (`.pdf`):** [BaoCao_QuanLy_KhachSan_Homestay.pdf](BaoCao_QuanLy_KhachSan_Homestay.pdf)
-- **Tiến độ cập nhật:** Đợt 1/12 – Tổng 4 trang A4
+- **Tiến độ cập nhật:** Đợt 2/12 – Tổng 8 trang A4
 
 ---
 
