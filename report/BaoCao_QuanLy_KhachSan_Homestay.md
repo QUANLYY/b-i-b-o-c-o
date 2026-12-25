@@ -4,7 +4,7 @@
 - **Trường:** Trường Đại học Kinh tế Công nghiệp Long An (DLA) – Khoa Công nghệ Thông tin
 - **File Word (`.docx`):** [BaoCao_QuanLy_KhachSan_Homestay.docx](BaoCao_QuanLy_KhachSan_Homestay.docx)
 - **File PDF (`.pdf`):** [BaoCao_QuanLy_KhachSan_Homestay.pdf](BaoCao_QuanLy_KhachSan_Homestay.pdf)
-- **Tiến độ cập nhật:** Đợt 4/12 – Tổng 16 trang A4
+- **Tiến độ cập nhật:** Đợt 5/12 – Tổng 20 trang A4
 
 ---
 
@@ -22,6 +22,13 @@
   - 1.3. Những khó khăn, hạn chế của phương thức quản lý thủ công
   - 1.4. Khảo sát một số phần mềm và nền tảng hiện có
   - 1.5. Đề xuất giải pháp và phạm vi bài toán
+- **CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ SỬ DỤNG**
+  - 2.1. Phân tích thiết kế hướng đối tượng với chuẩn UML 2.5
+  - 2.2. Nền tảng .NET 8 và mô hình kiến trúc ASP.NET Core MVC
+  - 2.3. Entity Framework Core và mẫu thiết kế Repository – Unit of Work
+  - 2.4. Hệ quản trị cơ sở dữ liệu Microsoft SQL Server và chuẩn hóa dữ liệu
+  - 2.5. Công nghệ thiết kế giao diện web và khả năng đáp ứng thiết bị
+  - 2.6. Nguyên tắc đảm bảo an toàn thông tin cho hệ thống web
 
 ---
 
@@ -147,3 +154,79 @@ Từ những phân tích ở trên, nhóm đề xuất mô hình Hệ thống Qu
 
 - Phân hệ dành cho Khách hàng (Customer Portal): Cho phép khách vãng lai xem danh sách cơ sở theo 3 miền Bắc – Trung – Nam, tìm kiếm phòng trống theo ngày nhận/trả và số người, lọc theo giá và tiện nghi; khách đã đăng nhập có thể đặt phòng trực tuyến, chọn dịch vụ kèm theo, nhập mã giảm giá, theo dõi lịch sử đơn, hủy phòng theo quy định và gửi đánh giá sau khi trả phòng.
 - Phân hệ dành cho Lễ tân và Quản trị viên (Operations & Admin PMS): Cung cấp sơ đồ trạng thái phòng trực quan (Room Rack), quản lý duyệt đơn đặt phòng, xử lý Check-in và Check-out, ghi nhận dịch vụ phát sinh tại quầy, tự động tính và xuất hóa đơn thanh toán, quản lý danh mục cơ sở – hạng phòng – khuyến mãi – tài khoản phân quyền và xem thống kê doanh thu, công suất phòng.
+
+
+# CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ SỬ DỤNG
+
+
+## 2.1. Phân tích thiết kế hướng đối tượng với chuẩn UML 2.5
+
+Ngôn ngữ mô hình hóa thống nhất (UML – Unified Modeling Language) là tập hợp các ký pháp đồ họa tiêu chuẩn dùng để đặc tả, trực quan hóa và lập tài liệu cho hệ thống phần mềm theo hướng đối tượng. Thay vì mô tả hệ thống thuần túy bằng văn bản dài dễ gây hiểu nhầm giữa các thành viên trong nhóm, UML cho phép nhìn hệ thống dưới nhiều góc độ bổ trợ nhau từ yêu cầu người dùng cho tới cấu trúc dữ liệu.
+
+Trong báo cáo này, nhóm sử dụng 5 loại sơ đồ UML trọng tâm phù hợp với bài toán quản lý lưu trú:
+
+- Sơ đồ Use Case (Use Case Diagram): Xác định ranh giới hệ thống, các nhóm tác nhân tham gia và những chức năng chính mà từng tác nhân được phép thực hiện, cùng quan hệ bắt buộc (include) hay mở rộng tùy chọn (extend).
+- Sơ đồ hoạt động (Activity Diagram): Mô tả luồng công việc theo từng bước và sự phối hợp giữa các bên liên quan (Khách hàng, Hệ thống, Lễ tân) qua các làn phân trách nhiệm (Swimlanes).
+- Sơ đồ tuần tự (Sequence Diagram): Làm rõ thứ tự trao đổi thông điệp theo trục thời gian giữa trình duyệt, lớp điều khiển, tầng nghiệp vụ và cơ sở dữ liệu trong các thao tác quan trọng như tìm phòng và đặt phòng.
+- Sơ đồ trạng thái (State Machine Diagram): Kiểm soát chặt chẽ các trạng thái hợp lệ và điều kiện chuyển đổi của đơn đặt phòng cũng như trạng thái vật lý của từng phòng.
+- Sơ đồ lớp (Class Diagram): Thể hiện cấu trúc các lớp đối tượng, giao diện trừu tượng và mối quan hệ kế thừa, phụ thuộc giữa các thành phần phần mềm.
+
+
+## 2.2. Nền tảng .NET 8 và mô hình kiến trúc ASP.NET Core MVC
+
+.NET 8 là phiên bản hỗ trợ dài hạn (LTS) của nền tảng phát triển phần mềm mã nguồn mở do Microsoft duy trì, chạy ổn định trên cả Windows, Linux và macOS. Trên nền tảng này, ASP.NET Core MVC cung cấp khung làm việc mạnh mẽ để phát triển ứng dụng web quản lý có cấu trúc rõ ràng dựa trên ba thành phần tách biệt:
+
+- Model: Biểu diễn dữ liệu nghiệp vụ của hệ thống (cơ sở lưu trú, hạng phòng, phòng, đơn đặt phòng, hóa đơn...) cùng các quy tắc kiểm tra tính hợp lệ của dữ liệu đầu vào.
+- View: Phụ trách hiển thị giao diện HTML cho người dùng thông qua bộ kết xuất Razor. Một ưu điểm quan trọng của Razor là cơ chế tự động mã hóa chuỗi ký tự đặc biệt trước khi xuất ra trình duyệt, góp phần giảm nguy cơ chèn mã độc giao diện.
+- Controller: Tiếp nhận yêu cầu HTTP từ trình duyệt theo quy tắc định tuyến (Routing), gọi tầng nghiệp vụ để xử lý dữ liệu và trả về giao diện hoặc kết quả phù hợp cho người dùng.
+
+Bên cạnh mô hình MVC, ASP.NET Core tích hợp sẵn cơ chế Tiêm phụ thuộc (Dependency Injection) và đường ống xử lý Middleware. Nhờ đó, các thành phần như xác thực đăng nhập, kiểm tra phân quyền, xử lý lỗi tập trung và kết nối cơ sở dữ liệu được cấu hình thống nhất ở một nơi, giúp việc bảo trì và làm việc nhóm trở nên thuận tiện.
+
+
+## 2.3. Entity Framework Core và mẫu thiết kế Repository – Unit of Work
+
+Entity Framework Core (EF Core) là công cụ ánh xạ đối tượng – quan hệ (ORM) tiêu chuẩn trong hệ sinh thái .NET. Khi áp dụng hướng tiếp cận Code-First, lập trình viên định nghĩa các lớp thực thể và các mối quan hệ khóa ngoại trước, sau đó sử dụng cơ chế Migrations để tạo và đồng bộ cấu trúc bảng trong SQL Server qua từng phiên bản phát triển. Cách làm này giúp nhóm dễ dàng theo dõi lịch sử thay đổi cơ sở dữ liệu và hạn chế sai lệch cấu trúc giữa máy của các thành viên.
+
+Để tránh tình trạng các câu truy vấn dữ liệu nằm rải rác trong nhiều Controller gây khó kiểm soát, thiết kế kiến trúc của hệ thống áp dụng kết hợp hai mẫu thiết kế phổ biến:
+
+- Mẫu Repository (Generic Repository và Specialized Repository): Đóng gói các thao tác thêm, đọc, sửa, xóa dùng chung cho mọi bảng và gom các truy vấn đặc thù (như tìm phòng trống theo khoảng ngày, lọc tiện nghi) vào từng lớp chuyên trách.
+- Mẫu Unit of Work: Điều phối nhiều Repository dùng chung một phiên kết nối cơ sở dữ liệu và hỗ trợ gom nhóm giao dịch. Nhờ vậy, các thao tác liên bảng như tạo đơn đặt phòng đồng thời khởi tạo hóa đơn và trừ lượt mã khuyến mãi sẽ được xác nhận cùng lúc hoặc hủy toàn bộ nếu xảy ra lỗi.
+
+
+## 2.4. Hệ quản trị cơ sở dữ liệu Microsoft SQL Server và chuẩn hóa dữ liệu
+
+Microsoft SQL Server là hệ quản trị cơ sở dữ liệu quan hệ phổ biến trong các bài toán quản lý doanh nghiệp nhờ khả năng xử lý giao dịch ổn định, tương thích tốt với nền tảng .NET và hỗ trợ đầy đủ các ràng buộc toàn vẹn dữ liệu. Trong nghiệp vụ quản lý khách sạn và homestay, hai đặc tính quan trọng nhất của SQL Server được khai thác là quản lý giao dịch theo chuẩn ACID và hệ thống chỉ mục (Index).
+
+Cụ thể, tính chất cô lập giao dịch (Isolation) ở mức nghiêm ngặt giúp ngăn chặn trường hợp hai khách hàng cùng gửi yêu cầu đặt một phòng tại cùng thời điểm mà cả hai đều được duyệt. Trong khi đó, các chỉ mục Non-Clustered đặt trên các cột thường xuyên dùng để lọc như khu vực, giá phòng, mã phòng và ngày nhận – trả giúp giữ tốc độ tra cứu nhanh ngay cả khi dữ liệu giao dịch tích lũy qua nhiều năm.
+
+Về nguyên tắc thiết kế bảng, cơ sở dữ liệu của hệ thống được chuẩn hóa lần lượt qua 3 dạng chuẩn: dạng chuẩn 1NF (mỗi ô dữ liệu chỉ lưu giá trị nguyên tử, không có nhóm cột lặp), dạng chuẩn 2NF (mọi thuộc tính không khóa phụ thuộc đầy đủ vào khóa chính) và dạng chuẩn 3NF (loại bỏ phụ thuộc bắc cầu giữa các thuộc tính không khóa). Riêng với các thông tin lịch sử kế toán như đơn giá dịch vụ tại thời điểm khách sử dụng, hệ thống chủ động lưu lại bản sao đơn giá trong bảng chi tiết hóa đơn để tránh bị ảnh hưởng khi bảng giá niêm yết thay đổi về sau.
+
+
+## 2.5. Công nghệ thiết kế giao diện web và khả năng đáp ứng thiết bị
+
+Người dùng đặt phòng hiện nay truy cập bằng nhiều kích thước màn hình khác nhau từ điện thoại di động, máy tính bảng cho tới máy tính để bàn tại quầy lễ tân. Do đó, tầng giao diện được định hướng thiết kế theo chuẩn đáp ứng (Responsive Web Design) dựa trên các công nghệ phổ biến:
+
+- HTML5 và CSS3: Tổ chức bố cục trang web rõ ràng, dễ bảo trì, phân tách hoàn toàn phần cấu trúc nội dung với phần trình bày màu sắc, khoảng cách và kiểu chữ.
+- Bootstrap 5: Cung cấp hệ lưới 12 cột linh hoạt (hiển thị 3 thẻ cơ sở lưu trú trên một hàng ở màn hình máy tính và tự động thu gọn về 1 cột trên điện thoại) cùng bộ thành phần chuẩn như thanh điều hướng, bảng biểu, hộp thoại xác nhận và thẻ trạng thái.
+- JavaScript: Hỗ trợ các tương tác tức thì phía trình duyệt như kiểm tra sơ bộ ngày nhận – ngày trả hợp lệ, cập nhật tạm tính tiền phòng khi người dùng chọn thêm dịch vụ bổ sung và lọc nhanh danh sách.
+
+
+## 2.6. Nguyên tắc đảm bảo an toàn thông tin cho hệ thống web
+
+Do hệ thống lưu trữ thông tin cá nhân khách hàng (họ tên, số điện thoại, email, số CCCD khi nhận phòng) và số liệu tài chính của cơ sở lưu trú, các yêu cầu an toàn thông tin cơ bản cần được đưa vào ngay từ khâu thiết kế:
+
+- Xác thực và phân quyền theo vai trò (RBAC): Phân tách rạch ròi quyền hạn giữa Khách vãng lai, Khách hàng, Lễ tân/Chủ cơ sở và Quản trị viên; mọi chức năng quản trị đều yêu cầu kiểm tra vai trò ở phía máy chủ.
+- Bảo vệ mật khẩu người dùng: Không lưu mật khẩu dạng chữ thuần trong cơ sở dữ liệu; mật khẩu được chuyển qua thuật toán băm một chiều có kèm chuỗi ngẫu nhiên (Salt).
+- Phòng chống các lỗ hổng phổ biến: Sử dụng truy vấn tham số hóa qua ORM để tránh SQL Injection, mã hóa dữ liệu xuất ra HTML để phòng chống XSS và sử dụng mã xác thực phiên biểu mẫu (Anti-Forgery Token) chống giả mạo yêu cầu CSRF.
+
+
+**Bảng 3: Tổng hợp các công nghệ và công cụ định hướng sử dụng cho hệ thống LuxStay**
+
+| STT | Thành phần hệ thống | Công nghệ / Công cụ lựa chọn | Vai trò trong hệ thống |
+| --- | --- | --- | --- |
+| 1 | Mô hình hóa & Thiết kế | Chuẩn UML 2.5, ERD 3NF | Phân tích yêu cầu, sơ đồ hành vi, cấu trúc lớp và cơ sở dữ liệu |
+| 2 | Nền tảng phía máy chủ | ASP.NET Core MVC (.NET 8 LTS) | Xử lý yêu cầu web, điều phối nghiệp vụ, phân quyền và kết xuất giao diện |
+| 3 | Truy cập dữ liệu | Entity Framework Core 8, Repository & Unit of Work | Ánh xạ thực thể sang bảng CSDL và quản lý giao dịch nguyên tử |
+| 4 | Hệ quản trị CSDL | Microsoft SQL Server | Lưu trữ 13 bảng dữ liệu quan hệ LuxStayDb, chỉ mục và khóa toàn vẹn |
+| 5 | Giao diện người dùng | HTML5, CSS3, Bootstrap 5, JavaScript | Xây dựng giao diện khách hàng và bảng điều khiển quản trị tương thích đa thiết bị |
+| 6 | Quản lý phiên bản & Tài liệu | Git, GitHub, Microsoft Word | Lưu trữ tài liệu, phối hợp làm việc nhóm giữa các thành viên |
