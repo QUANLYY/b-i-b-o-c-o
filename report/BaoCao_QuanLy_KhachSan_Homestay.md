@@ -4,7 +4,7 @@
 - **Trường:** Trường Đại học Kinh tế Công nghiệp Long An (DLA) – Khoa Công nghệ Thông tin
 - **File Word (`.docx`):** [BaoCao_QuanLy_KhachSan_Homestay.docx](BaoCao_QuanLy_KhachSan_Homestay.docx)
 - **File PDF (`.pdf`):** [BaoCao_QuanLy_KhachSan_Homestay.pdf](BaoCao_QuanLy_KhachSan_Homestay.pdf)
-- **Tiến độ cập nhật:** Đợt 9/12 – Tổng 37 trang A4
+- **Tiến độ cập nhật:** Đợt 10/12 – Tổng 41 trang A4
 
 ---
 
@@ -600,3 +600,109 @@ Cấu trúc cột, kiểu dữ liệu, khóa chính, khóa ngoại và ràng bu�
 | Floor | INT | NOT NULL, DEFAULT 1 | Vị trí tầng hoặc khu vực |
 | Status | NVARCHAR(25) | NOT NULL | Available \| Reserved \| Occupied \| Cleaning \| Maintenance |
 | Notes | NVARCHAR(500) | NULL | Ghi chú tình trạng dọn phòng hoặc thiết bị cần sửa |
+
+
+**Bảng 21: Đặc tả bảng Amenities và HomestayAmenities (Tiện nghi)**
+
+| Tên cột | Kiểu dữ liệu | Khóa / Ràng buộc | Ý nghĩa nghiệp vụ |
+| --- | --- | --- | --- |
+| Amenities.Id | INT | PK, IDENTITY(1,1) | Mã tiện nghi |
+| Amenities.Name | NVARCHAR(100) | NOT NULL, UNIQUE | Tên tiện nghi (Hồ bơi vô cực, Bãi biển riêng, Spa...) |
+| Amenities.IconClass | NVARCHAR(80) | NULL | Mã biểu tượng hiển thị tương ứng trên giao diện |
+| Amenities.Category | NVARCHAR(50) | NULL | Phân nhóm tiện nghi (Thư giãn, Ẩm thực, Chung) |
+| HomestayAmenities.HomestayId | INT | PK, FK → Homestays(Id) | Khóa chính kép phần 1 trỏ tới cơ sở |
+| HomestayAmenities.AmenityId | INT | PK, FK → Amenities(Id) | Khóa chính kép phần 2 trỏ tới tiện nghi |
+| HomestayAmenities.IsHighlight | BIT | NOT NULL, DEFAULT 0 | Đánh dấu tiện nghi tiêu biểu ưu tiên hiển thị |
+
+
+**Bảng 22: Đặc tả bảng Users (Tài khoản người dùng và Phân quyền)**
+
+| Tên cột | Kiểu dữ liệu | Khóa / Ràng buộc | Ý nghĩa nghiệp vụ |
+| --- | --- | --- | --- |
+| Id | INT | PK, IDENTITY(1,1) | Mã định danh người dùng |
+| FullName | NVARCHAR(150) | NOT NULL | Họ và tên đầy đủ |
+| Email | NVARCHAR(150) | NOT NULL, UNIQUE | Email dùng để đăng nhập và nhận thông báo đơn |
+| PasswordHash | NVARCHAR(500) | NOT NULL | Chuỗi mật khẩu đã băm một chiều kèm salt |
+| PhoneNumber | NVARCHAR(20) | NULL | Số điện thoại liên hệ xác nhận lịch nhận phòng |
+| IdentityCard | NVARCHAR(20) | NULL | Số CCCD/Hộ chiếu đối chiếu khi làm thủ tục Check-in |
+| Role | NVARCHAR(20) | NOT NULL | Vai trò: Admin \| Host \| Staff \| Customer |
+| IsActive | BIT | NOT NULL, DEFAULT 1 | Trạng thái hoạt động của tài khoản |
+| CreatedAt | DATETIME2 | NOT NULL | Thời điểm đăng ký tài khoản |
+
+
+**Bảng 23: Đặc tả bảng Bookings (Đơn đặt phòng)**
+
+| Tên cột | Kiểu dữ liệu | Khóa / Ràng buộc | Ý nghĩa nghiệp vụ |
+| --- | --- | --- | --- |
+| Id | INT | PK, IDENTITY(1,1) | Mã khóa chính đơn đặt phòng |
+| BookingCode | NVARCHAR(30) | NOT NULL, UNIQUE | Mã đặt phòng hiển thị cho khách (VD: LSX-261201) |
+| UserId | INT | FK → Users(Id), NOT NULL | Khách hàng đứng tên đặt phòng |
+| HomestayId | INT | FK → Homestays(Id), NOT NULL | Cơ sở lưu trú được đặt |
+| RoomId | INT | FK → Rooms(Id), NOT NULL | Phòng vật lý được gán cho đơn |
+| PromotionId | INT | FK → Promotions(Id), NULL | Mã khuyến mãi áp dụng (nếu có) |
+| CheckInDate | DATE | NOT NULL | Ngày nhận phòng dự kiến |
+| CheckOutDate | DATE | NOT NULL, CHECK > CheckIn | Ngày trả phòng dự kiến |
+| ActualCheckIn | DATETIME2 | NULL | Thời điểm nhận phòng thực tế tại quầy |
+| ActualCheckOut | DATETIME2 | NULL | Thời điểm trả phòng thực tế |
+| GuestCount | INT | NOT NULL, CHECK > 0 | Số lượng khách lưu trú |
+| TotalAmount | DECIMAL(18,2) | NOT NULL | Tổng giá trị đơn hàng (VNĐ) |
+| Status | NVARCHAR(25) | NOT NULL | Pending \| Confirmed \| CheckedIn \| CheckedOut \| Completed \| Cancelled \| NoShow |
+| SpecialRequests | NVARCHAR(500) | NULL | Ghi chú yêu cầu thêm của khách hàng |
+| CreatedAt | DATETIME2 | NOT NULL | Thời điểm khởi tạo đơn đặt phòng |
+
+
+**Bảng 24: Đặc tả bảng Services và BookingServices (Dịch vụ bổ sung)**
+
+| Tên cột | Kiểu dữ liệu | Khóa / Ràng buộc | Ý nghĩa nghiệp vụ |
+| --- | --- | --- | --- |
+| Services.Id | INT | PK, IDENTITY(1,1) | Mã dịch vụ bổ sung |
+| Services.ServiceName | NVARCHAR(150) | NOT NULL | Tên dịch vụ (Đưa đón sân bay, Spa, Ăn sáng, Minibar...) |
+| Services.Unit | NVARCHAR(30) | NOT NULL | Đơn vị tính (Lần, Người, Giờ, Phần) |
+| Services.Price | DECIMAL(18,2) | NOT NULL, CHECK >= 0 | Đơn giá niêm yết hiện tại |
+| BookingServices.Id | INT | PK, IDENTITY(1,1) | Mã dòng chi tiết dịch vụ đã dùng |
+| BookingServices.BookingId | INT | FK → Bookings(Id), NOT NULL | Đơn đặt phòng phát sinh dịch vụ |
+| BookingServices.ServiceId | INT | FK → Services(Id), NOT NULL | Dịch vụ được sử dụng |
+| BookingServices.Quantity | INT | NOT NULL, CHECK > 0 | Số lượng sử dụng |
+| BookingServices.UnitPrice | DECIMAL(18,2) | NOT NULL | Đơn giá chốt tại thời điểm ghi nhận |
+| BookingServices.SubTotal | DECIMAL(18,2) | NOT NULL | Thành tiền từng dòng (= Số lượng × Đơn giá) |
+
+
+**Bảng 25: Đặc tả bảng Invoices, Reviews và Promotions**
+
+| Tên cột | Kiểu dữ liệu | Khóa / Ràng buộc | Ý nghĩa nghiệp vụ |
+| --- | --- | --- | --- |
+| Invoices.Id / BookingId | INT | PK / UQ FK → Bookings(Id) | Liên kết 1 – 1 giữa đơn đặt phòng và hóa đơn |
+| Invoices.InvoiceNumber | NVARCHAR(35) | NOT NULL, UNIQUE | Số hiệu hóa đơn điện tử (VD: INV-2026-000125) |
+| Invoices.RoomCharge / ServiceCharge | DECIMAL(18,2) | NOT NULL | Tổng tiền phòng và tổng tiền dịch vụ phát sinh |
+| Invoices.DiscountAmount / TaxVAT | DECIMAL(18,2) | NOT NULL | Số tiền giảm theo Voucher và thuế GTGT (8%) |
+| Invoices.FinalAmount / PaidStatus | DECIMAL / NVARCHAR | NOT NULL | Tổng thực thu và trạng thái (Unpaid/DepositPaid/Paid/Refunded) |
+| Reviews.Id / HomestayId / UserId | INT | PK / FKs | Đánh giá của khách hàng gắn duy nhất với một đơn đã ở |
+| Reviews.Rating / Comment | INT / NVARCHAR(1000) | CHECK 1..10 | Điểm số thang 1–10 và nội dung nhận xét |
+| Promotions.Code / DiscountPct | NVARCHAR(30) / DECIMAL | UNIQUE / 0..100 | Mã khuyến mãi (VD: LUXSTAY15), tỷ lệ giảm, thời hạn và giới hạn lượt |
+
+
+### 3.6.3. Quy tắc kiểm tra trùng lịch phòng và công thức tính hóa đơn
+
+Để đảm bảo hai đơn đặt phòng không bao giờ chồng chéo trên cùng một phòng vật lý, hệ thống áp dụng điều kiện kiểm tra giao khoảng thời gian đối với mọi đơn đang ở trạng thái hiệu lực (Pending, Confirmed, CheckedIn): một yêu cầu đặt mới từ ngày Nhận_mới đến ngày Trả_mới bị xem là trùng lịch nếu tồn tại đơn cũ cùng RoomId thỏa mãn đồng thời (Ngày_Nhận_cũ < Ngày_Trả_mới) và (Ngày_Trả_cũ > Ngày_Nhận_mới). Quy tắc so sánh chặt dấu nhỏ hơn/lớn hơn này cho phép khách mới nhận phòng lúc 14:00 cùng ngày mà khách cũ trả phòng lúc 12:00.
+
+Công thức tính tổng tiền hóa đơn cuối cùng được chuẩn hóa thống nhất giữa cổng đặt phòng trực tuyến và màn hình thu ngân tại quầy lễ tân như sau:
+
+- Tiền phòng (RoomCharge) = Tổng đơn giá từng đêm lưu trú từ ngày nhận đến trước ngày trả (tự động áp dụng giá cuối tuần cho đêm Thứ Sáu và Thứ Bảy nếu hạng phòng có cấu hình giá riêng).
+- Tiền dịch vụ (ServiceCharge) = Tổng thành tiền các dịch vụ bổ sung khách đặt trước và dịch vụ phát sinh ghi nhận thêm tại quầy.
+- Giảm giá khuyến mãi (DiscountAmount) = Tiền phòng × Tỷ lệ giảm (%) của mã Voucher hợp lệ, không vượt quá mức giảm tối đa quy định.
+- Thuế GTGT (TaxVAT) = (Tiền phòng + Tiền dịch vụ − Giảm giá) × 8%.
+- Tổng thanh toán (FinalAmount) = Tiền phòng + Tiền dịch vụ − Giảm giá + Thuế GTGT; số tiền còn phải thu lúc Check-out bằng Tổng thanh toán trừ đi khoản đặt cọc khách đã đóng trước.
+
+Bên cạnh quy tắc tính toán, hệ thống thiết lập các ràng buộc toàn vẹn và chỉ mục dữ liệu trọng yếu như tổng hợp trong Bảng 26 để giữ tốc độ truy vấn ổn định khi số lượng giao dịch tăng cao.
+
+
+**Bảng 26: Tổng hợp các ràng buộc toàn vẹn và chỉ mục dữ liệu trọng yếu của LuxStayDb**
+
+| Bảng áp dụng | Loại ràng buộc / Chỉ mục | Cột áp dụng | Mục đích kỹ thuật |
+| --- | --- | --- | --- |
+| Users | Ràng buộc duy nhất (Unique) | Email | Ngăn đăng ký trùng địa chỉ email đăng nhập |
+| Bookings | Ràng buộc kiểm tra (Check) | CheckOutDate > CheckInDate | Bảo đảm ngày trả phòng luôn lớn hơn ngày nhận phòng |
+| Bookings | Chỉ mục tổng hợp (Index) | RoomId, Status, CheckInDate, CheckOutDate | Tăng tốc kiểm tra trùng lịch khi nhiều khách đặt đồng thời |
+| Homestays | Chỉ mục tổng hợp (Index) | RegionId, IsActive, BasePrice | Tối ưu thao tác tìm kiếm và lọc cơ sở lưu trú trên trang chủ |
+| Reviews | Ràng buộc duy nhất & Check | BookingId (Unique); Rating (1..10) | Mỗi đơn hoàn tất chỉ gửi 1 đánh giá hợp lệ trong thang 1–10 |
+| Invoices | Chỉ mục thống kê (Index) | PaidStatus, IssuedAt | Tăng tốc tổng hợp doanh thu theo tháng và quý trên Dashboard |
