@@ -1,7 +1,7 @@
 # Báo cáo Đồ án Chuyên ngành: Hệ thống Quản lý Khách sạn & Homestay LuxStay
 
 **Trường Đại học Kinh tế Công nghiệp Long An (DLA) — Khoa Công nghệ Thông tin**  
-**Nhóm thực hiện:** 2 thành viên đồng tác giả (`phucnh24th-crypto` & Thành viên 2)
+**Nhóm thực hiện:** 2 thành viên đồng tác giả (`phucnh24th-crypto` & `hyuber`)
 
 Kho lưu trữ tài liệu báo cáo đồ án chuẩn Microsoft Word (~70 trang khổ A4) theo đúng quy chuẩn trình bày đồ án tốt nghiệp / chuyên ngành của **Trường Đại học Kinh tế Công nghiệp Long An (DLA)** (hướng dẫn *Mr. Ngô Linh - Computer Science*): trang bìa có Logo DLA & khung viền đôi, phân chia Section & đánh số trang La Mã (`i, ii, iii...`) / Ả Rập (`1, 2, 3...`), hệ thống `Heading 1/2/3`, nhãn chú thích tự động `SEQ Hình` / `SEQ Bảng`, **Mục lục tự động (`TOC`)**, **Danh mục hình ảnh tự động (`TOF`)**, **Danh mục bảng biểu tự động (`LOT`)** điền sẵn số trang thực, cùng **16 sơ đồ và khung giao diện chức năng độ phân giải cao**.
 

@@ -309,7 +309,7 @@ def add_dla_cover_page(doc, is_subcover=False):
         ("Môn học / Học phần:", "[Điền tên học phần — VD: Đồ án Chuyên ngành / PTTK Hệ thống]"),
         ("Giảng viên hướng dẫn:", "[Học vị. Họ và tên Giảng viên hướng dẫn]"),
         ("Sinh viên thực hiện 1:", "[Họ và tên SV 1]  —  MSSV: [MSSV 1]\n(Tài khoản GitHub: phucnh24th-crypto)"),
-        ("Sinh viên thực hiện 2:", "[Họ và tên SV 2]  —  MSSV: [MSSV 2]\n(Tài khoản GitHub: [Điền tài khoản thành viên 2])"),
+        ("Sinh viên thực hiện 2:", "[Họ và tên SV 2]  —  MSSV: [MSSV 2]\n(Tài khoản GitHub: hyuber)"),
         ("Lớp / Khóa học:", "Lớp: [Tên lớp]  —  Khóa: [Khóa]"),
     ]
     for idx, (k, v) in enumerate(info_rows):
@@ -552,7 +552,7 @@ def add_front_matter(doc, all_blocks, toc_pages, fig_pages, tbl_pages):
 
     team_rows = [
         ["1", "[Họ tên SV 1]\n(phucnh24th-crypto)", "Khảo sát hiện trạng, Cơ sở lý thuyết, Thiết kế Kiến trúc & CSDL 13 bảng (ERD), Cài đặt đặc tả tầng dữ liệu (Core.Database) & Quản trị kho GitHub.", "50%"],
-        ["2", "[Họ tên SV 2]\n([Tài khoản GitHub SV 2])", "Phân tích yêu cầu FR/NFR, Sơ đồ Use Case & đặc tả chi tiết, Sơ đồ động (Activity, Sequence, State), Bộ 6 khung giao diện chức năng (UI Mockups), Kịch bản kiểm thử & Hoàn thiện định dạng Word.", "50%"],
+        ["2", "[Họ tên SV 2]\n(hyuber)", "Phân tích yêu cầu FR/NFR, Sơ đồ Use Case & đặc tả chi tiết, Sơ đồ động (Activity, Sequence, State), Bộ 6 khung giao diện chức năng (UI Mockups), Kịch bản kiểm thử & Hoàn thiện định dạng Word.", "50%"],
     ]
     add_table_block(doc, "", ["STT", "Thành viên", "Nội dung phụ trách chính", "Đóng góp"], team_rows, font_size=10)
 
