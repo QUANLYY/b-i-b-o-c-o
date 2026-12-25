@@ -1,0 +1,602 @@
+# BÁO CÁO ĐỒ ÁN CHUYÊN NGÀNH
+## Đề tài: Phân tích, thiết kế Hệ thống Quản lý Khách sạn và Homestay LuxStay
+
+- **Trường:** Trường Đại học Kinh tế Công nghiệp Long An (DLA) – Khoa Công nghệ Thông tin
+- **File Word (`.docx`):** [BaoCao_QuanLy_KhachSan_Homestay.docx](BaoCao_QuanLy_KhachSan_Homestay.docx)
+- **File PDF (`.pdf`):** [BaoCao_QuanLy_KhachSan_Homestay.pdf](BaoCao_QuanLy_KhachSan_Homestay.pdf)
+- **Tiến độ cập nhật:** Đợt 9/12 – Tổng 37 trang A4
+
+---
+
+## MỤC LỤC
+
+- **LỜI MỞ ĐẦU**
+  - 1. Lý do chọn đề tài
+  - 2. Mục tiêu của đề tài
+  - 3. Đối tượng và phạm vi nghiên cứu
+  - 4. Phương pháp nghiên cứu
+  - 5. Bố cục nội dung từ Chương 1 đến Chương 3
+- **CHƯƠNG 1: TỔNG QUAN VỀ ĐỀ TÀI VÀ KHẢO SÁT HIỆN TRẠNG**
+  - 1.1. Tổng quan về mô hình kinh doanh Khách sạn và Homestay hiện nay
+  - 1.2. Khảo sát quy trình nghiệp vụ thực tế tại cơ sở lưu trú
+  - 1.3. Những khó khăn, hạn chế của phương thức quản lý thủ công
+  - 1.4. Khảo sát một số phần mềm và nền tảng hiện có
+  - 1.5. Đề xuất giải pháp và phạm vi bài toán
+- **CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ SỬ DỤNG**
+  - 2.1. Phân tích thiết kế hướng đối tượng với chuẩn UML 2.5
+  - 2.2. Nền tảng .NET 8 và mô hình kiến trúc ASP.NET Core MVC
+  - 2.3. Entity Framework Core và mẫu thiết kế Repository – Unit of Work
+  - 2.4. Hệ quản trị cơ sở dữ liệu Microsoft SQL Server và chuẩn hóa dữ liệu
+  - 2.5. Công nghệ thiết kế giao diện web và khả năng đáp ứng thiết bị
+  - 2.6. Nguyên tắc đảm bảo an toàn thông tin cho hệ thống web
+- **CHƯƠNG 3: PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG**
+  - 3.1. Xác định các tác nhân và yêu cầu chức năng
+  - 3.2. Yêu cầu phi chức năng của hệ thống
+  - 3.3. Mô hình hóa chức năng bằng sơ đồ Use Case
+  - 3.4. Mô hình hóa hành vi và quy trình xử lý
+  - 3.5. Thiết kế kiến trúc tổng thể và sơ đồ lớp phân tích
+  - 3.6. Thiết kế cơ sở dữ liệu quan hệ (LuxStayDb)
+
+---
+
+
+# LỜI MỞ ĐẦU
+
+
+## 1. Lý do chọn đề tài
+
+Trong vài năm gần đây, nhu cầu du lịch nghỉ dưỡng trong nước tăng nhanh trở lại ở nhiều địa phương như Sa Pa, Hạ Long, Huế, Đà Nẵng, Hội An, Nha Trang, Đà Lạt, Vũng Tàu và Phú Quốc. Kéo theo đó, số lượng khách sạn quy mô vừa và nhỏ, biệt thự nghỉ dưỡng cũng như các khu homestay do tư nhân đầu tư ngày càng nhiều. Khách đi du lịch hiện nay thường có thói quen tìm hiểu hình ảnh phòng, xem giá theo ngày, đọc đánh giá của người ở trước và đặt phòng ngay trên điện thoại hoặc máy tính trước khi khởi hành.
+
+Tuy vậy, khi tìm hiểu thực tế tại nhiều cơ sở lưu trú quy mô nhỏ từ 5 đến 35 phòng, nhóm nhận thấy công tác quản lý vẫn phụ thuộc nhiều vào sổ sách giấy, file Excel lưu rời rạc trên máy quầy lễ tân hoặc chốt đơn thủ công qua tin nhắn Zalo, Facebook. Vào dịp cuối tuần hay lễ Tết, cách làm này rất dễ xảy ra nhầm lẫn: hai nhân viên cùng nhận đặt một phòng cho hai khách khác nhau, tính thiếu tiền dịch vụ phát sinh như ăn sáng, thuê xe, minibar, hoặc quên cập nhật phòng đã dọn xong hay chưa. Về phía chủ cơ sở, việc tổng hợp doanh thu cuối tháng và theo dõi tỷ lệ lấp đầy phòng phải cộng tay mất nhiều thời gian và dễ sai sót.
+
+Trong khi đó, các phần mềm quản lý khách sạn thương mại bán theo dạng thuê bao lại có chi phí duy trì hằng tháng khá cao đối với mô hình homestay nhỏ, đồng thời ít cho phép tùy biến giao diện bán phòng riêng. Xuất phát từ nhu cầu thực tế đó, nhóm lựa chọn đề tài “Phân tích, thiết kế Hệ thống Quản lý Khách sạn và Homestay LuxStay” nhằm khảo sát kỹ quy trình nghiệp vụ, chuẩn hóa cơ sở dữ liệu và xây dựng bộ thiết kế giao diện, chức năng hoàn chỉnh cho một hệ thống quản lý lưu trú thống nhất.
+
+
+## 2. Mục tiêu của đề tài
+
+Đề tài hướng tới việc hoàn thiện hồ sơ phân tích và thiết kế chi tiết cho hệ thống quản lý Khách sạn và Homestay, đáp ứng song song nhu cầu tra cứu – đặt phòng trực tuyến của khách hàng và nhu cầu vận hành tại quầy của lễ tân, chủ cơ sở. Cụ thể, nhóm tập trung vào các mục tiêu sau:
+
+- Khảo sát quy trình vận hành thực tế tại các cơ sở khách sạn nhỏ và homestay để xác định đúng các bài toán cần tin học hóa, đặc biệt là quản lý lịch phòng trống và tính tiền hóa đơn.
+- Hệ thống hóa cơ sở lý thuyết về phân tích thiết kế hướng đối tượng bằng UML, mô hình ASP.NET Core MVC, truy cập dữ liệu qua Entity Framework Core và thiết kế cơ sở dữ liệu quan hệ SQL Server.
+- Xác định đầy đủ yêu cầu chức năng, yêu cầu phi chức năng, mô hình hóa bằng sơ đồ Use Case, sơ đồ hoạt động, sơ đồ tuần tự, sơ đồ trạng thái và sơ đồ lớp.
+- Thiết kế mô hình cơ sở dữ liệu quan hệ đạt chuẩn 3NF quản lý được cả mô hình khách sạn nhiều hạng phòng lẫn homestay/villa nguyên căn, hạn chế tối đa tình trạng trùng lịch đặt phòng.
+- Thiết kế bộ khung giao diện chức năng trực quan, dễ thao tác cho cả khách hàng, lễ tân và quản trị viên.
+
+
+## 3. Đối tượng và phạm vi nghiên cứu
+
+Đối tượng nghiên cứu của đề tài là quy trình quản lý cơ sở lưu trú (khách sạn quy mô vừa và nhỏ, homestay, biệt thự du lịch), bao gồm quản lý danh mục phòng, tiếp nhận đặt phòng, nhận phòng (Check-in), ghi nhận dịch vụ bổ sung, trả phòng (Check-out), xuất hóa đơn, thu thập đánh giá và thống kê doanh thu.
+
+Trong khuôn khổ phần nội dung từ Chương 1 đến hết Chương 3 của báo cáo, phạm vi thực hiện tập trung vào: khảo sát hiện trạng và đề xuất giải pháp (Chương 1); trình bày cơ sở lý thuyết và công nghệ nền tảng (Chương 2); phân tích yêu cầu, mô hình hóa UML, thiết kế kiến trúc, thiết kế chi tiết cơ sở dữ liệu và thiết kế bộ khung giao diện chức năng của hệ thống (Chương 3). Các nghiệp vụ thanh toán ngân hàng thực tế hoặc đồng bộ tự động hai chiều với các sàn quốc tế được đề cập ở mức định hướng mở rộng.
+
+
+## 4. Phương pháp nghiên cứu
+
+- Phương pháp khảo sát và thu thập tài liệu: Tìm hiểu quy trình làm việc tại quầy lễ tân, đối chiếu tính năng giữa các nền tảng đang phổ biến như Booking.com, Airbnb, EzCloud và KiotViet Hotel.
+- Phương pháp phân tích thiết kế hướng đối tượng: Sử dụng chuẩn UML 2.5 để đặc tả rõ hành vi người dùng, luồng dữ liệu và cấu trúc thực thể trước khi đi vào cài đặt.
+- Phương pháp chuẩn hóa cơ sở dữ liệu quan hệ: Áp dụng các dạng chuẩn 1NF, 2NF, 3NF để loại bỏ dư thừa dữ liệu, thiết lập khóa ngoại và các ràng buộc nghiệp vụ chặt chẽ.
+
+
+## 5. Bố cục nội dung từ Chương 1 đến Chương 3
+
+Phần nội dung phân tích và thiết kế của báo cáo được trình bày theo trình tự logic gồm 3 chương chính:
+
+- Chương 1 — Tổng quan về đề tài và khảo sát hiện trạng: Phân tích đặc điểm thị trường lưu trú trong nước, mô tả quy trình nghiệp vụ thực tế, chỉ rõ bất cập của cách quản lý thủ công, so sánh một số phần mềm hiện có và xác định giải pháp đề xuất.
+- Chương 2 — Cơ sở lý thuyết và công nghệ sử dụng: Trình bày nền tảng lý thuyết về UML, mô hình ASP.NET Core MVC trên .NET 8, Entity Framework Core, mẫu thiết kế Repository – Unit of Work, Microsoft SQL Server, thiết kế giao diện web đáp ứng và bảo mật ứng dụng web cơ bản.
+- Chương 3 — Phân tích và thiết kế hệ thống: Đặc tả chi tiết các yêu cầu chức năng và phi chức năng, xây dựng sơ đồ Use Case kèm bảng đặc tả, các sơ đồ hành vi (Activity, Sequence, State), sơ đồ kiến trúc – lớp, thiết kế chi tiết 13 bảng cơ sở dữ liệu, quy tắc tính giá – chống trùng phòng và 6 khung hình ảnh giao diện chức năng.
+
+
+# CHƯƠNG 1: TỔNG QUAN VỀ ĐỀ TÀI VÀ KHẢO SÁT HIỆN TRẠNG
+
+
+## 1.1. Tổng quan về mô hình kinh doanh Khách sạn và Homestay hiện nay
+
+Sự phục hồi mạnh mẽ của du lịch nội địa và quốc tế kéo theo sự thay đổi rõ rệt trong cách lựa chọn nơi lưu trú của du khách. Bên cạnh các khách sạn truyền thống nằm ở trung tâm thành phố, nhiều gia đình và nhóm bạn trẻ có xu hướng chọn khách sạn boutique quy mô nhỏ hoặc các căn homestay, villa nghỉ dưỡng có không gian riêng tư, gần gũi cảnh quan tự nhiên và đầy đủ tiện nghi sinh hoạt.
+
+Đặc điểm nổi bật của thị trường lưu trú tại Việt Nam là sự phân hóa khá rõ theo vùng địa lý và mùa vụ du lịch. Ở khu vực miền Bắc (Sa Pa, Mộc Châu, Hạ Long, Hà Nội, Ninh Bình), lượng khách tập trung mạnh vào mùa thu – đông và các dịp lễ cuối năm. Khu vực miền Trung (Huế, Đà Nẵng, Hội An, Nha Trang) thường đạt công suất phòng cao nhất vào mùa hè từ tháng 4 đến tháng 8. Trong khi đó, các điểm đến miền Nam và Tây Nguyên (Đà Lạt, Vũng Tàu, Mũi Né, Cần Thơ, Côn Đảo, Phú Quốc) đón khách đều quanh năm, đặc biệt đông vào các dịp cuối tuần.
+
+Qua tổng hợp tài liệu ngành và khảo sát nhóm nhỏ các cơ sở lưu trú quy mô dưới 40 phòng, tỷ lệ đơn vị vẫn quản lý thủ công bằng sổ sách, Excel và tin nhắn còn chiếm gần một nửa (46%), trong khi số cơ sở sở hữu website đặt phòng trực tiếp kết nối đồng bộ với phần mềm quản lý nội bộ mới chỉ đạt khoảng 9%. Hình 1 dưới đây minh họa hiện trạng phương thức quản lý và biến động công suất phòng theo quý tại 3 khu vực.
+
+
+![Hình 1: Hiện trạng phương thức quản lý cơ sở lưu trú nhỏ và biến động công suất phòng theo mùa vụ](diagrams/fig00_market_overview.png)
+
+*Hình 1: Hiện trạng phương thức quản lý cơ sở lưu trú nhỏ và biến động công suất phòng theo mùa vụ*
+
+Thực tế trên cho thấy việc chuẩn hóa quy trình đặt phòng và quản trị vận hành trên một hệ thống web tập trung là yêu cầu thiết thực. Không chỉ giúp giảm sai sót ở khâu lễ tân, hệ thống còn giúp chủ đầu tư nắm bắt kịp thời công suất phòng từng thời điểm để chủ động điều chỉnh giá cuối tuần hoặc tung chương trình khuyến mãi phù hợp.
+
+
+## 1.2. Khảo sát quy trình nghiệp vụ thực tế tại cơ sở lưu trú
+
+Để nắm rõ luồng công việc hằng ngày, nhóm đã tìm hiểu quy trình vận hành chuẩn tại một số khách sạn nhỏ và khu homestay. Nhìn chung, vòng đời phục vụ một lượt khách lưu trú trải qua 6 giai đoạn chính, bắt đầu từ khâu thiết lập thông tin phòng cho đến khi khách trả phòng và hoàn tất thanh toán. Chi tiết từng giai đoạn được tổng hợp trong Bảng 1.
+
+
+**Bảng 1: Tổng hợp các giai đoạn nghiệp vụ tại cơ sở Khách sạn và Homestay**
+
+| STT | Giai đoạn nghiệp vụ | Bộ phận thực hiện | Nội dung công việc chính | Chứng từ / Dữ liệu tạo ra |
+| --- | --- | --- | --- | --- |
+| 1 | Thiết lập danh mục & Bảng giá | Quản lý / Chủ cơ sở | Cập nhật thông tin cơ sở, khu vực, hạng phòng, số phòng, tiện nghi, giá ngày thường, giá cuối tuần và mã khuyến mãi. | Danh mục phòng, bảng giá, danh sách voucher |
+| 2 | Tiếp nhận đặt phòng | Khách hàng / Lễ tân | Tra cứu phòng trống theo ngày nhận – trả và số lượng khách; tính tạm tính chi phí và ghi nhận thông tin đặt phòng. | Đơn đặt phòng (Booking), mã xác nhận |
+| 3 | Xác nhận & Giữ chỗ | Lễ tân | Kiểm tra khoản đặt cọc (thường 30%–50%), xác nhận đơn hợp lệ và khóa lịch phòng trong khoảng ngày khách đã đặt. | Trạng thái xác nhận, phiếu thu cọc |
+| 4 | Nhận phòng (Check-in) | Lễ tân | Đón khách tại quầy, đối chiếu giấy tờ tùy thân (CCCD/Hộ chiếu), bàn giao chìa khóa và chuyển phòng sang trạng thái đang có khách. | Thời điểm Check-in, hồ sơ lưu trú |
+| 5 | Phục vụ & Dịch vụ phát sinh | Lễ tân / Buồng phòng | Ghi nhận các dịch vụ khách sử dụng thêm trong kỳ nghỉ như ăn sáng, spa, đưa đón sân bay, minibar, giặt ủi hoặc phụ thu thêm người. | Phiếu ghi nhận dịch vụ bổ sung |
+| 6 | Trả phòng (Check-out) & Thống kê | Lễ tân / Quản lý | Kiểm tra phòng, tổng hợp tiền phòng và dịch vụ, trừ cọc và khuyến mãi, cộng thuế VAT, thu tiền, chuyển phòng sang dọn dẹp và lập báo cáo. | Hóa đơn thanh toán, đánh giá, báo cáo doanh thu |
+
+Ngoài luồng xử lý bình thường, thực tế tại quầy lễ tân còn phát sinh nhiều tình huống ngoại lệ như: khách xin hủy phòng trước ngày đến (miễn phí hoặc chịu phí hủy tùy mốc thời gian), khách đặt nhưng không đến (No-Show), khách muốn đổi sang phòng khác cùng hạng do phòng cũ gặp sự cố điều hòa, hoặc trả phòng trễ hơn giờ quy định (12:00). Do đó, thiết kế hệ thống cần dự trù đầy đủ các trạng thái trung gian để nhân viên xử lý linh hoạt.
+
+
+## 1.3. Những khó khăn, hạn chế của phương thức quản lý thủ công
+
+Khi số lượng phòng và lượt khách tăng lên, cách quản lý dựa vào sổ viết tay, bảng tính Excel rời rạc và chốt đơn qua tin nhắn cá nhân bộc lộ nhiều bất cập ảnh hưởng trực tiếp tới hiệu quả kinh doanh:
+
+- Dễ xảy ra trùng lịch đặt phòng (Overbooking): Khi có nhiều nhân viên cùng nhận đặt phòng qua điện thoại và mạng xã hội nhưng không dùng chung một lịch phòng cập nhật tức thời, tình trạng bán trùng một phòng cho hai đoàn khách rất dễ xảy ra vào dịp cao điểm.
+- Nhầm lẫn khi cộng hóa đơn cuối kỳ: Mỗi đơn đặt phòng thường kèm theo nhiều khoản như giá cuối tuần khác ngày thường, tiền cọc đã chuyển trước, dịch vụ phát sinh tại phòng, mã giảm giá và thuế GTGT. Tính tay trên bảng tính dễ gây sai lệch số tiền và làm khách phải chờ lâu lúc trả phòng.
+- Khó kiểm soát thất thoát và lịch sử thao tác: Sổ giấy và file Excel không lưu vết rõ người nào đã sửa giá, hủy đơn hay thu tiền, khiến chủ cơ sở khó đối chiếu sổ quỹ khi giao ca giữa các lễ tân.
+- Thiếu đồng bộ với bộ phận buồng phòng: Lễ tân không nhìn thấy ngay phòng nào đang dọn dẹp, phòng nào đã sạch hoặc đang sửa chữa thiết bị nên phải liên hệ qua điện thoại nhiều lần trong khung giờ nhận phòng buổi chiều.
+- Khách hàng khó chủ động tra cứu: Người có nhu cầu đặt phòng phải nhắn tin hỏi giá và chờ phản hồi từng căn, làm giảm tỷ lệ khách chốt đơn so với các trang web cho phép kiểm tra lịch trống trực tiếp.
+- Mất nhiều công sức lập báo cáo: Cuối tháng hoặc cuối quý, người quản lý phải tổng hợp thủ công từng file để biết khu vực nào đông khách, công suất phòng đạt bao nhiêu phần trăm hay điểm hài lòng trung bình ra sao.
+
+
+## 1.4. Khảo sát một số phần mềm và nền tảng hiện có
+
+Trước khi xây dựng phương án thiết kế, nhóm đã tìm hiểu và đối chiếu 3 nhóm giải pháp phổ biến trên thị trường gồm: các sàn đặt phòng trung gian OTA (Airbnb, Booking.com), phần mềm quản lý khách sạn chuyên sâu (EzCloud) và phần mềm quản lý cho cơ sở nhỏ (KiotViet Hotel). Kết quả so sánh theo các tiêu chí chính được trình bày tại Bảng 2.
+
+
+**Bảng 2: So sánh một số nền tảng quản lý, đặt phòng phổ biến với giải pháp đề xuất**
+
+| Tiêu chí so sánh | Airbnb / Booking.com | EzCloud Hotel | KiotViet Hotel | Hệ thống LuxStay đề xuất |
+| --- | --- | --- | --- | --- |
+| Vai trò chính | Sàn trung gian tìm kiếm & đặt phòng trực tuyến | Phần mềm quản trị khách sạn tại quầy (PMS) | Phần mềm quản lý lưu trú cho cơ sở nhỏ | Website đặt phòng trực tiếp tích hợp quản trị vận hành |
+| Chi phí sử dụng | Thu hoa hồng cao (khoảng 15% – 20% mỗi đơn) | Trả phí thuê bao định kỳ theo số lượng phòng | Trả phí thuê bao theo gói tính năng | Không mất phí hoa hồng bán trực tiếp, chủ động dữ liệu |
+| Phù hợp đồng thời Khách sạn & Homestay | Có cho khách đặt, nhưng không quản lý nội bộ | Mạnh cho khách sạn nhiều phòng, ít tối ưu cho web riêng | Đáp ứng mức cơ bản, khó tùy biến giao diện riêng | Hỗ trợ cả 2 mô hình nhờ cấu trúc Cơ sở → Hạng phòng → Phòng |
+| Quản lý dịch vụ phát sinh & Hóa đơn | Không hỗ trợ ghi nhận dịch vụ tại quầy | Hỗ trợ đầy đủ minibar, spa, phụ thu, VAT | Hỗ trợ tốt các nghiệp vụ thu ngân cơ bản | Quản lý đầy đủ dịch vụ bổ sung, voucher, cọc và hóa đơn |
+| Chống trùng lịch phòng | Chỉ kiểm soát trên nội bộ từng sàn | Tốt trong phạm vi phần mềm nội bộ | Kiểm soát cơ bản theo lịch phòng | Kiểm tra giao khoảng ngày trong giao dịch CSDL chặt chẽ |
+| Khả năng tùy biến & Mở rộng | Không thể can thiệp mã nguồn | Phần mềm đóng (SaaS) | Phần mềm đóng (SaaS) | Thiết kế phân tầng rõ ràng, dễ mở rộng thêm API/Mobile |
+
+Nhìn vào bảng đối chiếu có thể thấy các sàn OTA giúp tiếp cận nhiều khách nhưng tốn chi phí hoa hồng lớn và không giải quyết khâu vận hành nội bộ; ngược lại, các phần mềm PMS đóng gói lại hạn chế về khả năng xây dựng cổng đặt phòng mang thương hiệu riêng. Vì vậy, việc thiết kế một hệ thống hợp nhất giữa trang đặt phòng cho khách hàng và phân hệ quản lý cho lễ tân – quản trị viên trên cùng một cơ sở dữ liệu là hướng tiếp cận hợp lý.
+
+
+## 1.5. Đề xuất giải pháp và phạm vi bài toán
+
+Từ những phân tích ở trên, nhóm đề xuất mô hình Hệ thống Quản lý Khách sạn và Homestay LuxStay vận hành trên nền tảng web với hai phân hệ dùng chung cơ sở dữ liệu quan hệ LuxStayDb:
+
+- Phân hệ dành cho Khách hàng (Customer Portal): Cho phép khách vãng lai xem danh sách cơ sở theo 3 miền Bắc – Trung – Nam, tìm kiếm phòng trống theo ngày nhận/trả và số người, lọc theo giá và tiện nghi; khách đã đăng nhập có thể đặt phòng trực tuyến, chọn dịch vụ kèm theo, nhập mã giảm giá, theo dõi lịch sử đơn, hủy phòng theo quy định và gửi đánh giá sau khi trả phòng.
+- Phân hệ dành cho Lễ tân và Quản trị viên (Operations & Admin PMS): Cung cấp sơ đồ trạng thái phòng trực quan (Room Rack), quản lý duyệt đơn đặt phòng, xử lý Check-in và Check-out, ghi nhận dịch vụ phát sinh tại quầy, tự động tính và xuất hóa đơn thanh toán, quản lý danh mục cơ sở – hạng phòng – khuyến mãi – tài khoản phân quyền và xem thống kê doanh thu, công suất phòng.
+
+
+# CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ SỬ DỤNG
+
+
+## 2.1. Phân tích thiết kế hướng đối tượng với chuẩn UML 2.5
+
+Ngôn ngữ mô hình hóa thống nhất (UML – Unified Modeling Language) là tập hợp các ký pháp đồ họa tiêu chuẩn dùng để đặc tả, trực quan hóa và lập tài liệu cho hệ thống phần mềm theo hướng đối tượng. Thay vì mô tả hệ thống thuần túy bằng văn bản dài dễ gây hiểu nhầm giữa các thành viên trong nhóm, UML cho phép nhìn hệ thống dưới nhiều góc độ bổ trợ nhau từ yêu cầu người dùng cho tới cấu trúc dữ liệu.
+
+Trong báo cáo này, nhóm sử dụng 5 loại sơ đồ UML trọng tâm phù hợp với bài toán quản lý lưu trú:
+
+- Sơ đồ Use Case (Use Case Diagram): Xác định ranh giới hệ thống, các nhóm tác nhân tham gia và những chức năng chính mà từng tác nhân được phép thực hiện, cùng quan hệ bắt buộc (include) hay mở rộng tùy chọn (extend).
+- Sơ đồ hoạt động (Activity Diagram): Mô tả luồng công việc theo từng bước và sự phối hợp giữa các bên liên quan (Khách hàng, Hệ thống, Lễ tân) qua các làn phân trách nhiệm (Swimlanes).
+- Sơ đồ tuần tự (Sequence Diagram): Làm rõ thứ tự trao đổi thông điệp theo trục thời gian giữa trình duyệt, lớp điều khiển, tầng nghiệp vụ và cơ sở dữ liệu trong các thao tác quan trọng như tìm phòng và đặt phòng.
+- Sơ đồ trạng thái (State Machine Diagram): Kiểm soát chặt chẽ các trạng thái hợp lệ và điều kiện chuyển đổi của đơn đặt phòng cũng như trạng thái vật lý của từng phòng.
+- Sơ đồ lớp (Class Diagram): Thể hiện cấu trúc các lớp đối tượng, giao diện trừu tượng và mối quan hệ kế thừa, phụ thuộc giữa các thành phần phần mềm.
+
+
+## 2.2. Nền tảng .NET 8 và mô hình kiến trúc ASP.NET Core MVC
+
+.NET 8 là phiên bản hỗ trợ dài hạn (LTS) của nền tảng phát triển phần mềm mã nguồn mở do Microsoft duy trì, chạy ổn định trên cả Windows, Linux và macOS. Trên nền tảng này, ASP.NET Core MVC cung cấp khung làm việc mạnh mẽ để phát triển ứng dụng web quản lý có cấu trúc rõ ràng dựa trên ba thành phần tách biệt:
+
+- Model: Biểu diễn dữ liệu nghiệp vụ của hệ thống (cơ sở lưu trú, hạng phòng, phòng, đơn đặt phòng, hóa đơn...) cùng các quy tắc kiểm tra tính hợp lệ của dữ liệu đầu vào.
+- View: Phụ trách hiển thị giao diện HTML cho người dùng thông qua bộ kết xuất Razor. Một ưu điểm quan trọng của Razor là cơ chế tự động mã hóa chuỗi ký tự đặc biệt trước khi xuất ra trình duyệt, góp phần giảm nguy cơ chèn mã độc giao diện.
+- Controller: Tiếp nhận yêu cầu HTTP từ trình duyệt theo quy tắc định tuyến (Routing), gọi tầng nghiệp vụ để xử lý dữ liệu và trả về giao diện hoặc kết quả phù hợp cho người dùng.
+
+Bên cạnh mô hình MVC, ASP.NET Core tích hợp sẵn cơ chế Tiêm phụ thuộc (Dependency Injection) và đường ống xử lý Middleware. Nhờ đó, các thành phần như xác thực đăng nhập, kiểm tra phân quyền, xử lý lỗi tập trung và kết nối cơ sở dữ liệu được cấu hình thống nhất ở một nơi, giúp việc bảo trì và làm việc nhóm trở nên thuận tiện.
+
+
+## 2.3. Entity Framework Core và mẫu thiết kế Repository – Unit of Work
+
+Entity Framework Core (EF Core) là công cụ ánh xạ đối tượng – quan hệ (ORM) tiêu chuẩn trong hệ sinh thái .NET. Khi áp dụng hướng tiếp cận Code-First, lập trình viên định nghĩa các lớp thực thể và các mối quan hệ khóa ngoại trước, sau đó sử dụng cơ chế Migrations để tạo và đồng bộ cấu trúc bảng trong SQL Server qua từng phiên bản phát triển. Cách làm này giúp nhóm dễ dàng theo dõi lịch sử thay đổi cơ sở dữ liệu và hạn chế sai lệch cấu trúc giữa máy của các thành viên.
+
+Để tránh tình trạng các câu truy vấn dữ liệu nằm rải rác trong nhiều Controller gây khó kiểm soát, thiết kế kiến trúc của hệ thống áp dụng kết hợp hai mẫu thiết kế phổ biến:
+
+- Mẫu Repository (Generic Repository và Specialized Repository): Đóng gói các thao tác thêm, đọc, sửa, xóa dùng chung cho mọi bảng và gom các truy vấn đặc thù (như tìm phòng trống theo khoảng ngày, lọc tiện nghi) vào từng lớp chuyên trách.
+- Mẫu Unit of Work: Điều phối nhiều Repository dùng chung một phiên kết nối cơ sở dữ liệu và hỗ trợ gom nhóm giao dịch. Nhờ vậy, các thao tác liên bảng như tạo đơn đặt phòng đồng thời khởi tạo hóa đơn và trừ lượt mã khuyến mãi sẽ được xác nhận cùng lúc hoặc hủy toàn bộ nếu xảy ra lỗi.
+
+
+## 2.4. Hệ quản trị cơ sở dữ liệu Microsoft SQL Server và chuẩn hóa dữ liệu
+
+Microsoft SQL Server là hệ quản trị cơ sở dữ liệu quan hệ phổ biến trong các bài toán quản lý doanh nghiệp nhờ khả năng xử lý giao dịch ổn định, tương thích tốt với nền tảng .NET và hỗ trợ đầy đủ các ràng buộc toàn vẹn dữ liệu. Trong nghiệp vụ quản lý khách sạn và homestay, hai đặc tính quan trọng nhất của SQL Server được khai thác là quản lý giao dịch theo chuẩn ACID và hệ thống chỉ mục (Index).
+
+Cụ thể, tính chất cô lập giao dịch (Isolation) ở mức nghiêm ngặt giúp ngăn chặn trường hợp hai khách hàng cùng gửi yêu cầu đặt một phòng tại cùng thời điểm mà cả hai đều được duyệt. Trong khi đó, các chỉ mục Non-Clustered đặt trên các cột thường xuyên dùng để lọc như khu vực, giá phòng, mã phòng và ngày nhận – trả giúp giữ tốc độ tra cứu nhanh ngay cả khi dữ liệu giao dịch tích lũy qua nhiều năm.
+
+Về nguyên tắc thiết kế bảng, cơ sở dữ liệu của hệ thống được chuẩn hóa lần lượt qua 3 dạng chuẩn: dạng chuẩn 1NF (mỗi ô dữ liệu chỉ lưu giá trị nguyên tử, không có nhóm cột lặp), dạng chuẩn 2NF (mọi thuộc tính không khóa phụ thuộc đầy đủ vào khóa chính) và dạng chuẩn 3NF (loại bỏ phụ thuộc bắc cầu giữa các thuộc tính không khóa). Riêng với các thông tin lịch sử kế toán như đơn giá dịch vụ tại thời điểm khách sử dụng, hệ thống chủ động lưu lại bản sao đơn giá trong bảng chi tiết hóa đơn để tránh bị ảnh hưởng khi bảng giá niêm yết thay đổi về sau.
+
+
+## 2.5. Công nghệ thiết kế giao diện web và khả năng đáp ứng thiết bị
+
+Người dùng đặt phòng hiện nay truy cập bằng nhiều kích thước màn hình khác nhau từ điện thoại di động, máy tính bảng cho tới máy tính để bàn tại quầy lễ tân. Do đó, tầng giao diện được định hướng thiết kế theo chuẩn đáp ứng (Responsive Web Design) dựa trên các công nghệ phổ biến:
+
+- HTML5 và CSS3: Tổ chức bố cục trang web rõ ràng, dễ bảo trì, phân tách hoàn toàn phần cấu trúc nội dung với phần trình bày màu sắc, khoảng cách và kiểu chữ.
+- Bootstrap 5: Cung cấp hệ lưới 12 cột linh hoạt (hiển thị 3 thẻ cơ sở lưu trú trên một hàng ở màn hình máy tính và tự động thu gọn về 1 cột trên điện thoại) cùng bộ thành phần chuẩn như thanh điều hướng, bảng biểu, hộp thoại xác nhận và thẻ trạng thái.
+- JavaScript: Hỗ trợ các tương tác tức thì phía trình duyệt như kiểm tra sơ bộ ngày nhận – ngày trả hợp lệ, cập nhật tạm tính tiền phòng khi người dùng chọn thêm dịch vụ bổ sung và lọc nhanh danh sách.
+
+
+## 2.6. Nguyên tắc đảm bảo an toàn thông tin cho hệ thống web
+
+Do hệ thống lưu trữ thông tin cá nhân khách hàng (họ tên, số điện thoại, email, số CCCD khi nhận phòng) và số liệu tài chính của cơ sở lưu trú, các yêu cầu an toàn thông tin cơ bản cần được đưa vào ngay từ khâu thiết kế:
+
+- Xác thực và phân quyền theo vai trò (RBAC): Phân tách rạch ròi quyền hạn giữa Khách vãng lai, Khách hàng, Lễ tân/Chủ cơ sở và Quản trị viên; mọi chức năng quản trị đều yêu cầu kiểm tra vai trò ở phía máy chủ.
+- Bảo vệ mật khẩu người dùng: Không lưu mật khẩu dạng chữ thuần trong cơ sở dữ liệu; mật khẩu được chuyển qua thuật toán băm một chiều có kèm chuỗi ngẫu nhiên (Salt).
+- Phòng chống các lỗ hổng phổ biến: Sử dụng truy vấn tham số hóa qua ORM để tránh SQL Injection, mã hóa dữ liệu xuất ra HTML để phòng chống XSS và sử dụng mã xác thực phiên biểu mẫu (Anti-Forgery Token) chống giả mạo yêu cầu CSRF.
+
+
+**Bảng 3: Tổng hợp các công nghệ và công cụ định hướng sử dụng cho hệ thống LuxStay**
+
+| STT | Thành phần hệ thống | Công nghệ / Công cụ lựa chọn | Vai trò trong hệ thống |
+| --- | --- | --- | --- |
+| 1 | Mô hình hóa & Thiết kế | Chuẩn UML 2.5, ERD 3NF | Phân tích yêu cầu, sơ đồ hành vi, cấu trúc lớp và cơ sở dữ liệu |
+| 2 | Nền tảng phía máy chủ | ASP.NET Core MVC (.NET 8 LTS) | Xử lý yêu cầu web, điều phối nghiệp vụ, phân quyền và kết xuất giao diện |
+| 3 | Truy cập dữ liệu | Entity Framework Core 8, Repository & Unit of Work | Ánh xạ thực thể sang bảng CSDL và quản lý giao dịch nguyên tử |
+| 4 | Hệ quản trị CSDL | Microsoft SQL Server | Lưu trữ 13 bảng dữ liệu quan hệ LuxStayDb, chỉ mục và khóa toàn vẹn |
+| 5 | Giao diện người dùng | HTML5, CSS3, Bootstrap 5, JavaScript | Xây dựng giao diện khách hàng và bảng điều khiển quản trị tương thích đa thiết bị |
+| 6 | Quản lý phiên bản & Tài liệu | Git, GitHub, Microsoft Word | Lưu trữ tài liệu, phối hợp làm việc nhóm giữa các thành viên |
+
+
+# CHƯƠNG 3: PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG
+
+
+## 3.1. Xác định các tác nhân và yêu cầu chức năng
+
+Dựa trên kết quả khảo sát ở Chương 1, hệ thống Quản lý Khách sạn và Homestay LuxStay phục vụ 4 nhóm tác nhân (Actors) chính với nhiệm vụ và quyền hạn khác nhau: Khách vãng lai (chưa đăng nhập), Khách hàng (đã có tài khoản), Lễ tân / Chủ cơ sở (nhân sự vận hành trực tiếp) và Quản trị viên hệ thống (quản lý danh mục chung, phân quyền và báo cáo). Toàn bộ 22 yêu cầu chức năng của hệ thống được hệ thống hóa trong Bảng 4.
+
+
+**Bảng 4: Danh mục yêu cầu chức năng của hệ thống LuxStay (FR-01 đến FR-22)**
+
+| Mã YC | Nhóm chức năng | Tác nhân | Mô tả chi tiết chức năng |
+| --- | --- | --- | --- |
+| FR-01 | Tra cứu & Tìm kiếm | Khách vãng lai | Xem trang chủ, danh sách cơ sở Khách sạn và Homestay nổi bật theo 3 khu vực Bắc – Trung – Nam. |
+| FR-02 | Tra cứu & Tìm kiếm | Khách vãng lai | Tìm kiếm phòng còn trống theo khu vực, ngày nhận phòng, ngày trả phòng và số lượng khách. |
+| FR-03 | Tra cứu & Tìm kiếm | Khách vãng lai | Lọc danh sách theo loại hình (Khách sạn, Homestay, Villa), khoảng giá, điểm đánh giá và tiện nghi đi kèm. |
+| FR-04 | Tra cứu & Tìm kiếm | Khách vãng lai | Xem trang chi tiết cơ sở lưu trú gồm hình ảnh, mô tả, tiện nghi, danh sách hạng phòng còn trống và đánh giá. |
+| FR-05 | Tài khoản | Khách vãng lai | Đăng ký tài khoản khách hàng mới với kiểm tra trùng địa chỉ Email và ràng buộc độ dài mật khẩu. |
+| FR-06 | Tài khoản | Tất cả tác nhân | Đăng nhập, đăng xuất, đổi mật khẩu và cập nhật thông tin cá nhân (họ tên, số điện thoại, CCCD). |
+| FR-07 | Đặt phòng trực tuyến | Khách hàng | Chọn hạng phòng/số phòng, ngày lưu trú và tạo đơn đặt phòng mới sau khi hệ thống xác nhận không trùng lịch. |
+| FR-08 | Đặt phòng trực tuyến | Khách hàng | Chọn kèm dịch vụ bổ sung khi đặt phòng (đưa đón sân bay, ăn sáng, spa, tiệc BBQ). |
+| FR-09 | Đặt phòng trực tuyến | Khách hàng | Áp dụng mã khuyến mãi (Voucher) còn hạn sử dụng để khấu trừ tự động vào tổng tiền. |
+| FR-10 | Đặt phòng trực tuyến | Khách hàng | Xem danh sách lịch sử đặt phòng cá nhân, tra cứu mã đặt phòng và xem chi tiết hóa đơn. |
+| FR-11 | Đặt phòng trực tuyến | Khách hàng | Gửi yêu cầu hủy đặt phòng trước thời điểm nhận phòng theo chính sách hủy và giải phóng lịch trống. |
+| FR-12 | Đánh giá | Khách hàng | Chấm điểm (thang 1–10) và viết nhận xét cho cơ sở lưu trú sau khi đơn đã hoàn tất trả phòng. |
+| FR-13 | Nghiệp vụ Lễ tân | Lễ tân / Chủ cơ sở | Xem sơ đồ trạng thái phòng trực quan (Room Rack) gồm các trạng thái Sẵn sàng, Đã giữ chỗ, Đang ở, Đang dọn, Bảo trì. |
+| FR-14 | Nghiệp vụ Lễ tân | Lễ tân / Chủ cơ sở | Tiếp nhận đơn đặt phòng mới, kiểm tra tiền đặt cọc và chuyển trạng thái đơn sang Đã xác nhận. |
+| FR-15 | Nghiệp vụ Lễ tân | Lễ tân / Chủ cơ sở | Thực hiện nhận phòng (Check-in): đối chiếu giấy tờ tùy thân, bàn giao phòng và chuyển phòng sang Đang ở. |
+| FR-16 | Nghiệp vụ Lễ tân | Lễ tân / Chủ cơ sở | Ghi nhận các dịch vụ phát sinh thêm trong thời gian khách lưu trú (minibar, giặt ủi, thuê xe, phụ thu). |
+| FR-17 | Nghiệp vụ Lễ tân | Lễ tân / Chủ cơ sở | Thực hiện trả phòng (Check-out): chốt hóa đơn tổng hợp, xác nhận thanh toán và chuyển phòng sang Đang dọn. |
+| FR-18 | Nghiệp vụ Lễ tân | Lễ tân / Chủ cơ sở | Cập nhật phòng đã dọn sạch về trạng thái Sẵn sàng hoặc khóa phòng chuyển sang Bảo trì khi có sự cố. |
+| FR-19 | Quản trị danh mục | Quản trị viên | Quản lý (thêm, sửa, tạm ẩn) danh mục Khu vực, Cơ sở lưu trú, Tiện nghi, Hạng phòng và Số phòng. |
+| FR-20 | Quản trị danh mục | Quản trị viên | Quản lý danh mục Dịch vụ bổ sung, bảng giá ngày thường/cuối tuần và chương trình Khuyến mãi. |
+| FR-21 | Quản trị hệ thống | Quản trị viên | Quản lý tài khoản người dùng, phân quyền vai trò (Admin, Host, Staff, Customer) và khóa tài khoản vi phạm. |
+| FR-22 | Thống kê báo cáo | Quản trị viên | Xem bảng điều khiển tổng hợp doanh thu theo tháng/khu vực, tỷ lệ lấp đầy phòng và chất lượng đánh giá. |
+
+Để tránh chồng chéo quyền hạn khi vận hành thực tế giữa các bộ phận, Bảng 5 quy định rõ ma trận phân quyền truy cập cho 4 nhóm tác nhân trên các phân hệ chính của hệ thống.
+
+
+**Bảng 5: Ma trận phân quyền chức năng theo vai trò người dùng (RBAC)**
+
+| Nhóm chức năng / Phân hệ | Khách vãng lai | Khách hàng | Lễ tân / Chủ cơ sở | Quản trị viên |
+| --- | --- | --- | --- | --- |
+| Xem danh sách, tìm kiếm & lọc phòng trống | Có | Có | Có | Có |
+| Đăng ký, đăng nhập & cập nhật hồ sơ cá nhân | Đăng ký / ĐN | Có | Có | Có |
+| Đặt phòng trực tuyến, áp dụng Voucher & hủy đơn | Không | Có (đơn cá nhân) | Tạo hộ tại quầy | Toàn quyền |
+| Gửi đánh giá sao sau khi hoàn tất lưu trú | Không | Có (đơn đã ở) | Chỉ xem | Kiểm duyệt / Ẩn |
+| Xem Room Rack, Check-in, Check-out & Dịch vụ | Không | Không | Có | Toàn quyền |
+| Quản lý cơ sở, hạng phòng, số phòng & bảng giá | Không | Không | Cơ sở phụ trách | Toàn hệ thống |
+| Quản lý khuyến mãi, phân quyền người dùng & báo cáo | Không | Không | Xem báo cáo cơ sở | Toàn quyền |
+
+
+## 3.2. Yêu cầu phi chức năng của hệ thống
+
+Song song với các yêu cầu chức năng, chất lượng vận hành của hệ thống được ràng buộc bởi 8 yêu cầu phi chức năng trình bày trong Bảng 6 nhằm bảo đảm tính ổn định, an toàn dữ liệu và thuận tiện khi sử dụng.
+
+
+**Bảng 6: Danh mục yêu cầu phi chức năng của hệ thống (NFR-01 đến NFR-08)**
+
+| Mã YC | Nhóm yêu cầu | Nội dung yêu cầu cụ thể |
+| --- | --- | --- |
+| NFR-01 | Hiệu năng phản hồi | Thời gian tải trang danh sách và kết quả tìm kiếm phòng trống trung bình dưới 300ms ở điều kiện truy cập bình thường. |
+| NFR-02 | Tính nhất quán lịch phòng | Đảm bảo không xảy ra tình trạng đặt trùng một phòng trong cùng khoảng ngày khi có nhiều yêu cầu đồng thời. |
+| NFR-03 | An toàn xác thực | Mật khẩu lưu dạng băm có salt; phiên đăng nhập thiết lập thời hạn hợp lý và kiểm tra phân quyền trên mọi đường dẫn quản trị. |
+| NFR-04 | Bảo toàn dữ liệu lịch sử | Không xóa cứng các cơ sở hoặc phòng đã từng phát sinh giao dịch đặt phòng; sử dụng cờ trạng thái tạm ẩn để giữ nguyên dữ liệu kế toán. |
+| NFR-05 | Tương thích giao diện | Giao diện hiển thị rõ ràng trên các trình duyệt thông dụng (Chrome, Edge, Safari, Firefox) và tự động co giãn trên màn hình điện thoại. |
+| NFR-06 | Tính dễ sử dụng | Ngôn ngữ tiếng Việt rõ ràng, quy trình đặt phòng gọn trong 3 bước, hiển thị cảnh báo hợp lệ ngay tại ô nhập liệu bị sai. |
+| NFR-07 | Khả năng bảo trì & Mở rộng | Phân tách rõ tầng giao diện, tầng nghiệp vụ và tầng cơ sở dữ liệu để thuận tiện mở rộng thêm ứng dụng di động về sau. |
+| NFR-08 | Khả năng sao lưu | Cơ sở dữ liệu SQL Server cho phép sao lưu định kỳ và khôi phục nhanh khi gặp sự cố phần cứng. |
+
+
+## 3.3. Mô hình hóa chức năng bằng sơ đồ Use Case
+
+Hình 2 trình bày sơ đồ Use Case tổng quát mô tả mối quan hệ giữa 4 nhóm tác nhân với 14 nhóm chức năng chính của hệ thống LuxStay. Tác nhân Khách hàng kế thừa toàn bộ khả năng tra cứu và lọc phòng của Khách vãng lai, đồng thời thực hiện các chức năng giao dịch như đặt phòng, thanh toán, hủy đơn và đánh giá. Về phía quản lý, Lễ tân / Chủ cơ sở đảm nhiệm vận hành hằng ngày, còn Quản trị viên quản lý danh mục chung, tài khoản và báo cáo.
+
+
+![Hình 2: Sơ đồ Use Case tổng quát hệ thống Quản lý Khách sạn và Homestay LuxStay](diagrams/fig02_usecase_overview.png)
+
+*Hình 2: Sơ đồ Use Case tổng quát hệ thống Quản lý Khách sạn và Homestay LuxStay*
+
+Do nghiệp vụ đặt phòng và thanh toán có nhiều ràng buộc chặt chẽ nhất, Hình 3 phân rã chi tiết phân hệ này để thể hiện rõ các quan hệ bắt buộc (include) và mở rộng tùy chọn (extend). Mỗi khi khách hàng đặt phòng trực tuyến, hệ thống luôn phải thực hiện hai bước bắt buộc là kiểm tra phòng trống và tính tổng tiền kèm thuế VAT; riêng bước nhập mã khuyến mãi chỉ kích hoạt khi khách có Voucher.
+
+
+![Hình 3: Sơ đồ Use Case chi tiết phân hệ Đặt phòng, Lưu trú và Thanh toán](diagrams/fig03_usecase_booking.png)
+
+*Hình 3: Sơ đồ Use Case chi tiết phân hệ Đặt phòng, Lưu trú và Thanh toán*
+
+
+### 3.3.1. Đặc tả chi tiết các Use Case chính
+
+Để thống nhất kịch bản xử lý giữa phân tích và thiết kế giao diện, 10 Use Case trọng tâm của hệ thống được đặc tả đầy đủ từ Bảng 7 đến Bảng 16.
+
+
+**Bảng 7: Đặc tả Use Case UC-01 — Xem và Tìm kiếm Homestay / Phòng trống**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-01: Xem và Tìm kiếm Homestay / Phòng trống |
+| Tác nhân chính | Khách vãng lai, Khách hàng |
+| Mô tả | Cho phép người dùng xem danh sách cơ sở lưu trú và tìm phòng còn trống theo khu vực, ngày nhận – trả và số khách. |
+| Tiền điều kiện | Hệ thống đang hoạt động và có dữ liệu cơ sở, phòng đang ở trạng thái kích hoạt. |
+| Luồng sự kiện chính | 1. Người dùng truy cập trang chủ hoặc trang tìm kiếm.<br>2. Nhập khu vực muốn đến, chọn ngày nhận phòng, ngày trả phòng và số khách.<br>3. Nhấn nút Tìm phòng.<br>4. Hệ thống kiểm tra điều kiện ngày hợp lệ (ngày trả sau ngày nhận và từ ngày hiện tại trở đi).<br>5. Hệ thống lọc các cơ sở có phòng đủ sức chứa và không bị trùng lịch với các đơn đang hiệu lực.<br>6. Hiển thị kết quả dạng thẻ gồm ảnh, khu vực, giá tham khảo mỗi đêm và điểm đánh giá. |
+| Ngoại lệ | 4a. Ngày trả nhỏ hơn hoặc bằng ngày nhận: Hệ thống báo lỗi ngay dưới ô chọn ngày.<br>5a. Không còn phòng trống phù hợp: Hiển thị thông báo và gợi ý điều chỉnh ngày hoặc khu vực lân cận. |
+| Hậu điều kiện | Người dùng xem được đúng danh sách phòng khả dụng trong khoảng thời gian mong muốn. |
+
+
+**Bảng 8: Đặc tả Use Case UC-02 — Lọc theo Khu vực, Khoảng giá và Tiện nghi**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-02: Lọc theo Khu vực, Khoảng giá và Tiện nghi |
+| Tác nhân chính | Khách vãng lai, Khách hàng |
+| Mô tả | Thu hẹp kết quả tìm kiếm bằng nhiều bộ lọc kết hợp và sắp xếp danh sách theo giá hoặc điểm đánh giá. |
+| Tiền điều kiện | Người dùng đang ở màn hình danh sách cơ sở lưu trú. |
+| Luồng sự kiện chính | 1. Người dùng chọn tiêu chí lọc: loại hình (Khách sạn/Homestay/Villa), mức giá tối thiểu – tối đa và các tiện nghi mong muốn (hồ bơi, bãi biển riêng, spa, ăn sáng).<br>2. Chọn cách sắp xếp (giá tăng dần, giá giảm dần hoặc điểm đánh giá cao nhất).<br>3. Hệ thống kết hợp điều kiện lọc và cập nhật lại danh sách cơ sở kèm tổng số kết quả phù hợp. |
+| Ngoại lệ | 1a. Giá tối thiểu lớn hơn giá tối đa: Hệ thống cảnh báo nhập lại khoảng giá hợp lệ. |
+| Hậu điều kiện | Danh sách hiển thị thỏa mãn đồng thời mọi tiêu chí người dùng đã chọn. |
+
+
+**Bảng 9: Đặc tả Use Case UC-03 — Đăng ký và Đăng nhập tài khoản**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-03: Đăng ký và Đăng nhập tài khoản |
+| Tác nhân chính | Khách vãng lai, Khách hàng, Lễ tân, Quản trị viên |
+| Mô tả | Tạo tài khoản mới cho khách hàng và xác thực quyền truy cập theo vai trò khi đăng nhập. |
+| Tiền điều kiện | Người dùng chưa đăng nhập trong phiên trình duyệt hiện tại. |
+| Luồng sự kiện chính | 1. Khi đăng ký: nhập họ tên, email, số điện thoại và mật khẩu; hệ thống kiểm tra email chưa tồn tại, băm mật khẩu và tạo tài khoản với vai trò Khách hàng.<br>2. Khi đăng nhập: nhập email và mật khẩu; hệ thống đối chiếu chuỗi băm mật khẩu và kiểm tra trạng thái tài khoản đang hoạt động.<br>3. Hệ thống thiết lập phiên đăng nhập an toàn và chuyển tới trang tương ứng với vai trò người dùng. |
+| Ngoại lệ | 1a. Email đã tồn tại trong hệ thống: Báo lỗi và yêu cầu dùng email khác hoặc đăng nhập.<br>2a. Sai thông tin đăng nhập hoặc tài khoản đang bị khóa: Từ chối đăng nhập và hiển thị thông báo rõ ràng. |
+| Hậu điều kiện | Người dùng đăng nhập thành công và chỉ truy cập được các chức năng đúng quyền hạn. |
+
+
+**Bảng 10: Đặc tả Use Case UC-04 — Đặt phòng trực tuyến và Chọn dịch vụ bổ sung**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-04: Đặt phòng trực tuyến và Chọn dịch vụ bổ sung |
+| Tác nhân chính | Khách hàng |
+| Mô tả | Khách hàng chọn phòng cụ thể, chọn dịch vụ kèm theo, áp dụng mã khuyến mãi và xác nhận đặt phòng. |
+| Tiền điều kiện | Khách hàng đã đăng nhập; đã chọn cơ sở, hạng phòng, số phòng và khoảng ngày hợp lệ. |
+| Luồng sự kiện chính | 1. Tại trang chi tiết cơ sở, khách hàng chọn phòng trống mong muốn và kiểm tra lại ngày nhận – trả, số lượng khách.<br>2. Chọn thêm dịch vụ bổ sung tùy nhu cầu (đưa đón sân bay, spa, ăn sáng) và nhập mã khuyến mãi nếu có.<br>3. Hệ thống tính tự động tiền phòng theo từng đêm, tiền dịch vụ, mức giảm giá Voucher và thuế VAT.<br>4. Khách hàng nhấn Xác nhận đặt phòng.<br>5. Hệ thống mở giao dịch kiểm tra lần cuối phòng chưa bị đặt trùng, sinh mã đơn duy nhất, lưu đơn ở trạng thái Chờ xác nhận (Pending) cùng hóa đơn tạm tính. |
+| Ngoại lệ | 2a. Mã khuyến mãi hết hạn hoặc đã hết lượt sử dụng: Thông báo không hợp lệ và giữ nguyên giá gốc.<br>5a. Phòng vừa có khách khác đặt trước đó vài giây: Hủy giao dịch và báo khách chọn phòng hoặc ngày khác. |
+| Hậu điều kiện | Đơn đặt phòng và hóa đơn tạm tính được lưu đầy đủ; lịch phòng được giữ chỗ tránh trùng lặp. |
+
+
+**Bảng 11: Đặc tả Use Case UC-05 — Thanh toán và Xem hóa đơn điện tử**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-05: Thanh toán và Xem hóa đơn điện tử |
+| Tác nhân chính | Khách hàng, Lễ tân |
+| Mô tả | Ghi nhận thông tin thanh toán tiền đặt cọc hoặc tất toán hóa đơn và cho phép xem, in hóa đơn. |
+| Tiền điều kiện | Đơn đặt phòng và bản ghi hóa đơn tương ứng đã được khởi tạo. |
+| Luồng sự kiện chính | 1. Khách hàng chọn hình thức thanh toán (chuyển khoản QR hoặc thanh toán trực tiếp tại quầy).<br>2. Sau khi xác nhận giao dịch hoặc nhận cọc tối thiểu 30%, hệ thống cập nhật trạng thái hóa đơn (Đã cọc hoặc Đã thanh toán) và chuyển đơn đặt phòng sang Đã xác nhận (Confirmed).<br>3. Hiển thị hóa đơn chi tiết đầy đủ từng khoản mục cùng nút xuất bản in PDF. |
+| Ngoại lệ | 2a. Chưa nhận được tiền cọc trong thời hạn giữ chỗ: Đơn giữ trạng thái Chờ xác nhận để lễ tân liên hệ hoặc hủy tự động. |
+| Hậu điều kiện | Trạng thái thanh toán của hóa đơn được đồng bộ với doanh thu hệ thống. |
+
+
+**Bảng 12: Đặc tả Use Case UC-06 — Quản lý lịch sử đặt phòng và Hủy phòng**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-06: Quản lý lịch sử đặt phòng và Hủy phòng |
+| Tác nhân chính | Khách hàng |
+| Mô tả | Cho phép khách hàng theo dõi các đơn đã đặt và hủy đơn khi thay đổi kế hoạch. |
+| Tiền điều kiện | Khách hàng đã đăng nhập và có đơn đặt phòng thuộc tài khoản của mình. |
+| Luồng sự kiện chính | 1. Khách hàng mở mục Đơn đặt phòng của tôi và lọc theo trạng thái (Tất cả, Sắp tới, Đã hoàn tất, Đã hủy).<br>2. Chọn đơn đang ở trạng thái Pending hoặc Confirmed và nhấn Hủy đặt phòng.<br>3. Hệ thống đối chiếu mốc 48 giờ trước ngày nhận phòng để hiển thị mức hoàn cọc hoặc phí hủy theo quy định.<br>4. Khách hàng xác nhận hủy; hệ thống chuyển đơn sang Cancelled và lập tức mở lại lịch trống cho phòng. |
+| Ngoại lệ | 2a. Đơn đã ở trạng thái Đang lưu trú hoặc Đã trả phòng: Ẩn chức năng hủy và không cho phép thao tác. |
+| Hậu điều kiện | Đơn được hủy hợp lệ và phòng sẵn sàng tiếp nhận khách đặt mới. |
+
+
+**Bảng 13: Đặc tả Use Case UC-07 — Gửi đánh giá sau khi hoàn tất lưu trú**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-07: Gửi đánh giá sau khi hoàn tất lưu trú |
+| Tác nhân chính | Khách hàng |
+| Mô tả | Thu thập điểm xếp hạng và nhận xét thực tế từ khách hàng đã lưu trú tại cơ sở. |
+| Tiền điều kiện | Khách hàng có đơn đặt phòng đã hoàn tất trả phòng (CheckedOut/Completed) và chưa đánh giá đơn này. |
+| Luồng sự kiện chính | 1. Tại danh sách đơn đã hoàn tất, khách hàng mở khung đánh giá.<br>2. Chọn điểm số từ 1 đến 10 sao và nhập nội dung nhận xét.<br>3. Hệ thống kiểm tra mỗi đơn chỉ được gửi tối đa một đánh giá, lưu nội dung và tính lại điểm trung bình cùng tổng lượt đánh giá của cơ sở lưu trú. |
+| Ngoại lệ | 3a. Đơn chưa hoàn tất lưu trú hoặc đã đánh giá trước đó: Từ chối gửi nhằm tránh đánh giá ảo. |
+| Hậu điều kiện | Nhận xét mới hiển thị trên trang chi tiết cơ sở và điểm trung bình được cập nhật. |
+
+
+**Bảng 14: Đặc tả Use Case UC-08 — Xác nhận đơn, Check-in và Check-out tại quầy**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-08: Xác nhận đơn, Check-in và Check-out tại quầy |
+| Tác nhân chính | Lễ tân / Chủ cơ sở |
+| Mô tả | Thực hiện trọn vẹn quy trình đón khách, ghi nhận dịch vụ phát sinh và tất toán khi khách trả phòng. |
+| Tiền điều kiện | Nhân viên đã đăng nhập bằng tài khoản có quyền Lễ tân hoặc Quản trị viên. |
+| Luồng sự kiện chính | 1. Lễ tân tra cứu mã đơn của khách trên danh sách đến hôm nay hoặc sơ đồ phòng Room Rack.<br>2. Khi khách nhận phòng: kiểm tra CCCD, nhấn Check-in; hệ thống ghi giờ nhận phòng thực tế, chuyển đơn sang CheckedIn và chuyển phòng sang Occupied.<br>3. Trong thời gian khách ở: lễ tân bổ sung các dịch vụ phát sinh vào hóa đơn của đơn đang lưu trú.<br>4. Khi khách trả phòng: lễ tân nhấn Check-out; hệ thống tổng hợp tiền phòng, dịch vụ, phụ thu trả muộn (nếu có), trừ cọc đã đóng và xuất hóa đơn cuối cùng.<br>5. Xác nhận thu đủ tiền, chuyển đơn sang CheckedOut/Completed và tự động đổi phòng sang trạng thái Đang dọn (Cleaning). |
+| Ngoại lệ | 2a. Phòng dự kiến chưa dọn xong khi khách đến: Cho phép lễ tân chuyển đổi sang phòng trống khác cùng hạng phòng. |
+| Hậu điều kiện | Toàn bộ tiền phòng, dịch vụ và trạng thái buồng phòng được cập nhật chính xác. |
+
+
+**Bảng 15: Đặc tả Use Case UC-11 — Quản lý Cơ sở, Hạng phòng, Phòng và Tiện nghi**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-11: Quản lý Cơ sở, Hạng phòng, Phòng và Tiện nghi |
+| Tác nhân chính | Quản trị viên, Chủ cơ sở |
+| Mô tả | Thêm mới, cập nhật hoặc tạm ẩn thông tin cơ sở lưu trú, hạng phòng, số phòng vật lý và tiện nghi đi kèm. |
+| Tiền điều kiện | Người dùng đăng nhập với vai trò Quản trị viên hoặc Chủ cơ sở. |
+| Luồng sự kiện chính | 1. Truy cập phân hệ Quản lý cơ sở và phòng.<br>2. Thêm hoặc sửa thông tin cơ sở (tên, khu vực, địa chỉ, loại hình, giá tham khảo, ảnh) và gán danh sách tiện nghi.<br>3. Khai báo các hạng phòng (diện tích, số khách tối đa, cấu hình giường, giá ngày thường/cuối tuần) và từng số phòng cụ thể.<br>4. Lưu thay đổi để cập nhật đồng bộ ra cổng đặt phòng của khách hàng. |
+| Ngoại lệ | 2a. Yêu cầu xóa cơ sở hoặc phòng đã có lịch sử đặt phòng: Hệ thống không xóa mất dữ liệu mà chuyển cờ hoạt động sang Tạm ẩn. |
+| Hậu điều kiện | Danh mục phòng và bảng giá mới có hiệu lực ngay trên toàn hệ thống. |
+
+
+**Bảng 16: Đặc tả Use Case UC-14 — Thống kê doanh thu và Công suất phòng**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-14: Thống kê doanh thu và Công suất phòng |
+| Tác nhân chính | Quản trị viên |
+| Mô tả | Theo dõi doanh thu, số lượt đặt phòng, tỷ lệ lấp đầy phòng và điểm đánh giá theo tháng hoặc theo khu vực. |
+| Tiền điều kiện | Quản trị viên đã đăng nhập vào trang Bảng điều khiển (Dashboard). |
+| Luồng sự kiện chính | 1. Chọn kỳ thống kê (tháng, quý, năm hoặc khoảng ngày) và khu vực muốn xem.<br>2. Hệ thống tổng hợp số liệu từ các hóa đơn đã thanh toán và các đơn đã lưu trú.<br>3. Tính toán tổng doanh thu phòng, doanh thu dịch vụ, tỷ lệ hủy đơn và công suất phòng trung bình.<br>4. Trình bày các chỉ số KPI, biểu đồ so sánh và danh sách cơ sở có doanh thu cao nhất. |
+| Ngoại lệ | 2a. Không có dữ liệu phát sinh trong kỳ đã chọn: Hiển thị giá trị 0 kèm thông báo chưa có giao dịch. |
+| Hậu điều kiện | Người quản lý nắm rõ tình hình kinh doanh để điều chỉnh chính sách giá và vận hành. |
+
+
+## 3.4. Mô hình hóa hành vi và quy trình xử lý
+
+Để mô tả rõ cách hệ thống vận hành qua từng bước nghiệp vụ và cách các đối tượng phối hợp với nhau, nhóm xây dựng 4 sơ đồ hành vi gồm: sơ đồ hoạt động quy trình đặt phòng – lưu trú, hai sơ đồ tuần tự cho nghiệp vụ đặt phòng và tìm kiếm, cùng sơ đồ chuyển đổi trạng thái.
+
+
+### 3.4.1. Sơ đồ hoạt động quy trình Đặt phòng, Nhận phòng và Trả phòng
+
+Hình 4 chia rõ trách nhiệm thành 3 làn: Khách hàng, Hệ thống LuxStay và Lễ tân/Quản lý. Điểm kiểm soát quan trọng nằm ở nút rẽ nhánh kiểm tra phòng trống trước khi cho phép nhập thông tin đặt phòng, cùng bước tự động chuyển trạng thái phòng sang Đang dọn (Cleaning) ngay sau khi lễ tân hoàn tất Check-out.
+
+
+![Hình 4: Sơ đồ hoạt động quy trình Đặt phòng, Check-in và Check-out](diagrams/fig04_activity_booking.png)
+
+*Hình 4: Sơ đồ hoạt động quy trình Đặt phòng, Check-in và Check-out*
+
+
+### 3.4.2. Sơ đồ tuần tự xử lý Đặt phòng và Tìm kiếm phòng trống
+
+Hình 5 minh họa trình tự trao đổi thông điệp giữa trình duyệt khách hàng, lớp điều khiển đặt phòng, tầng nghiệp vụ, tầng truy cập dữ liệu và SQL Server. Toàn bộ thao tác kiểm tra trùng lịch và ghi mới đơn đặt phòng, hóa đơn được đặt trong một giao dịch cô lập mức Serializable. Nếu hệ thống phát hiện có đơn khác đã chiếm khoảng ngày tương ứng, giao dịch sẽ lập tức hoàn tác (Rollback) và trả về thông báo xung đột lịch để khách chọn lại.
+
+
+![Hình 5: Sơ đồ tuần tự nghiệp vụ Đặt phòng và kiểm soát chống trùng lịch](diagrams/fig05_sequence_booking.png)
+
+*Hình 5: Sơ đồ tuần tự nghiệp vụ Đặt phòng và kiểm soát chống trùng lịch*
+
+Đối với nghiệp vụ tìm kiếm và lọc cơ sở lưu trú (Hình 6), yêu cầu từ giao diện được chuyển qua tầng Repository để xây dựng truy vấn đọc không theo dõi thay đổi (AsNoTracking) kết hợp phân trang ngay tại cơ sở dữ liệu, giúp giảm tải bộ nhớ máy chủ khi nhiều khách hàng cùng tra cứu.
+
+
+![Hình 6: Sơ đồ tuần tự nghiệp vụ Tìm kiếm và Lọc phòng trống](diagrams/fig06_sequence_search.png)
+
+*Hình 6: Sơ đồ tuần tự nghiệp vụ Tìm kiếm và Lọc phòng trống*
+
+
+### 3.4.3. Sơ đồ chuyển đổi trạng thái Đơn đặt phòng và Phòng
+
+Trong vận hành khách sạn – homestay, trạng thái của Đơn đặt phòng và trạng thái vật lý của Phòng luôn gắn kết nhưng có vòng đời riêng biệt. Hình 7 quy định rõ các chuyển trạng thái được phép thực hiện, tránh những lỗi nghiệp vụ như trả phòng khi chưa nhận phòng hoặc giao cho khách một căn đang trong quá trình bảo trì.
+
+
+![Hình 7: Sơ đồ trạng thái vòng đời Đơn đặt phòng (BookingStatus) và Tình trạng phòng (RoomStatus)](diagrams/fig09_state_booking.png)
+
+*Hình 7: Sơ đồ trạng thái vòng đời Đơn đặt phòng (BookingStatus) và Tình trạng phòng (RoomStatus)*
+
+
+## 3.5. Thiết kế kiến trúc tổng thể và sơ đồ lớp phân tích
+
+Hệ thống được thiết kế theo mô hình kiến trúc phân tầng rõ ràng như thể hiện ở Hình 8. Cách tổ chức này tách biệt phần giao diện người dùng và điều phối yêu cầu web (dự án homestayweb) khỏi tầng xử lý nghiệp vụ và tầng truy cập cơ sở dữ liệu (dự án Core.Database). Nhờ giao tiếp thông qua các giao diện trừu tượng (Interfaces) và cơ chế Dependency Injection, việc thay đổi giao diện hay mở rộng thêm API cho ứng dụng di động sẽ không làm ảnh hưởng tới phần lõi dữ liệu.
+
+
+![Hình 8: Sơ đồ kiến trúc phân tầng tổng thể Hệ thống Quản lý Khách sạn và Homestay LuxStay](diagrams/fig01_system_architecture.png)
+
+*Hình 8: Sơ đồ kiến trúc phân tầng tổng thể Hệ thống Quản lý Khách sạn và Homestay LuxStay*
+
+Ở mức chi tiết hơn, Hình 9 mô tả sơ đồ lớp tầng truy cập dữ liệu và điều phối nghiệp vụ. Các lớp Repository kế thừa lớp nền tảng dùng chung cho thao tác CRUD, bổ sung phương thức tìm kiếm chuyên biệt và được gom quản lý tập trung thông qua giao diện IUnitOfWork.
+
+
+![Hình 9: Sơ đồ lớp (Class Diagram) tầng truy cập dữ liệu theo mẫu Repository và Unit of Work](diagrams/fig08_class_diagram.png)
+
+*Hình 9: Sơ đồ lớp (Class Diagram) tầng truy cập dữ liệu theo mẫu Repository và Unit of Work*
+
+
+## 3.6. Thiết kế cơ sở dữ liệu quan hệ (LuxStayDb)
+
+Cơ sở dữ liệu LuxStayDb được thiết kế gồm 13 bảng quan hệ đạt chuẩn 3NF, đủ linh hoạt để quản lý song song hai mô hình: khách sạn nhiều tầng với nhiều hạng phòng khác nhau và homestay hoặc villa cho thuê nguyên căn. Hình 10 thể hiện toàn bộ sơ đồ thực thể kết hợp (ERD) cùng các quan hệ khóa chính, khóa ngoại giữa 13 bảng.
+
+
+![Hình 10: Sơ đồ thực thể kết hợp (ERD) cơ sở dữ liệu LuxStayDb gồm 13 bảng](diagrams/fig07_erd.png)
+
+*Hình 10: Sơ đồ thực thể kết hợp (ERD) cơ sở dữ liệu LuxStayDb gồm 13 bảng*
+
+
+### 3.6.1. Phân tích các mối quan hệ chính và ràng buộc toàn vẹn
+
+- Quan hệ Khu vực – Cơ sở lưu trú (1 – N): Mỗi khu vực địa lý (Miền Bắc, Miền Trung, Miền Nam) quản lý nhiều cơ sở khách sạn hoặc homestay; mỗi cơ sở gắn với một khu vực chính để phục vụ lọc và thống kê.
+- Quan hệ Cơ sở lưu trú – Tiện nghi (N – M): Được tách qua bảng trung gian HomestayAmenities dùng khóa chính kép (HomestayId, AmenityId), cho phép gán linh hoạt nhiều tiện ích cho mỗi cơ sở mà không trùng lặp dữ liệu.
+- Quan hệ phân cấp Cơ sở → Hạng phòng → Phòng vật lý (1 – N – N): Giúp quản lý giá và sức chứa ở cấp Hạng phòng (RoomTypes), còn lịch trống và trạng thái dọn phòng theo dõi chi tiết đến từng số phòng cụ thể (Rooms).
+- Quan hệ Người dùng, Phòng với Đơn đặt phòng và Hóa đơn: Một đơn đặt phòng luôn liên kết chặt với một khách hàng, một phòng cụ thể, có thể áp dụng tối đa một mã khuyến mãi (0..1) và phát sinh đúng một hóa đơn thanh toán (1 – 1).
+- Quan hệ Đơn đặt phòng – Dịch vụ bổ sung (N – M qua BookingServices): Lưu lại đơn giá tại thời điểm sử dụng nhằm giữ nguyên độ chính xác của hóa đơn lịch sử khi bảng giá dịch vụ thay đổi.
+
+
+### 3.6.2. Đặc tả chi tiết cấu trúc 13 bảng dữ liệu
+
+Cấu trúc cột, kiểu dữ liệu, khóa chính, khóa ngoại và ràng buộc kiểm tra của toàn bộ 13 bảng trong cơ sở dữ liệu LuxStayDb được mô tả chi tiết từ Bảng 17 đến Bảng 25.
+
+
+**Bảng 17: Đặc tả bảng Regions (Danh mục khu vực)**
+
+| Tên cột | Kiểu dữ liệu | Khóa / Ràng buộc | Ý nghĩa nghiệp vụ |
+| --- | --- | --- | --- |
+| Id | INT | PK, IDENTITY(1,1) | Mã định danh duy nhất của khu vực |
+| Name | NVARCHAR(100) | NOT NULL, UNIQUE | Tên khu vực (Miền Bắc, Miền Trung, Miền Nam) |
+| Slug | NVARCHAR(120) | NOT NULL, UNIQUE | Chuỗi định danh đường dẫn thân thiện |
+| Description | NVARCHAR(500) | NULL | Giới thiệu khái quát về khu vực du lịch |
+| ImageUrl | NVARCHAR(500) | NULL | Đường dẫn ảnh đại diện của khu vực |
+| DisplayOrder | INT | NOT NULL, DEFAULT 0 | Thứ tự sắp xếp hiển thị trên giao diện |
+
+
+**Bảng 18: Đặc tả bảng Homestays (Cơ sở Khách sạn và Homestay)**
+
+| Tên cột | Kiểu dữ liệu | Khóa / Ràng buộc | Ý nghĩa nghiệp vụ |
+| --- | --- | --- | --- |
+| Id | INT | PK, IDENTITY(1,1) | Mã định danh cơ sở lưu trú |
+| RegionId | INT | FK → Regions(Id), NOT NULL | Liên kết khu vực địa lý chứa cơ sở |
+| HostUserId | INT | FK → Users(Id), NULL | Tài khoản chủ cơ sở hoặc quản lý phụ trách |
+| Name | NVARCHAR(200) | NOT NULL | Tên cơ sở lưu trú (VD: Mây Homestay – Sa Pa) |
+| PropertyType | NVARCHAR(30) | NOT NULL | Phân loại: Homestay, Hotel, Villa hoặc Resort |
+| Address | NVARCHAR(300) | NOT NULL | Địa chỉ cụ thể của cơ sở |
+| Description | NVARCHAR(MAX) | NULL | Mô tả không gian, kiến trúc và quy định lưu trú |
+| BasePrice | DECIMAL(18,2) | NOT NULL, CHECK > 0 | Mức giá tham khảo mỗi đêm (VNĐ) |
+| ImageUrl | NVARCHAR(500) | NULL | Ảnh đại diện hiển thị trên danh sách |
+| RatingAvg | DECIMAL(3,1) | NOT NULL, DEFAULT 0 | Điểm đánh giá trung bình từ 0.0 đến 10.0 |
+| ReviewsCount | INT | NOT NULL, DEFAULT 0 | Tổng số lượt nhận xét đã xác thực |
+| IsActive | BIT | NOT NULL, DEFAULT 1 | Trạng thái hiển thị (0: tạm ẩn, 1: đang hoạt động) |
+| CreatedAt | DATETIME2 | NOT NULL | Ngày giờ tạo hồ sơ cơ sở |
+
+
+**Bảng 19: Đặc tả bảng RoomTypes (Hạng phòng / Loại căn)**
+
+| Tên cột | Kiểu dữ liệu | Khóa / Ràng buộc | Ý nghĩa nghiệp vụ |
+| --- | --- | --- | --- |
+| Id | INT | PK, IDENTITY(1,1) | Mã hạng phòng |
+| HomestayId | INT | FK → Homestays(Id), NOT NULL | Liên kết cơ sở lưu trú sở hữu hạng phòng |
+| TypeName | NVARCHAR(120) | NOT NULL | Tên hạng phòng (Deluxe, Suite, Villa 2PN...) |
+| MaxGuests | INT | NOT NULL, CHECK > 0 | Số khách tối đa tiêu chuẩn của hạng phòng |
+| AreaSqm | DECIMAL(6,1) | NULL | Diện tích sử dụng tính theo mét vuông (m²) |
+| PricePerNight | DECIMAL(18,2) | NOT NULL, CHECK > 0 | Đơn giá lưu trú ngày thường (VNĐ/đêm) |
+| WeekendPrice | DECIMAL(18,2) | NULL | Đơn giá áp dụng cuối tuần (Thứ Sáu, Thứ Bảy) |
+| BedConfig | NVARCHAR(100) | NULL | Thông tin bố trí giường (VD: 1 giường King) |
+| Description | NVARCHAR(1000) | NULL | Mô tả nội thất và hướng nhìn của hạng phòng |
+
+
+**Bảng 20: Đặc tả bảng Rooms (Danh sách phòng vật lý)**
+
+| Tên cột | Kiểu dữ liệu | Khóa / Ràng buộc | Ý nghĩa nghiệp vụ |
+| --- | --- | --- | --- |
+| Id | INT | PK, IDENTITY(1,1) | Mã phòng vật lý |
+| RoomTypeId | INT | FK → RoomTypes(Id), NOT NULL | Hạng phòng tương ứng |
+| RoomNumber | NVARCHAR(30) | NOT NULL | Số hiệu phòng/căn (P101, P201, V01...) |
+| Floor | INT | NOT NULL, DEFAULT 1 | Vị trí tầng hoặc khu vực |
+| Status | NVARCHAR(25) | NOT NULL | Available \| Reserved \| Occupied \| Cleaning \| Maintenance |
+| Notes | NVARCHAR(500) | NULL | Ghi chú tình trạng dọn phòng hoặc thiết bị cần sửa |

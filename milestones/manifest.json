@@ -1,0 +1,94 @@
+{
+  "total_steps": 11,
+  "total_pages": 45,
+  "steps": [
+    {
+      "step": 1,
+      "folder": "step-01",
+      "target_pages": 4,
+      "actual_pages": 4,
+      "added_pages": 4,
+      "commit_message": "Cập nhật Trang bìa, Lời cảm ơn và Lời cam đoan (trang 1-4)"
+    },
+    {
+      "step": 2,
+      "folder": "step-02",
+      "target_pages": 8,
+      "actual_pages": 8,
+      "added_pages": 4,
+      "commit_message": "Cập nhật Mục lục, Danh mục hình ảnh, bảng biểu và từ viết tắt (trang 5-8)"
+    },
+    {
+      "step": 3,
+      "folder": "step-03",
+      "target_pages": 12,
+      "actual_pages": 12,
+      "added_pages": 4,
+      "commit_message": "Cập nhật Lời mở đầu và Chương 1 - Tổng quan mô hình lưu trú (trang 9-12)"
+    },
+    {
+      "step": 4,
+      "folder": "step-04",
+      "target_pages": 16,
+      "actual_pages": 16,
+      "added_pages": 4,
+      "commit_message": "Hoàn thiện Chương 1 - Khảo sát hiện trạng và giải pháp đề xuất (trang 13-16)"
+    },
+    {
+      "step": 5,
+      "folder": "step-05",
+      "target_pages": 20,
+      "actual_pages": 20,
+      "added_pages": 4,
+      "commit_message": "Hoàn thiện Chương 2 - Cơ sở lý thuyết và công nghệ sử dụng (trang 17-20)"
+    },
+    {
+      "step": 6,
+      "folder": "step-06",
+      "target_pages": 24,
+      "actual_pages": 24,
+      "added_pages": 4,
+      "commit_message": "Cập nhật Chương 3 - Yêu cầu chức năng, phân quyền RBAC và sơ đồ Use Case (trang 21-24)"
+    },
+    {
+      "step": 7,
+      "folder": "step-07",
+      "target_pages": 28,
+      "actual_pages": 29,
+      "added_pages": 5,
+      "commit_message": "Cập nhật Chương 3 - Đặc tả chi tiết 10 Use Case trọng tâm (trang 25-29)"
+    },
+    {
+      "step": 8,
+      "folder": "step-08",
+      "target_pages": 32,
+      "actual_pages": 32,
+      "added_pages": 3,
+      "commit_message": "Cập nhật Chương 3 - Sơ đồ hoạt động, tuần tự và trạng thái phòng (trang 30-32)"
+    },
+    {
+      "step": 9,
+      "folder": "step-09",
+      "target_pages": 36,
+      "actual_pages": 37,
+      "added_pages": 5,
+      "commit_message": "Cập nhật Chương 3 - Kiến trúc hệ thống, sơ đồ lớp và ERD cơ sở dữ liệu (trang 33-37)"
+    },
+    {
+      "step": 10,
+      "folder": "step-10",
+      "target_pages": 40,
+      "actual_pages": 41,
+      "added_pages": 4,
+      "commit_message": "Cập nhật Chương 3 - Đặc tả chi tiết 13 bảng CSDL và quy tắc tính hóa đơn (trang 38-41)"
+    },
+    {
+      "step": 11,
+      "folder": "step-11",
+      "target_pages": 45,
+      "actual_pages": 45,
+      "added_pages": 4,
+      "commit_message": "Hoàn thiện Chương 3 - 6 khung giao diện chức năng (hết Chương 3, tổng 45 trang)"
+    }
+  ]
+}
