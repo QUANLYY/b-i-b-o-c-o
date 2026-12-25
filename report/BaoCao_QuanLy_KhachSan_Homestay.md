@@ -3,7 +3,7 @@
 > **Trường:** Trường Đại học Kinh tế Công nghiệp Long An (DLA) — Khoa Kỹ thuật Công nghệ  
 > **Giảng viên hướng dẫn:** ThS. Ngô Văn Linh  
 > **Nhóm thực hiện (Lớp `24TH`):** Huỳnh Gia Huy (`2452010008`) & Nguyễn Hoàng Phúc (`2452010030`)  
-> **Tài liệu đính kèm:** [Bản Word chuẩn DLA (.docx)](BaoCao_QuanLy_KhachSan_Homestay.docx) | [Bản PDF — 68 trang A4 (.pdf)](BaoCao_QuanLy_KhachSan_Homestay.pdf)
+> **Tài liệu đính kèm:** [Bản Word chuẩn DLA (.docx)](BaoCao_QuanLy_KhachSan_Homestay.docx) | [Bản PDF — 71 trang A4 (.pdf)](BaoCao_QuanLy_KhachSan_Homestay.pdf)
 
 ---
 
@@ -61,6 +61,10 @@
   - 5.2. Danh sách kịch bản kiểm thử chi tiết (Test Cases)
   - 5.3. Đánh giá hiệu năng và mô phỏng kết quả vận hành
   - 5.4. Đánh giá mức độ hoàn thành so với mục tiêu đề ra
+- **PHẦN KẾT LUẬN**
+  - 1. Kết quả đạt được
+  - 2. Những hạn chế còn tồn tại
+  - 3. Hướng phát triển trong tương lai
 
 ---
 
@@ -1012,3 +1016,37 @@ Kết quả thử nghiệm cho thấy các chỉ mục tổng hợp (Bảng 3.23
 ## 5.4. Đánh giá mức độ hoàn thành so với mục tiêu đề ra
 
 Đối chiếu với các mục tiêu đặt ra ở Phần Mở đầu và danh mục yêu cầu ở Chương 3, hệ thống LuxStay đã hoàn thành đầy đủ các mục tiêu về khảo sát nghiệp vụ, chuẩn hóa cơ sở dữ liệu LuxStayDb 13 bảng đạt chuẩn 3NF, xây dựng hoàn chỉnh kiến trúc phân tầng trên .NET 8.0, đáp ứng trọn vẹn 22 yêu cầu chức năng (FR-01 đến FR-22), 8 yêu cầu phi chức năng (NFR-01 đến NFR-08) và vượt qua 20/20 kịch bản kiểm thử chức năng, bảo mật và hiệu năng.
+
+
+# PHẦN KẾT LUẬN
+
+
+## 1. Kết quả đạt được
+
+Sau quá trình nghiên cứu, khảo sát nghiệp vụ thực tế, phân tích thiết kế và triển khai kiểm thử, đề tài “Phân tích, thiết kế Hệ thống Quản lý Khách sạn và Homestay LuxStay” đã đạt được những kết quả chính sau trên cả phương diện học thuật lẫn khả năng ứng dụng thực tiễn:
+
+- Về mặt phân tích – thiết kế: Hoàn thiện bộ hồ sơ đặc tả phần mềm gồm 22 yêu cầu chức năng (FR-01 đến FR-22), ma trận phân quyền RBAC 4 vai trò, 8 yêu cầu phi chức năng (NFR-01 đến NFR-08), 14 Use Case (đặc tả chi tiết 10 Use Case trọng tâm), 9 sơ đồ UML – kiến trúc – ERD (Sơ đồ 3.1 đến Sơ đồ 3.9) và cơ sở dữ liệu LuxStayDb 13 bảng đạt chuẩn 3NF.
+- Về mặt kiến trúc phần mềm: Tổ chức hệ thống phân tầng rõ ràng giữa thư viện dữ liệu lõi Core.Database và ứng dụng web homestayweb; áp dụng hiệu quả mẫu thiết kế Generic Repository, Specialized Repository, Unit of Work và Dependency Injection trên nền tảng .NET 8.0.
+- Về mặt nghiệp vụ thực tiễn: Giải quyết trọn vẹn các bài toán cốt lõi của khách sạn nhỏ và homestay gồm chống đặt trùng phòng (Overbooking) bằng giao dịch Serializable, quản lý trạng thái phòng trực quan (Room Rack), tính giá động theo cuối tuần – dịch vụ – voucher – thuế GTGT 8% và thống kê doanh thu/công suất.
+- Về mặt giao diện và bảo mật: Thiết kế và cài đặt 6 khung giao diện chức năng đồng bộ, tương thích đa thiết bị (Hình 3.1 đến Hình 3.6), bảo vệ dữ liệu theo các nguyên tắc an toàn web (RBAC, băm mật khẩu có salt, chống SQL Injection, XSS và CSRF) và đạt 20/20 kịch bản kiểm thử.
+
+
+## 2. Những hạn chế còn tồn tại
+
+Bên cạnh các kết quả đạt được, do giới hạn về thời gian thực hiện và phạm vi môi trường thử nghiệm học thuật, hệ thống vẫn còn một số hạn chế cần tiếp tục hoàn thiện trước khi triển khai thương mại diện rộng:
+
+- Chức năng thanh toán trực tuyến hiện dừng ở mức mô phỏng giao dịch QR và xác nhận đặt cọc tại quầy, chưa kết nối trực tiếp cổng thanh toán thương mại như VNPay, MoMo hoặc thẻ quốc tế.
+- Chưa tích hợp cơ chế đồng bộ lịch hai chiều tự động (Channel Manager qua chuẩn iCal/OTA API) với các sàn đặt phòng quốc tế như Booking.com, Agoda và Airbnb.
+- Thông báo nhắc lịch Check-in/Check-out hiện hiển thị trực tiếp trên hệ thống web, chưa tích hợp gửi tự động qua Email SMTP diện rộng, SMS Brandname hoặc Zalo ZNS.
+- Chưa xây dựng ứng dụng di động gốc (Native Mobile App) riêng biệt cho nhân viên buồng phòng cập nhật trạng thái dọn phòng tức thời khi di chuyển giữa các tầng.
+
+
+## 3. Hướng phát triển trong tương lai
+
+Nhờ kiến trúc tách biệt giữa tầng dữ liệu lõi và tầng trình diễn, hệ thống LuxStay có thể mở rộng thuận lợi theo các hướng phát triển sau:
+
+- Tích hợp cổng thanh toán trực tuyến (VNPay QR, MoMo, thẻ quốc tế) kèm cơ chế tự động đối soát giao dịch và tự động hủy đơn quá hạn giữ chỗ bằng tác vụ nền (Background Worker).
+- Phát triển phân hệ Channel Manager đồng bộ lịch phòng trống và bảng giá thời gian thực với Airbnb, Booking.com, Traveloka để mở rộng kênh bán hàng mà vẫn chống Overbooking xuyên kênh.
+- Mở rộng tầng RESTful Web API trên nền .NET 8 dùng chung Core.Database để phục vụ ứng dụng di động (Flutter hoặc .NET MAUI) cho cả khách hàng đặt phòng lẫn nhân viên buồng phòng.
+- Nghiên cứu ứng dụng học máy (Machine Learning) nhằm gợi ý cơ sở lưu trú phù hợp theo hành vi tìm kiếm và hỗ trợ đề xuất giá phòng linh hoạt theo mùa vụ.
+- Kết nối khóa cửa thông minh cấp mã PIN tạm thời theo khung giờ nhận – trả phòng để hướng tới mô hình tự nhận phòng không chạm (Self Check-in).
