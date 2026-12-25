@@ -4,7 +4,7 @@
 - **Trường:** Trường Đại học Kinh tế Công nghiệp Long An (DLA) – Khoa Công nghệ Thông tin
 - **File Word (`.docx`):** [BaoCao_QuanLy_KhachSan_Homestay.docx](BaoCao_QuanLy_KhachSan_Homestay.docx)
 - **File PDF (`.pdf`):** [BaoCao_QuanLy_KhachSan_Homestay.pdf](BaoCao_QuanLy_KhachSan_Homestay.pdf)
-- **Tiến độ cập nhật:** Đợt 8/12 – Tổng 32 trang A4
+- **Tiến độ cập nhật:** Đợt 9/12 – Tổng 37 trang A4
 
 ---
 
@@ -35,6 +35,7 @@
   - 3.3. Mô hình hóa chức năng bằng sơ đồ Use Case
   - 3.4. Mô hình hóa hành vi và quy trình xử lý
   - 3.5. Thiết kế kiến trúc tổng thể và sơ đồ lớp phân tích
+  - 3.6. Thiết kế cơ sở dữ liệu quan hệ (LuxStayDb)
 
 ---
 
@@ -505,3 +506,97 @@ Trong vận hành khách sạn – homestay, trạng thái của Đơn đặt ph
 ## 3.5. Thiết kế kiến trúc tổng thể và sơ đồ lớp phân tích
 
 Hệ thống được thiết kế theo mô hình kiến trúc phân tầng rõ ràng như thể hiện ở Hình 8. Cách tổ chức này tách biệt phần giao diện người dùng và điều phối yêu cầu web (dự án homestayweb) khỏi tầng xử lý nghiệp vụ và tầng truy cập cơ sở dữ liệu (dự án Core.Database). Nhờ giao tiếp thông qua các giao diện trừu tượng (Interfaces) và cơ chế Dependency Injection, việc thay đổi giao diện hay mở rộng thêm API cho ứng dụng di động sẽ không làm ảnh hưởng tới phần lõi dữ liệu.
+
+
+![Hình 8: Sơ đồ kiến trúc phân tầng tổng thể Hệ thống Quản lý Khách sạn và Homestay LuxStay](diagrams/fig01_system_architecture.png)
+
+*Hình 8: Sơ đồ kiến trúc phân tầng tổng thể Hệ thống Quản lý Khách sạn và Homestay LuxStay*
+
+Ở mức chi tiết hơn, Hình 9 mô tả sơ đồ lớp tầng truy cập dữ liệu và điều phối nghiệp vụ. Các lớp Repository kế thừa lớp nền tảng dùng chung cho thao tác CRUD, bổ sung phương thức tìm kiếm chuyên biệt và được gom quản lý tập trung thông qua giao diện IUnitOfWork.
+
+
+![Hình 9: Sơ đồ lớp (Class Diagram) tầng truy cập dữ liệu theo mẫu Repository và Unit of Work](diagrams/fig08_class_diagram.png)
+
+*Hình 9: Sơ đồ lớp (Class Diagram) tầng truy cập dữ liệu theo mẫu Repository và Unit of Work*
+
+
+## 3.6. Thiết kế cơ sở dữ liệu quan hệ (LuxStayDb)
+
+Cơ sở dữ liệu LuxStayDb được thiết kế gồm 13 bảng quan hệ đạt chuẩn 3NF, đủ linh hoạt để quản lý song song hai mô hình: khách sạn nhiều tầng với nhiều hạng phòng khác nhau và homestay hoặc villa cho thuê nguyên căn. Hình 10 thể hiện toàn bộ sơ đồ thực thể kết hợp (ERD) cùng các quan hệ khóa chính, khóa ngoại giữa 13 bảng.
+
+
+![Hình 10: Sơ đồ thực thể kết hợp (ERD) cơ sở dữ liệu LuxStayDb gồm 13 bảng](diagrams/fig07_erd.png)
+
+*Hình 10: Sơ đồ thực thể kết hợp (ERD) cơ sở dữ liệu LuxStayDb gồm 13 bảng*
+
+
+### 3.6.1. Phân tích các mối quan hệ chính và ràng buộc toàn vẹn
+
+- Quan hệ Khu vực – Cơ sở lưu trú (1 – N): Mỗi khu vực địa lý (Miền Bắc, Miền Trung, Miền Nam) quản lý nhiều cơ sở khách sạn hoặc homestay; mỗi cơ sở gắn với một khu vực chính để phục vụ lọc và thống kê.
+- Quan hệ Cơ sở lưu trú – Tiện nghi (N – M): Được tách qua bảng trung gian HomestayAmenities dùng khóa chính kép (HomestayId, AmenityId), cho phép gán linh hoạt nhiều tiện ích cho mỗi cơ sở mà không trùng lặp dữ liệu.
+- Quan hệ phân cấp Cơ sở → Hạng phòng → Phòng vật lý (1 – N – N): Giúp quản lý giá và sức chứa ở cấp Hạng phòng (RoomTypes), còn lịch trống và trạng thái dọn phòng theo dõi chi tiết đến từng số phòng cụ thể (Rooms).
+- Quan hệ Người dùng, Phòng với Đơn đặt phòng và Hóa đơn: Một đơn đặt phòng luôn liên kết chặt với một khách hàng, một phòng cụ thể, có thể áp dụng tối đa một mã khuyến mãi (0..1) và phát sinh đúng một hóa đơn thanh toán (1 – 1).
+- Quan hệ Đơn đặt phòng – Dịch vụ bổ sung (N – M qua BookingServices): Lưu lại đơn giá tại thời điểm sử dụng nhằm giữ nguyên độ chính xác của hóa đơn lịch sử khi bảng giá dịch vụ thay đổi.
+
+
+### 3.6.2. Đặc tả chi tiết cấu trúc 13 bảng dữ liệu
+
+Cấu trúc cột, kiểu dữ liệu, khóa chính, khóa ngoại và ràng buộc kiểm tra của toàn bộ 13 bảng trong cơ sở dữ liệu LuxStayDb được mô tả chi tiết từ Bảng 17 đến Bảng 25.
+
+
+**Bảng 17: Đặc tả bảng Regions (Danh mục khu vực)**
+
+| Tên cột | Kiểu dữ liệu | Khóa / Ràng buộc | Ý nghĩa nghiệp vụ |
+| --- | --- | --- | --- |
+| Id | INT | PK, IDENTITY(1,1) | Mã định danh duy nhất của khu vực |
+| Name | NVARCHAR(100) | NOT NULL, UNIQUE | Tên khu vực (Miền Bắc, Miền Trung, Miền Nam) |
+| Slug | NVARCHAR(120) | NOT NULL, UNIQUE | Chuỗi định danh đường dẫn thân thiện |
+| Description | NVARCHAR(500) | NULL | Giới thiệu khái quát về khu vực du lịch |
+| ImageUrl | NVARCHAR(500) | NULL | Đường dẫn ảnh đại diện của khu vực |
+| DisplayOrder | INT | NOT NULL, DEFAULT 0 | Thứ tự sắp xếp hiển thị trên giao diện |
+
+
+**Bảng 18: Đặc tả bảng Homestays (Cơ sở Khách sạn và Homestay)**
+
+| Tên cột | Kiểu dữ liệu | Khóa / Ràng buộc | Ý nghĩa nghiệp vụ |
+| --- | --- | --- | --- |
+| Id | INT | PK, IDENTITY(1,1) | Mã định danh cơ sở lưu trú |
+| RegionId | INT | FK → Regions(Id), NOT NULL | Liên kết khu vực địa lý chứa cơ sở |
+| HostUserId | INT | FK → Users(Id), NULL | Tài khoản chủ cơ sở hoặc quản lý phụ trách |
+| Name | NVARCHAR(200) | NOT NULL | Tên cơ sở lưu trú (VD: Mây Homestay – Sa Pa) |
+| PropertyType | NVARCHAR(30) | NOT NULL | Phân loại: Homestay, Hotel, Villa hoặc Resort |
+| Address | NVARCHAR(300) | NOT NULL | Địa chỉ cụ thể của cơ sở |
+| Description | NVARCHAR(MAX) | NULL | Mô tả không gian, kiến trúc và quy định lưu trú |
+| BasePrice | DECIMAL(18,2) | NOT NULL, CHECK > 0 | Mức giá tham khảo mỗi đêm (VNĐ) |
+| ImageUrl | NVARCHAR(500) | NULL | Ảnh đại diện hiển thị trên danh sách |
+| RatingAvg | DECIMAL(3,1) | NOT NULL, DEFAULT 0 | Điểm đánh giá trung bình từ 0.0 đến 10.0 |
+| ReviewsCount | INT | NOT NULL, DEFAULT 0 | Tổng số lượt nhận xét đã xác thực |
+| IsActive | BIT | NOT NULL, DEFAULT 1 | Trạng thái hiển thị (0: tạm ẩn, 1: đang hoạt động) |
+| CreatedAt | DATETIME2 | NOT NULL | Ngày giờ tạo hồ sơ cơ sở |
+
+
+**Bảng 19: Đặc tả bảng RoomTypes (Hạng phòng / Loại căn)**
+
+| Tên cột | Kiểu dữ liệu | Khóa / Ràng buộc | Ý nghĩa nghiệp vụ |
+| --- | --- | --- | --- |
+| Id | INT | PK, IDENTITY(1,1) | Mã hạng phòng |
+| HomestayId | INT | FK → Homestays(Id), NOT NULL | Liên kết cơ sở lưu trú sở hữu hạng phòng |
+| TypeName | NVARCHAR(120) | NOT NULL | Tên hạng phòng (Deluxe, Suite, Villa 2PN...) |
+| MaxGuests | INT | NOT NULL, CHECK > 0 | Số khách tối đa tiêu chuẩn của hạng phòng |
+| AreaSqm | DECIMAL(6,1) | NULL | Diện tích sử dụng tính theo mét vuông (m²) |
+| PricePerNight | DECIMAL(18,2) | NOT NULL, CHECK > 0 | Đơn giá lưu trú ngày thường (VNĐ/đêm) |
+| WeekendPrice | DECIMAL(18,2) | NULL | Đơn giá áp dụng cuối tuần (Thứ Sáu, Thứ Bảy) |
+| BedConfig | NVARCHAR(100) | NULL | Thông tin bố trí giường (VD: 1 giường King) |
+| Description | NVARCHAR(1000) | NULL | Mô tả nội thất và hướng nhìn của hạng phòng |
+
+
+**Bảng 20: Đặc tả bảng Rooms (Danh sách phòng vật lý)**
+
+| Tên cột | Kiểu dữ liệu | Khóa / Ràng buộc | Ý nghĩa nghiệp vụ |
+| --- | --- | --- | --- |
+| Id | INT | PK, IDENTITY(1,1) | Mã phòng vật lý |
+| RoomTypeId | INT | FK → RoomTypes(Id), NOT NULL | Hạng phòng tương ứng |
+| RoomNumber | NVARCHAR(30) | NOT NULL | Số hiệu phòng/căn (P101, P201, V01...) |
+| Floor | INT | NOT NULL, DEFAULT 1 | Vị trí tầng hoặc khu vực |
+| Status | NVARCHAR(25) | NOT NULL | Available \| Reserved \| Occupied \| Cleaning \| Maintenance |
+| Notes | NVARCHAR(500) | NULL | Ghi chú tình trạng dọn phòng hoặc thiết bị cần sửa |
