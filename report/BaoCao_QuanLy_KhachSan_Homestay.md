@@ -3,7 +3,7 @@
 > **Trường:** Trường Đại học Kinh tế Công nghiệp Long An (DLA) — Khoa Kỹ thuật Công nghệ  
 > **Giảng viên hướng dẫn:** ThS. Ngô Văn Linh  
 > **Nhóm thực hiện (Lớp `24TH`):** Huỳnh Gia Huy (`2452010008`) & Nguyễn Hoàng Phúc (`2452010030`)  
-> **Tài liệu đính kèm:** [Bản Word chuẩn DLA (.docx)](BaoCao_QuanLy_KhachSan_Homestay.docx) | [Bản PDF — 71 trang A4 (.pdf)](BaoCao_QuanLy_KhachSan_Homestay.pdf)
+> **Tài liệu đính kèm:** [Bản Word chuẩn DLA (.docx)](BaoCao_QuanLy_KhachSan_Homestay.docx) | [Bản PDF — 73 trang A4 (.pdf)](BaoCao_QuanLy_KhachSan_Homestay.pdf)
 
 ---
 
@@ -65,6 +65,8 @@
   - 1. Kết quả đạt được
   - 2. Những hạn chế còn tồn tại
   - 3. Hướng phát triển trong tương lai
+- **PHỤ LỤC**
+  - Phụ lục A: Danh mục 30 cơ sở Homestay tiêu biểu trên hệ thống LuxStay
 
 ---
 
@@ -1050,3 +1052,47 @@ Nhờ kiến trúc tách biệt giữa tầng dữ liệu lõi và tầng trình
 - Mở rộng tầng RESTful Web API trên nền .NET 8 dùng chung Core.Database để phục vụ ứng dụng di động (Flutter hoặc .NET MAUI) cho cả khách hàng đặt phòng lẫn nhân viên buồng phòng.
 - Nghiên cứu ứng dụng học máy (Machine Learning) nhằm gợi ý cơ sở lưu trú phù hợp theo hành vi tìm kiếm và hỗ trợ đề xuất giá phòng linh hoạt theo mùa vụ.
 - Kết nối khóa cửa thông minh cấp mã PIN tạm thời theo khung giờ nhận – trả phòng để hướng tới mô hình tự nhận phòng không chạm (Self Check-in).
+
+
+# PHỤ LỤC
+
+
+## Phụ lục A: Danh mục 30 cơ sở Homestay tiêu biểu trên hệ thống LuxStay
+
+Bảng PL.1 liệt kê đầy đủ 30 cơ sở lưu trú mẫu được thiết kế trong hệ thống LuxStay làm tập dữ liệu khởi tạo (Seed Data) phân bổ trên cả 3 khu vực Bắc – Trung – Nam.
+
+
+*Bảng PL.1: Danh sách 30 cơ sở lưu trú mẫu của hệ thống LuxStay*
+
+| ID | Tên cơ sở lưu trú | Khu vực | Giá cơ bản/đêm (VNĐ) | Điểm (10) | Lượt đánh giá |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Mây Homestay – Sa Pa | Miền Bắc | 2.500.000 | 9.0 | 142 |
+| 2 | Lãng Homestay – Hội An | Miền Trung | 3.200.000 | 10.0 | 89 |
+| 3 | Sunset Homestay – Phú Quốc | Miền Nam | 4.500.000 | 10.0 | 210 |
+| 4 | Núi Homestay – Mộc Châu | Miền Bắc | 1.800.000 | 8.0 | 55 |
+| 5 | Biển Homestay – Đà Nẵng | Miền Trung | 2.200.000 | 9.0 | 132 |
+| 6 | Vườn Homestay – Đà Lạt | Miền Nam | 1.600.000 | 9.0 | 77 |
+| 7 | Sông Homestay – Huế | Miền Trung | 1.900.000 | 8.0 | 43 |
+| 8 | Biệt thự Homestay – Vũng Tàu | Miền Nam | 3.800.000 | 9.0 | 98 |
+| 9 | Rừng Homestay – Cúc Phương | Miền Bắc | 1.300.000 | 8.0 | 34 |
+| 10 | Hồ Homestay – Tuyền Lâm | Miền Nam | 1.700.000 | 9.0 | 64 |
+| 11 | Phố cổ Homestay – Hội An | Miền Trung | 2.100.000 | 9.0 | 112 |
+| 12 | Nghỉ dưỡng Homestay – Nha Trang | Miền Trung | 2.900.000 | 8.0 | 81 |
+| 13 | Đồi Homestay – Bảo Lộc | Miền Nam | 1.500.000 | 9.0 | 47 |
+| 14 | Thác Homestay – Đà Lạt | Miền Nam | 1.800.000 | 8.0 | 39 |
+| 15 | Ruộng bậc thang Homestay – Y Tý | Miền Bắc | 1.200.000 | 9.0 | 56 |
+| 16 | Đảo Homestay – Côn Đảo | Miền Nam | 3.500.000 | 10.0 | 98 |
+| 17 | Vườn quốc gia Homestay – Ba Vì | Miền Bắc | 1.400.000 | 7.0 | 23 |
+| 18 | Chợ nổi Homestay – Cần Thơ | Miền Nam | 1.300.000 | 8.0 | 55 |
+| 19 | Biển Homestay – Mũi Né | Miền Nam | 2.600.000 | 9.0 | 67 |
+| 20 | Núi Homestay – Tam Đảo | Miền Bắc | 1.600.000 | 8.0 | 41 |
+| 21 | Bãi biển Homestay – Đà Nẵng | Miền Trung | 2.300.000 | 9.0 | 89 |
+| 22 | Hồ Homestay – Tà Đùng | Miền Nam | 1.800.000 | 9.0 | 72 |
+| 23 | Phố Homestay – Hà Nội | Miền Bắc | 1.500.000 | 8.0 | 64 |
+| 24 | Sông Homestay – Cần Thơ | Miền Nam | 1.400.000 | 8.0 | 47 |
+| 25 | Rừng Homestay – Mã Đà | Miền Nam | 1.200.000 | 7.0 | 31 |
+| 26 | Núi Homestay – Sa Pa | Miền Bắc | 2.200.000 | 9.0 | 156 |
+| 27 | Biển Homestay – Nha Trang | Miền Trung | 2.800.000 | 9.0 | 123 |
+| 28 | Đồi Homestay – Đà Lạt | Miền Nam | 1.900.000 | 9.0 | 88 |
+| 29 | Vịnh Homestay – Hạ Long | Miền Bắc | 3.100.000 | 9.0 | 105 |
+| 30 | Thác Homestay – Pù Luông | Miền Bắc | 1.400.000 | 8.0 | 44 |
