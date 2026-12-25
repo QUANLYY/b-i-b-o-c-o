@@ -3,7 +3,7 @@
 > **Trường:** Trường Đại học Kinh tế Công nghiệp Long An (DLA) — Khoa Kỹ thuật Công nghệ  
 > **Giảng viên hướng dẫn:** ThS. Ngô Văn Linh  
 > **Nhóm thực hiện (Lớp `24TH`):** Huỳnh Gia Huy (`2452010008`) & Nguyễn Hoàng Phúc (`2452010030`)  
-> **Tài liệu đính kèm:** [Bản Word chuẩn DLA (.docx)](BaoCao_QuanLy_KhachSan_Homestay.docx) | [Bản PDF — 73 trang A4 (.pdf)](BaoCao_QuanLy_KhachSan_Homestay.pdf)
+> **Tài liệu đính kèm:** [Bản Word chuẩn DLA (.docx)](BaoCao_QuanLy_KhachSan_Homestay.docx) | [Bản PDF — 75 trang A4 (.pdf)](BaoCao_QuanLy_KhachSan_Homestay.pdf)
 
 ---
 
@@ -67,6 +67,8 @@
   - 3. Hướng phát triển trong tương lai
 - **PHỤ LỤC**
   - Phụ lục A: Danh mục 30 cơ sở Homestay tiêu biểu trên hệ thống LuxStay
+  - Phụ lục B: Đặc tả chỉ mục tối ưu CSDL và tiêu chí tổng hợp báo cáo doanh thu
+  - Phụ lục C: Danh mục định tuyến (Routes & Endpoints) toàn hệ thống
 
 ---
 
@@ -1096,3 +1098,48 @@ Bảng PL.1 liệt kê đầy đủ 30 cơ sở lưu trú mẫu được thiết
 | 28 | Đồi Homestay – Đà Lạt | Miền Nam | 1.900.000 | 9.0 | 88 |
 | 29 | Vịnh Homestay – Hạ Long | Miền Bắc | 3.100.000 | 9.0 | 105 |
 | 30 | Thác Homestay – Pù Luông | Miền Bắc | 1.400.000 | 8.0 | 44 |
+
+
+## Phụ lục B: Đặc tả chỉ mục tối ưu CSDL và tiêu chí tổng hợp báo cáo doanh thu
+
+Để đảm bảo tốc độ kiểm tra phòng trống và tổng hợp báo cáo thống kê theo khu vực đạt hiệu năng cao trên SQL Server, hệ thống thiết lập chỉ mục tổng hợp (Non-Clustered Covering Index) trên bảng Bookings gồm các cột khóa (RoomId, Status, CheckInDate, CheckOutDate) kèm các cột bao phủ (BookingCode, UserId, TotalAmount). Báo cáo tổng hợp doanh thu theo khu vực liên kết 4 bảng (Regions, Homestays, Bookings, Invoices), chỉ ghi nhận các đơn đã nhận phòng/trả phòng/hoàn tất và hóa đơn đã đặt cọc hoặc thanh toán đủ. Các chỉ tiêu tính toán được chuẩn hóa trong Bảng PL.2.
+
+
+*Bảng PL.2: Đặc tả các chỉ tiêu tổng hợp báo cáo doanh thu và công suất theo khu vực*
+
+| Chỉ tiêu báo cáo | Nguồn dữ liệu liên kết | Phương pháp tổng hợp và điều kiện lọc |
+| --- | --- | --- |
+| Khu vực địa lý | Bảng Regions | Phân nhóm thống kê theo 3 khu vực: Miền Bắc, Miền Trung và Miền Nam. |
+| Tổng số đơn hợp lệ | Bảng Bookings | Đếm số mã đơn duy nhất có trạng thái CheckedIn, CheckedOut hoặc Completed trong kỳ báo cáo. |
+| Tổng số đêm phòng bán | Bảng Bookings | Cộng tổng số đêm lưu trú giữa ngày nhận phòng và ngày trả phòng của các đơn hợp lệ. |
+| Doanh thu tiền phòng | Bảng Invoices | Tổng hợp khoản tiền phòng (RoomCharge) từ các hóa đơn trạng thái DepositPaid hoặc Paid. |
+| Doanh thu dịch vụ bổ sung | Bảng Invoices | Tổng hợp khoản dịch vụ phát sinh (ServiceCharge) gồm ăn sáng, spa, đưa đón và tiện ích tại quầy. |
+| Tổng thực thu | Bảng Invoices | Tổng giá trị quyết toán cuối cùng (FinalAmount) sau khuyến mãi và thuế GTGT 8%, sắp xếp giảm dần. |
+| Điểm đánh giá trung bình | Bảng Homestays | Tính trung bình cộng điểm xếp hạng chất lượng (thang 1–10) của các cơ sở thuộc từng khu vực. |
+
+
+## Phụ lục C: Danh mục định tuyến (Routes & Endpoints) toàn hệ thống
+
+Bảng PL.3 tổng hợp danh mục các đường dẫn định tuyến (URL Routes) và phân quyền truy cập tương ứng giữa các bộ điều khiển trong ứng dụng web LuxStay.
+
+
+*Bảng PL.3: Danh mục đường dẫn URL và quyền truy cập của ứng dụng LuxStay*
+
+| HTTP Method | Đường dẫn (Route) | Controller / Action | Quyền truy cập | Chức năng chính |
+| --- | --- | --- | --- | --- |
+| GET | / | HomeController.Index | Công khai | Trang chủ & danh sách 30 cơ sở Khách sạn – Homestay tiêu biểu |
+| GET | /Homestay/Search | HomestayController.Search | Công khai | Tìm kiếm và lọc phòng trống đa tiêu chí theo ngày, giá, tiện nghi |
+| GET | /Homestay/Details/{id} | HomestayController.Details | Công khai | Xem chi tiết cơ sở lưu trú, hạng phòng, tiện nghi và đánh giá |
+| GET/POST | /Auth/Register | AuthController.Register | Công khai | Đăng ký tài khoản khách hàng mới |
+| GET/POST | /Auth/Login | AuthController.Login | Công khai | Đăng nhập xác thực Cookie + Claims theo vai trò |
+| POST | /Auth/Logout | AuthController.Logout | Đã đăng nhập | Đăng xuất và xóa phiên đăng nhập |
+| GET/POST | /Booking/Create | BookingController.Create | Customer+ | Tạo đơn đặt phòng chống trùng lịch + Dịch vụ + Voucher |
+| GET | /Booking/MyBookings | BookingController.MyBookings | Customer+ | Xem lịch sử đặt phòng và hóa đơn cá nhân |
+| POST | /Booking/Cancel/{id} | BookingController.Cancel | Customer+ | Hủy đơn đặt phòng theo chính sách mốc 48 giờ |
+| POST | /Review/Create | ReviewController.Create | Customer+ | Gửi đánh giá thang 1–10 cho đơn đã hoàn tất lưu trú |
+| GET | /Admin/Dashboard | AdminController.Dashboard | Host, Staff, Admin | Bảng điều khiển KPI, doanh thu và sơ đồ phòng Room Rack |
+| POST | /Admin/CheckIn/{id} | AdminController.CheckIn | Host, Staff, Admin | Thực hiện nhận phòng và chuyển phòng sang Occupied |
+| POST | /Admin/CheckOut/{id} | AdminController.CheckOut | Host, Staff, Admin | Tất toán dịch vụ phát sinh, xuất hóa đơn, chuyển phòng Cleaning |
+| GET/POST | /Admin/Homestays | AdminHomestayController | Host, Admin | Quản lý cơ sở lưu trú, hạng phòng, phòng vật lý và tiện nghi |
+| GET/POST | /Admin/Promotions | AdminPromotionController | Admin | Quản lý mã khuyến mãi, mức giảm và giới hạn lượt dùng |
+| GET/POST | /Admin/Users | AdminUserController | Admin | Quản lý tài khoản người dùng và phân quyền vai trò RBAC |
