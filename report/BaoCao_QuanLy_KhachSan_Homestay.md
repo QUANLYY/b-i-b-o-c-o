@@ -4,7 +4,7 @@
 - **Trường:** Trường Đại học Kinh tế Công nghiệp Long An (DLA) – Khoa Công nghệ Thông tin
 - **File Word (`.docx`):** [BaoCao_QuanLy_KhachSan_Homestay.docx](BaoCao_QuanLy_KhachSan_Homestay.docx)
 - **File PDF (`.pdf`):** [BaoCao_QuanLy_KhachSan_Homestay.pdf](BaoCao_QuanLy_KhachSan_Homestay.pdf)
-- **Tiến độ cập nhật:** Đợt 10/12 – Tổng 41 trang A4
+- **Tiến độ cập nhật:** Hoàn thiện từ Trang bìa đến hết Chương 3 – Tổng 45 trang A4
 
 ---
 
@@ -36,6 +36,7 @@
   - 3.4. Mô hình hóa hành vi và quy trình xử lý
   - 3.5. Thiết kế kiến trúc tổng thể và sơ đồ lớp phân tích
   - 3.6. Thiết kế cơ sở dữ liệu quan hệ (LuxStayDb)
+  - 3.7. Thiết kế giao diện chức năng của hệ thống
 
 ---
 
@@ -706,3 +707,56 @@ Bên cạnh quy tắc tính toán, hệ thống thiết lập các ràng buộc 
 | Homestays | Chỉ mục tổng hợp (Index) | RegionId, IsActive, BasePrice | Tối ưu thao tác tìm kiếm và lọc cơ sở lưu trú trên trang chủ |
 | Reviews | Ràng buộc duy nhất & Check | BookingId (Unique); Rating (1..10) | Mỗi đơn hoàn tất chỉ gửi 1 đánh giá hợp lệ trong thang 1–10 |
 | Invoices | Chỉ mục thống kê (Index) | PaidStatus, IssuedAt | Tăng tốc tổng hợp doanh thu theo tháng và quý trên Dashboard |
+
+
+## 3.7. Thiết kế giao diện chức năng của hệ thống
+
+
+### 3.7.1. Nguyên tắc thiết kế bố cục và màu sắc
+
+Bộ khung giao diện của LuxStay được xây dựng thống nhất theo các nguyên tắc dễ quan sát, phân cấp thông tin rõ ràng và giảm tối đa số thao tác cho người dùng. Bảng màu chính kết hợp xanh navy đậm (tạo cảm giác tin cậy, chuyên nghiệp cho thanh điều hướng và tiêu đề), nền trắng sáng (giúp ảnh chụp phòng và thông số giá nổi bật) cùng điểm nhấn vàng đồng cho các nút hành động chính. Các trạng thái phòng và trạng thái đơn được mã hóa bằng màu sắc trực quan (xanh lá cho phòng trống, vàng cho phòng đang có khách, xanh dương cho phòng đã giữ chỗ, tím cho phòng đang dọn và đỏ cho phòng bảo trì).
+
+
+### 3.7.2. Mô tả chi tiết 6 khung màn hình chức năng chính
+
+Màn hình đầu tiên là Trang chủ và Cổng tìm kiếm nhanh (Hình 11). Phía trên cùng bố trí thanh điều hướng cố định dẫn tới các phân mục Khách sạn, Homestay, Khuyến mãi và nút Đăng nhập. Khu vực trung tâm đặt thanh tìm kiếm nổi bật cho phép chọn ngay điểm đến, ngày nhận – trả và số lượng khách; phía dưới trình bày danh sách các cơ sở tiêu biểu theo lưới 3 cột kèm ảnh thực tế, khu vực, giá mỗi đêm và điểm đánh giá.
+
+
+![Hình 11: Khung giao diện Trang chủ và Cổng tìm kiếm nhanh Khách sạn – Homestay](diagrams/fig10_ui_homepage_wireframe.png)
+
+*Hình 11: Khung giao diện Trang chủ và Cổng tìm kiếm nhanh Khách sạn – Homestay*
+
+Khi người dùng chọn một cơ sở bất kỳ, hệ thống mở màn hình Chi tiết cơ sở lưu trú và Biểu mẫu đặt phòng (Hình 12). Bố cục chia hai cột cân đối: bên trái hiển thị bộ ảnh thực tế, điểm đánh giá, nhóm tiện nghi dạng thẻ và bảng chọn hạng phòng/số phòng trống theo ngày; bên phải là khung tóm tắt đặt phòng cho phép tích chọn dịch vụ bổ sung, nhập mã khuyến mãi và xem ngay bảng chiết tính chi tiết gồm tiền phòng, giảm giá và thuế VAT trước khi nhấn xác nhận.
+
+
+![Hình 12: Khung giao diện Chi tiết cơ sở lưu trú, Chọn phòng và Biểu mẫu Đặt phòng trực tuyến](diagrams/fig13_ui_room_detail_booking.png)
+
+*Hình 12: Khung giao diện Chi tiết cơ sở lưu trú, Chọn phòng và Biểu mẫu Đặt phòng trực tuyến*
+
+Màn hình Quản lý đơn đặt phòng cá nhân (Hình 13) giúp khách hàng theo dõi toàn bộ lịch sử đặt phòng theo 4 thẻ lọc trạng thái (Tất cả, Sắp tới, Đã hoàn tất, Đã hủy). Với các đơn sắp tới còn đủ thời hạn 48 giờ, khách có thể xem hóa đơn hoặc hủy đặt phòng trực tuyến. Với các đơn đã hoàn tất trả phòng, khung gửi đánh giá sao và nhận xét sẽ tự động hiển thị để thu thập phản hồi xác thực.
+
+
+![Hình 13: Khung giao diện Khách hàng: Lịch sử đặt phòng, Hủy phòng và Gửi đánh giá](diagrams/fig15_ui_customer_bookings_review.png)
+
+*Hình 13: Khung giao diện Khách hàng: Lịch sử đặt phòng, Hủy phòng và Gửi đánh giá*
+
+Đối với đội ngũ vận hành nội bộ, màn hình Bảng điều khiển quản trị (Hình 14) bố trí thanh menu quản lý dọc bên trái và vùng nội dung chính gồm 3 khu vực: hàng trên cùng là 4 thẻ chỉ số KPI trọng yếu (Doanh thu tháng, Công suất phòng, Lượt Check-in hôm nay, Điểm đánh giá trung bình); ở giữa là Sơ đồ trạng thái phòng trực quan (Room Rack) theo mã màu; phía dưới là bảng đơn đặt phòng mới nhất để lễ tân tiện theo dõi.
+
+
+![Hình 14: Khung giao diện Quản trị tổng quan (Dashboard) và Sơ đồ trạng thái phòng (Room Rack)](diagrams/fig11_ui_admin_dashboard.png)
+
+*Hình 14: Khung giao diện Quản trị tổng quan (Dashboard) và Sơ đồ trạng thái phòng (Room Rack)*
+
+Tại quầy lễ tân, màn hình Xử lý Check-in / Check-out và Hóa đơn điện tử (Hình 15) thể hiện trực quan thanh tiến trình 5 trạng thái của đơn đặt phòng ở phía trên. Cột trái hiển thị hồ sơ lưu trú, thông tin đối chiếu CCCD, công cụ thêm nhanh dịch vụ phát sinh tại quầy và các nút điều phối nhận phòng, đổi phòng, trả phòng. Cột phải hiển thị bản xem trước hóa đơn thanh toán đã tự động trừ tiền cọc và cung cấp nút xuất PDF hoặc gửi email cho khách.
+
+
+![Hình 15: Khung giao diện Lễ tân: Xử lý Check-in / Check-out, Dịch vụ phát sinh và Hóa đơn điện tử](diagrams/fig14_ui_checkin_checkout_invoice.png)
+
+*Hình 15: Khung giao diện Lễ tân: Xử lý Check-in / Check-out, Dịch vụ phát sinh và Hóa đơn điện tử*
+
+Cuối cùng, màn hình Đăng nhập và Quản lý phân quyền người dùng (Hình 16) đảm bảo kiểm soát truy cập chặt chẽ cho toàn hệ thống. Biểu mẫu đăng nhập áp dụng cơ chế bảo vệ tài khoản và tự động điều hướng theo vai trò; trong khi bảng quản lý tài khoản phía Quản trị viên cho phép xem danh sách người dùng, thay đổi phân quyền (Admin, Host, Staff, Customer) hoặc tạm khóa tài khoản khi cần thiết.
+
+
+![Hình 16: Khung giao diện Đăng nhập tài khoản và Quản lý phân quyền người dùng (RBAC)](diagrams/fig16_ui_login_register_rbac.png)
+
+*Hình 16: Khung giao diện Đăng nhập tài khoản và Quản lý phân quyền người dùng (RBAC)*
