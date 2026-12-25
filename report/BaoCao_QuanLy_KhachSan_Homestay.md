@@ -4,7 +4,7 @@
 - **Trường:** Trường Đại học Kinh tế Công nghiệp Long An (DLA) – Khoa Công nghệ Thông tin
 - **File Word (`.docx`):** [BaoCao_QuanLy_KhachSan_Homestay.docx](BaoCao_QuanLy_KhachSan_Homestay.docx)
 - **File PDF (`.pdf`):** [BaoCao_QuanLy_KhachSan_Homestay.pdf](BaoCao_QuanLy_KhachSan_Homestay.pdf)
-- **Tiến độ cập nhật:** Đợt 3/12 – Tổng 12 trang A4
+- **Tiến độ cập nhật:** Đợt 4/12 – Tổng 16 trang A4
 
 ---
 
@@ -18,6 +18,10 @@
   - 5. Bố cục nội dung từ Chương 1 đến Chương 3
 - **CHƯƠNG 1: TỔNG QUAN VỀ ĐỀ TÀI VÀ KHẢO SÁT HIỆN TRẠNG**
   - 1.1. Tổng quan về mô hình kinh doanh Khách sạn và Homestay hiện nay
+  - 1.2. Khảo sát quy trình nghiệp vụ thực tế tại cơ sở lưu trú
+  - 1.3. Những khó khăn, hạn chế của phương thức quản lý thủ công
+  - 1.4. Khảo sát một số phần mềm và nền tảng hiện có
+  - 1.5. Đề xuất giải pháp và phạm vi bài toán
 
 ---
 
@@ -83,3 +87,63 @@ Qua tổng hợp tài liệu ngành và khảo sát nhóm nhỏ các cơ sở l�
 ![Hình 1: Hiện trạng phương thức quản lý cơ sở lưu trú nhỏ và biến động công suất phòng theo mùa vụ](diagrams/fig00_market_overview.png)
 
 *Hình 1: Hiện trạng phương thức quản lý cơ sở lưu trú nhỏ và biến động công suất phòng theo mùa vụ*
+
+Thực tế trên cho thấy việc chuẩn hóa quy trình đặt phòng và quản trị vận hành trên một hệ thống web tập trung là yêu cầu thiết thực. Không chỉ giúp giảm sai sót ở khâu lễ tân, hệ thống còn giúp chủ đầu tư nắm bắt kịp thời công suất phòng từng thời điểm để chủ động điều chỉnh giá cuối tuần hoặc tung chương trình khuyến mãi phù hợp.
+
+
+## 1.2. Khảo sát quy trình nghiệp vụ thực tế tại cơ sở lưu trú
+
+Để nắm rõ luồng công việc hằng ngày, nhóm đã tìm hiểu quy trình vận hành chuẩn tại một số khách sạn nhỏ và khu homestay. Nhìn chung, vòng đời phục vụ một lượt khách lưu trú trải qua 6 giai đoạn chính, bắt đầu từ khâu thiết lập thông tin phòng cho đến khi khách trả phòng và hoàn tất thanh toán. Chi tiết từng giai đoạn được tổng hợp trong Bảng 1.
+
+
+**Bảng 1: Tổng hợp các giai đoạn nghiệp vụ tại cơ sở Khách sạn và Homestay**
+
+| STT | Giai đoạn nghiệp vụ | Bộ phận thực hiện | Nội dung công việc chính | Chứng từ / Dữ liệu tạo ra |
+| --- | --- | --- | --- | --- |
+| 1 | Thiết lập danh mục & Bảng giá | Quản lý / Chủ cơ sở | Cập nhật thông tin cơ sở, khu vực, hạng phòng, số phòng, tiện nghi, giá ngày thường, giá cuối tuần và mã khuyến mãi. | Danh mục phòng, bảng giá, danh sách voucher |
+| 2 | Tiếp nhận đặt phòng | Khách hàng / Lễ tân | Tra cứu phòng trống theo ngày nhận – trả và số lượng khách; tính tạm tính chi phí và ghi nhận thông tin đặt phòng. | Đơn đặt phòng (Booking), mã xác nhận |
+| 3 | Xác nhận & Giữ chỗ | Lễ tân | Kiểm tra khoản đặt cọc (thường 30%–50%), xác nhận đơn hợp lệ và khóa lịch phòng trong khoảng ngày khách đã đặt. | Trạng thái xác nhận, phiếu thu cọc |
+| 4 | Nhận phòng (Check-in) | Lễ tân | Đón khách tại quầy, đối chiếu giấy tờ tùy thân (CCCD/Hộ chiếu), bàn giao chìa khóa và chuyển phòng sang trạng thái đang có khách. | Thời điểm Check-in, hồ sơ lưu trú |
+| 5 | Phục vụ & Dịch vụ phát sinh | Lễ tân / Buồng phòng | Ghi nhận các dịch vụ khách sử dụng thêm trong kỳ nghỉ như ăn sáng, spa, đưa đón sân bay, minibar, giặt ủi hoặc phụ thu thêm người. | Phiếu ghi nhận dịch vụ bổ sung |
+| 6 | Trả phòng (Check-out) & Thống kê | Lễ tân / Quản lý | Kiểm tra phòng, tổng hợp tiền phòng và dịch vụ, trừ cọc và khuyến mãi, cộng thuế VAT, thu tiền, chuyển phòng sang dọn dẹp và lập báo cáo. | Hóa đơn thanh toán, đánh giá, báo cáo doanh thu |
+
+Ngoài luồng xử lý bình thường, thực tế tại quầy lễ tân còn phát sinh nhiều tình huống ngoại lệ như: khách xin hủy phòng trước ngày đến (miễn phí hoặc chịu phí hủy tùy mốc thời gian), khách đặt nhưng không đến (No-Show), khách muốn đổi sang phòng khác cùng hạng do phòng cũ gặp sự cố điều hòa, hoặc trả phòng trễ hơn giờ quy định (12:00). Do đó, thiết kế hệ thống cần dự trù đầy đủ các trạng thái trung gian để nhân viên xử lý linh hoạt.
+
+
+## 1.3. Những khó khăn, hạn chế của phương thức quản lý thủ công
+
+Khi số lượng phòng và lượt khách tăng lên, cách quản lý dựa vào sổ viết tay, bảng tính Excel rời rạc và chốt đơn qua tin nhắn cá nhân bộc lộ nhiều bất cập ảnh hưởng trực tiếp tới hiệu quả kinh doanh:
+
+- Dễ xảy ra trùng lịch đặt phòng (Overbooking): Khi có nhiều nhân viên cùng nhận đặt phòng qua điện thoại và mạng xã hội nhưng không dùng chung một lịch phòng cập nhật tức thời, tình trạng bán trùng một phòng cho hai đoàn khách rất dễ xảy ra vào dịp cao điểm.
+- Nhầm lẫn khi cộng hóa đơn cuối kỳ: Mỗi đơn đặt phòng thường kèm theo nhiều khoản như giá cuối tuần khác ngày thường, tiền cọc đã chuyển trước, dịch vụ phát sinh tại phòng, mã giảm giá và thuế GTGT. Tính tay trên bảng tính dễ gây sai lệch số tiền và làm khách phải chờ lâu lúc trả phòng.
+- Khó kiểm soát thất thoát và lịch sử thao tác: Sổ giấy và file Excel không lưu vết rõ người nào đã sửa giá, hủy đơn hay thu tiền, khiến chủ cơ sở khó đối chiếu sổ quỹ khi giao ca giữa các lễ tân.
+- Thiếu đồng bộ với bộ phận buồng phòng: Lễ tân không nhìn thấy ngay phòng nào đang dọn dẹp, phòng nào đã sạch hoặc đang sửa chữa thiết bị nên phải liên hệ qua điện thoại nhiều lần trong khung giờ nhận phòng buổi chiều.
+- Khách hàng khó chủ động tra cứu: Người có nhu cầu đặt phòng phải nhắn tin hỏi giá và chờ phản hồi từng căn, làm giảm tỷ lệ khách chốt đơn so với các trang web cho phép kiểm tra lịch trống trực tiếp.
+- Mất nhiều công sức lập báo cáo: Cuối tháng hoặc cuối quý, người quản lý phải tổng hợp thủ công từng file để biết khu vực nào đông khách, công suất phòng đạt bao nhiêu phần trăm hay điểm hài lòng trung bình ra sao.
+
+
+## 1.4. Khảo sát một số phần mềm và nền tảng hiện có
+
+Trước khi xây dựng phương án thiết kế, nhóm đã tìm hiểu và đối chiếu 3 nhóm giải pháp phổ biến trên thị trường gồm: các sàn đặt phòng trung gian OTA (Airbnb, Booking.com), phần mềm quản lý khách sạn chuyên sâu (EzCloud) và phần mềm quản lý cho cơ sở nhỏ (KiotViet Hotel). Kết quả so sánh theo các tiêu chí chính được trình bày tại Bảng 2.
+
+
+**Bảng 2: So sánh một số nền tảng quản lý, đặt phòng phổ biến với giải pháp đề xuất**
+
+| Tiêu chí so sánh | Airbnb / Booking.com | EzCloud Hotel | KiotViet Hotel | Hệ thống LuxStay đề xuất |
+| --- | --- | --- | --- | --- |
+| Vai trò chính | Sàn trung gian tìm kiếm & đặt phòng trực tuyến | Phần mềm quản trị khách sạn tại quầy (PMS) | Phần mềm quản lý lưu trú cho cơ sở nhỏ | Website đặt phòng trực tiếp tích hợp quản trị vận hành |
+| Chi phí sử dụng | Thu hoa hồng cao (khoảng 15% – 20% mỗi đơn) | Trả phí thuê bao định kỳ theo số lượng phòng | Trả phí thuê bao theo gói tính năng | Không mất phí hoa hồng bán trực tiếp, chủ động dữ liệu |
+| Phù hợp đồng thời Khách sạn & Homestay | Có cho khách đặt, nhưng không quản lý nội bộ | Mạnh cho khách sạn nhiều phòng, ít tối ưu cho web riêng | Đáp ứng mức cơ bản, khó tùy biến giao diện riêng | Hỗ trợ cả 2 mô hình nhờ cấu trúc Cơ sở → Hạng phòng → Phòng |
+| Quản lý dịch vụ phát sinh & Hóa đơn | Không hỗ trợ ghi nhận dịch vụ tại quầy | Hỗ trợ đầy đủ minibar, spa, phụ thu, VAT | Hỗ trợ tốt các nghiệp vụ thu ngân cơ bản | Quản lý đầy đủ dịch vụ bổ sung, voucher, cọc và hóa đơn |
+| Chống trùng lịch phòng | Chỉ kiểm soát trên nội bộ từng sàn | Tốt trong phạm vi phần mềm nội bộ | Kiểm soát cơ bản theo lịch phòng | Kiểm tra giao khoảng ngày trong giao dịch CSDL chặt chẽ |
+| Khả năng tùy biến & Mở rộng | Không thể can thiệp mã nguồn | Phần mềm đóng (SaaS) | Phần mềm đóng (SaaS) | Thiết kế phân tầng rõ ràng, dễ mở rộng thêm API/Mobile |
+
+Nhìn vào bảng đối chiếu có thể thấy các sàn OTA giúp tiếp cận nhiều khách nhưng tốn chi phí hoa hồng lớn và không giải quyết khâu vận hành nội bộ; ngược lại, các phần mềm PMS đóng gói lại hạn chế về khả năng xây dựng cổng đặt phòng mang thương hiệu riêng. Vì vậy, việc thiết kế một hệ thống hợp nhất giữa trang đặt phòng cho khách hàng và phân hệ quản lý cho lễ tân – quản trị viên trên cùng một cơ sở dữ liệu là hướng tiếp cận hợp lý.
+
+
+## 1.5. Đề xuất giải pháp và phạm vi bài toán
+
+Từ những phân tích ở trên, nhóm đề xuất mô hình Hệ thống Quản lý Khách sạn và Homestay LuxStay vận hành trên nền tảng web với hai phân hệ dùng chung cơ sở dữ liệu quan hệ LuxStayDb:
+
+- Phân hệ dành cho Khách hàng (Customer Portal): Cho phép khách vãng lai xem danh sách cơ sở theo 3 miền Bắc – Trung – Nam, tìm kiếm phòng trống theo ngày nhận/trả và số người, lọc theo giá và tiện nghi; khách đã đăng nhập có thể đặt phòng trực tuyến, chọn dịch vụ kèm theo, nhập mã giảm giá, theo dõi lịch sử đơn, hủy phòng theo quy định và gửi đánh giá sau khi trả phòng.
+- Phân hệ dành cho Lễ tân và Quản trị viên (Operations & Admin PMS): Cung cấp sơ đồ trạng thái phòng trực quan (Room Rack), quản lý duyệt đơn đặt phòng, xử lý Check-in và Check-out, ghi nhận dịch vụ phát sinh tại quầy, tự động tính và xuất hóa đơn thanh toán, quản lý danh mục cơ sở – hạng phòng – khuyến mãi – tài khoản phân quyền và xem thống kê doanh thu, công suất phòng.
