@@ -47,7 +47,7 @@ jobs:
           NEXT=$((CURRENT + 1))
           echo "Publishing milestone step $NEXT of $TOTAL..."
 
-          git fetch origin draft-milestones
+          git fetch origin refs/heads/draft-milestones:refs/remotes/origin/draft-milestones
           git show origin/draft-milestones:milestones/manifest.json > /tmp/manifest.json
 
           FOLDER=$(jq -r --argjson s "$NEXT" '.steps[] | select(.step == $s) | .folder' /tmp/manifest.json)
