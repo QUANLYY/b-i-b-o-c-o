@@ -4,7 +4,7 @@
 - **Trường:** Trường Đại học Kinh tế Công nghiệp Long An (DLA) – Khoa Công nghệ Thông tin
 - **File Word (`.docx`):** [BaoCao_QuanLy_KhachSan_Homestay.docx](BaoCao_QuanLy_KhachSan_Homestay.docx)
 - **File PDF (`.pdf`):** [BaoCao_QuanLy_KhachSan_Homestay.pdf](BaoCao_QuanLy_KhachSan_Homestay.pdf)
-- **Tiến độ cập nhật:** Đợt 6/12 – Tổng 24 trang A4
+- **Tiến độ cập nhật:** Đợt 7/12 – Tổng 29 trang A4
 
 ---
 
@@ -321,3 +321,125 @@ Do nghiệp vụ đặt phòng và thanh toán có nhiều ràng buộc chặt c
 ![Hình 3: Sơ đồ Use Case chi tiết phân hệ Đặt phòng, Lưu trú và Thanh toán](diagrams/fig03_usecase_booking.png)
 
 *Hình 3: Sơ đồ Use Case chi tiết phân hệ Đặt phòng, Lưu trú và Thanh toán*
+
+
+### 3.3.1. Đặc tả chi tiết các Use Case chính
+
+Để thống nhất kịch bản xử lý giữa phân tích và thiết kế giao diện, 10 Use Case trọng tâm của hệ thống được đặc tả đầy đủ từ Bảng 7 đến Bảng 16.
+
+
+**Bảng 7: Đặc tả Use Case UC-01 — Xem và Tìm kiếm Homestay / Phòng trống**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-01: Xem và Tìm kiếm Homestay / Phòng trống |
+| Tác nhân chính | Khách vãng lai, Khách hàng |
+| Mô tả | Cho phép người dùng xem danh sách cơ sở lưu trú và tìm phòng còn trống theo khu vực, ngày nhận – trả và số khách. |
+| Tiền điều kiện | Hệ thống đang hoạt động và có dữ liệu cơ sở, phòng đang ở trạng thái kích hoạt. |
+| Luồng sự kiện chính | 1. Người dùng truy cập trang chủ hoặc trang tìm kiếm.<br>2. Nhập khu vực muốn đến, chọn ngày nhận phòng, ngày trả phòng và số khách.<br>3. Nhấn nút Tìm phòng.<br>4. Hệ thống kiểm tra điều kiện ngày hợp lệ (ngày trả sau ngày nhận và từ ngày hiện tại trở đi).<br>5. Hệ thống lọc các cơ sở có phòng đủ sức chứa và không bị trùng lịch với các đơn đang hiệu lực.<br>6. Hiển thị kết quả dạng thẻ gồm ảnh, khu vực, giá tham khảo mỗi đêm và điểm đánh giá. |
+| Ngoại lệ | 4a. Ngày trả nhỏ hơn hoặc bằng ngày nhận: Hệ thống báo lỗi ngay dưới ô chọn ngày.<br>5a. Không còn phòng trống phù hợp: Hiển thị thông báo và gợi ý điều chỉnh ngày hoặc khu vực lân cận. |
+| Hậu điều kiện | Người dùng xem được đúng danh sách phòng khả dụng trong khoảng thời gian mong muốn. |
+
+
+**Bảng 8: Đặc tả Use Case UC-02 — Lọc theo Khu vực, Khoảng giá và Tiện nghi**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-02: Lọc theo Khu vực, Khoảng giá và Tiện nghi |
+| Tác nhân chính | Khách vãng lai, Khách hàng |
+| Mô tả | Thu hẹp kết quả tìm kiếm bằng nhiều bộ lọc kết hợp và sắp xếp danh sách theo giá hoặc điểm đánh giá. |
+| Tiền điều kiện | Người dùng đang ở màn hình danh sách cơ sở lưu trú. |
+| Luồng sự kiện chính | 1. Người dùng chọn tiêu chí lọc: loại hình (Khách sạn/Homestay/Villa), mức giá tối thiểu – tối đa và các tiện nghi mong muốn (hồ bơi, bãi biển riêng, spa, ăn sáng).<br>2. Chọn cách sắp xếp (giá tăng dần, giá giảm dần hoặc điểm đánh giá cao nhất).<br>3. Hệ thống kết hợp điều kiện lọc và cập nhật lại danh sách cơ sở kèm tổng số kết quả phù hợp. |
+| Ngoại lệ | 1a. Giá tối thiểu lớn hơn giá tối đa: Hệ thống cảnh báo nhập lại khoảng giá hợp lệ. |
+| Hậu điều kiện | Danh sách hiển thị thỏa mãn đồng thời mọi tiêu chí người dùng đã chọn. |
+
+
+**Bảng 9: Đặc tả Use Case UC-03 — Đăng ký và Đăng nhập tài khoản**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-03: Đăng ký và Đăng nhập tài khoản |
+| Tác nhân chính | Khách vãng lai, Khách hàng, Lễ tân, Quản trị viên |
+| Mô tả | Tạo tài khoản mới cho khách hàng và xác thực quyền truy cập theo vai trò khi đăng nhập. |
+| Tiền điều kiện | Người dùng chưa đăng nhập trong phiên trình duyệt hiện tại. |
+| Luồng sự kiện chính | 1. Khi đăng ký: nhập họ tên, email, số điện thoại và mật khẩu; hệ thống kiểm tra email chưa tồn tại, băm mật khẩu và tạo tài khoản với vai trò Khách hàng.<br>2. Khi đăng nhập: nhập email và mật khẩu; hệ thống đối chiếu chuỗi băm mật khẩu và kiểm tra trạng thái tài khoản đang hoạt động.<br>3. Hệ thống thiết lập phiên đăng nhập an toàn và chuyển tới trang tương ứng với vai trò người dùng. |
+| Ngoại lệ | 1a. Email đã tồn tại trong hệ thống: Báo lỗi và yêu cầu dùng email khác hoặc đăng nhập.<br>2a. Sai thông tin đăng nhập hoặc tài khoản đang bị khóa: Từ chối đăng nhập và hiển thị thông báo rõ ràng. |
+| Hậu điều kiện | Người dùng đăng nhập thành công và chỉ truy cập được các chức năng đúng quyền hạn. |
+
+
+**Bảng 10: Đặc tả Use Case UC-04 — Đặt phòng trực tuyến và Chọn dịch vụ bổ sung**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-04: Đặt phòng trực tuyến và Chọn dịch vụ bổ sung |
+| Tác nhân chính | Khách hàng |
+| Mô tả | Khách hàng chọn phòng cụ thể, chọn dịch vụ kèm theo, áp dụng mã khuyến mãi và xác nhận đặt phòng. |
+| Tiền điều kiện | Khách hàng đã đăng nhập; đã chọn cơ sở, hạng phòng, số phòng và khoảng ngày hợp lệ. |
+| Luồng sự kiện chính | 1. Tại trang chi tiết cơ sở, khách hàng chọn phòng trống mong muốn và kiểm tra lại ngày nhận – trả, số lượng khách.<br>2. Chọn thêm dịch vụ bổ sung tùy nhu cầu (đưa đón sân bay, spa, ăn sáng) và nhập mã khuyến mãi nếu có.<br>3. Hệ thống tính tự động tiền phòng theo từng đêm, tiền dịch vụ, mức giảm giá Voucher và thuế VAT.<br>4. Khách hàng nhấn Xác nhận đặt phòng.<br>5. Hệ thống mở giao dịch kiểm tra lần cuối phòng chưa bị đặt trùng, sinh mã đơn duy nhất, lưu đơn ở trạng thái Chờ xác nhận (Pending) cùng hóa đơn tạm tính. |
+| Ngoại lệ | 2a. Mã khuyến mãi hết hạn hoặc đã hết lượt sử dụng: Thông báo không hợp lệ và giữ nguyên giá gốc.<br>5a. Phòng vừa có khách khác đặt trước đó vài giây: Hủy giao dịch và báo khách chọn phòng hoặc ngày khác. |
+| Hậu điều kiện | Đơn đặt phòng và hóa đơn tạm tính được lưu đầy đủ; lịch phòng được giữ chỗ tránh trùng lặp. |
+
+
+**Bảng 11: Đặc tả Use Case UC-05 — Thanh toán và Xem hóa đơn điện tử**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-05: Thanh toán và Xem hóa đơn điện tử |
+| Tác nhân chính | Khách hàng, Lễ tân |
+| Mô tả | Ghi nhận thông tin thanh toán tiền đặt cọc hoặc tất toán hóa đơn và cho phép xem, in hóa đơn. |
+| Tiền điều kiện | Đơn đặt phòng và bản ghi hóa đơn tương ứng đã được khởi tạo. |
+| Luồng sự kiện chính | 1. Khách hàng chọn hình thức thanh toán (chuyển khoản QR hoặc thanh toán trực tiếp tại quầy).<br>2. Sau khi xác nhận giao dịch hoặc nhận cọc tối thiểu 30%, hệ thống cập nhật trạng thái hóa đơn (Đã cọc hoặc Đã thanh toán) và chuyển đơn đặt phòng sang Đã xác nhận (Confirmed).<br>3. Hiển thị hóa đơn chi tiết đầy đủ từng khoản mục cùng nút xuất bản in PDF. |
+| Ngoại lệ | 2a. Chưa nhận được tiền cọc trong thời hạn giữ chỗ: Đơn giữ trạng thái Chờ xác nhận để lễ tân liên hệ hoặc hủy tự động. |
+| Hậu điều kiện | Trạng thái thanh toán của hóa đơn được đồng bộ với doanh thu hệ thống. |
+
+
+**Bảng 12: Đặc tả Use Case UC-06 — Quản lý lịch sử đặt phòng và Hủy phòng**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-06: Quản lý lịch sử đặt phòng và Hủy phòng |
+| Tác nhân chính | Khách hàng |
+| Mô tả | Cho phép khách hàng theo dõi các đơn đã đặt và hủy đơn khi thay đổi kế hoạch. |
+| Tiền điều kiện | Khách hàng đã đăng nhập và có đơn đặt phòng thuộc tài khoản của mình. |
+| Luồng sự kiện chính | 1. Khách hàng mở mục Đơn đặt phòng của tôi và lọc theo trạng thái (Tất cả, Sắp tới, Đã hoàn tất, Đã hủy).<br>2. Chọn đơn đang ở trạng thái Pending hoặc Confirmed và nhấn Hủy đặt phòng.<br>3. Hệ thống đối chiếu mốc 48 giờ trước ngày nhận phòng để hiển thị mức hoàn cọc hoặc phí hủy theo quy định.<br>4. Khách hàng xác nhận hủy; hệ thống chuyển đơn sang Cancelled và lập tức mở lại lịch trống cho phòng. |
+| Ngoại lệ | 2a. Đơn đã ở trạng thái Đang lưu trú hoặc Đã trả phòng: Ẩn chức năng hủy và không cho phép thao tác. |
+| Hậu điều kiện | Đơn được hủy hợp lệ và phòng sẵn sàng tiếp nhận khách đặt mới. |
+
+
+**Bảng 13: Đặc tả Use Case UC-07 — Gửi đánh giá sau khi hoàn tất lưu trú**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-07: Gửi đánh giá sau khi hoàn tất lưu trú |
+| Tác nhân chính | Khách hàng |
+| Mô tả | Thu thập điểm xếp hạng và nhận xét thực tế từ khách hàng đã lưu trú tại cơ sở. |
+| Tiền điều kiện | Khách hàng có đơn đặt phòng đã hoàn tất trả phòng (CheckedOut/Completed) và chưa đánh giá đơn này. |
+| Luồng sự kiện chính | 1. Tại danh sách đơn đã hoàn tất, khách hàng mở khung đánh giá.<br>2. Chọn điểm số từ 1 đến 10 sao và nhập nội dung nhận xét.<br>3. Hệ thống kiểm tra mỗi đơn chỉ được gửi tối đa một đánh giá, lưu nội dung và tính lại điểm trung bình cùng tổng lượt đánh giá của cơ sở lưu trú. |
+| Ngoại lệ | 3a. Đơn chưa hoàn tất lưu trú hoặc đã đánh giá trước đó: Từ chối gửi nhằm tránh đánh giá ảo. |
+| Hậu điều kiện | Nhận xét mới hiển thị trên trang chi tiết cơ sở và điểm trung bình được cập nhật. |
+
+
+**Bảng 14: Đặc tả Use Case UC-08 — Xác nhận đơn, Check-in và Check-out tại quầy**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-08: Xác nhận đơn, Check-in và Check-out tại quầy |
+| Tác nhân chính | Lễ tân / Chủ cơ sở |
+| Mô tả | Thực hiện trọn vẹn quy trình đón khách, ghi nhận dịch vụ phát sinh và tất toán khi khách trả phòng. |
+| Tiền điều kiện | Nhân viên đã đăng nhập bằng tài khoản có quyền Lễ tân hoặc Quản trị viên. |
+| Luồng sự kiện chính | 1. Lễ tân tra cứu mã đơn của khách trên danh sách đến hôm nay hoặc sơ đồ phòng Room Rack.<br>2. Khi khách nhận phòng: kiểm tra CCCD, nhấn Check-in; hệ thống ghi giờ nhận phòng thực tế, chuyển đơn sang CheckedIn và chuyển phòng sang Occupied.<br>3. Trong thời gian khách ở: lễ tân bổ sung các dịch vụ phát sinh vào hóa đơn của đơn đang lưu trú.<br>4. Khi khách trả phòng: lễ tân nhấn Check-out; hệ thống tổng hợp tiền phòng, dịch vụ, phụ thu trả muộn (nếu có), trừ cọc đã đóng và xuất hóa đơn cuối cùng.<br>5. Xác nhận thu đủ tiền, chuyển đơn sang CheckedOut/Completed và tự động đổi phòng sang trạng thái Đang dọn (Cleaning). |
+| Ngoại lệ | 2a. Phòng dự kiến chưa dọn xong khi khách đến: Cho phép lễ tân chuyển đổi sang phòng trống khác cùng hạng phòng. |
+| Hậu điều kiện | Toàn bộ tiền phòng, dịch vụ và trạng thái buồng phòng được cập nhật chính xác. |
+
+
+**Bảng 15: Đặc tả Use Case UC-11 — Quản lý Cơ sở, Hạng phòng, Phòng và Tiện nghi**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-11: Quản lý Cơ sở, Hạng phòng, Phòng và Tiện nghi |
+| Tác nhân chính | Quản trị viên, Chủ cơ sở |
+| Mô tả | Thêm mới, cập nhật hoặc tạm ẩn thông tin cơ sở lưu trú, hạng phòng, số phòng vật lý và tiện nghi đi kèm. |
+| Tiền điều kiện | Người dùng đăng nhập với vai trò Quản trị viên hoặc Chủ cơ sở. |
+| Luồng sự kiện chính | 1. Truy cập phân hệ Quản lý cơ sở và phòng.<br>2. Thêm hoặc sửa thông tin cơ sở (tên, khu vực, địa chỉ, loại hình, giá tham khảo, ảnh) và gán danh sách tiện nghi.<br>3. Khai báo các hạng phòng (diện tích, số khách tối đa, cấu hình giường, giá ngày thường/cuối tuần) và từng số phòng cụ thể.<br>4. Lưu thay đổi để cập nhật đồng bộ ra cổng đặt phòng của khách hàng. |
+| Ngoại lệ | 2a. Yêu cầu xóa cơ sở hoặc phòng đã có lịch sử đặt phòng: Hệ thống không xóa mất dữ liệu mà chuyển cờ hoạt động sang Tạm ẩn. |
+| Hậu điều kiện | Danh mục phòng và bảng giá mới có hiệu lực ngay trên toàn hệ thống. |
