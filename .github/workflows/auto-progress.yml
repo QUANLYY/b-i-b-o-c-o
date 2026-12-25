@@ -1,0 +1,96 @@
+name: Auto Commit Report Progress (Every 15 Minutes)
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: auto-progress-report
+  cancel-in-progress: false
+
+jobs:
+  publish-next-4-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Check progress and publish next 4-page milestone
+        id: publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          STATE_FILE=".github/progress_state.json"
+          if [ ! -f "$STATE_FILE" ]; then
+            echo "State file not found. Stopping."
+            exit 0
+          fi
+
+          COMPLETED=$(jq -r '.completed' "$STATE_FILE")
+          CURRENT=$(jq -r '.current_step' "$STATE_FILE")
+          TOTAL=$(jq -r '.total_steps' "$STATE_FILE")
+
+          if [ "$COMPLETED" = "true" ] || [ "$CURRENT" -ge "$TOTAL" ]; then
+            echo "Đã hoàn thành toàn bộ các đợt commit đến hết Chương 3 ($CURRENT/$TOTAL). Tự động dừng."
+            gh workflow disable "auto-progress.yml" 2>/dev/null || true
+            exit 0
+          fi
+
+          NEXT=$((CURRENT + 1))
+          echo "Publishing milestone step $NEXT of $TOTAL..."
+
+          git fetch origin draft-milestones
+          git show origin/draft-milestones:milestones/manifest.json > /tmp/manifest.json
+
+          FOLDER=$(jq -r --argjson s "$NEXT" '.steps[] | select(.step == $s) | .folder' /tmp/manifest.json)
+          COMMIT_MSG=$(jq -r --argjson s "$NEXT" '.steps[] | select(.step == $s) | .commit_message' /tmp/manifest.json)
+          PAGES=$(jq -r --argjson s "$NEXT" '.steps[] | select(.step == $s) | .actual_pages' /tmp/manifest.json)
+
+          if [ -z "$FOLDER" ] || [ "$FOLDER" = "null" ]; then
+            echo "No milestone found for step $NEXT. Stopping."
+            exit 0
+          fi
+
+          # Replace report/ with exact next 4-page milestone
+          rm -rf report
+          mkdir -p report
+          git archive origin/draft-milestones "milestones/${FOLDER}/report" | tar -x --strip-components=3 -C report
+
+          # Update state file
+          IS_DONE="false"
+          if [ "$NEXT" -ge "$TOTAL" ]; then
+            IS_DONE="true"
+          fi
+          jq -n \
+            --argjson cur "$NEXT" \
+            --argjson tot "$TOTAL" \
+            --argjson done "$IS_DONE" \
+            --argjson pg "$PAGES" \
+            --arg msg "$COMMIT_MSG" \
+            '{current_step: $cur, total_steps: $tot, current_pages: $pg, completed: $done, last_message: $msg}' \
+            > "$STATE_FILE"
+
+          git config user.name "phucnh24th-crypto"
+          git config user.email "phucnh24th-crypto@users.noreply.github.com"
+
+          git add report/ "$STATE_FILE"
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          git commit -m "$COMMIT_MSG"
+          git push origin main
+
+          if [ "$IS_DONE" = "true" ]; then
+            echo "Đã hoàn thành hết Chương 3 ($PAGES trang). Vô hiệu hóa lịch tự động."
+            gh workflow disable "auto-progress.yml" 2>/dev/null || true
+          fi
