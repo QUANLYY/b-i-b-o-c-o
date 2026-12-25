@@ -4,7 +4,7 @@
 - **Trường:** Trường Đại học Kinh tế Công nghiệp Long An (DLA) – Khoa Công nghệ Thông tin
 - **File Word (`.docx`):** [BaoCao_QuanLy_KhachSan_Homestay.docx](BaoCao_QuanLy_KhachSan_Homestay.docx)
 - **File PDF (`.pdf`):** [BaoCao_QuanLy_KhachSan_Homestay.pdf](BaoCao_QuanLy_KhachSan_Homestay.pdf)
-- **Tiến độ cập nhật:** Đợt 7/12 – Tổng 29 trang A4
+- **Tiến độ cập nhật:** Đợt 8/12 – Tổng 32 trang A4
 
 ---
 
@@ -33,6 +33,8 @@
   - 3.1. Xác định các tác nhân và yêu cầu chức năng
   - 3.2. Yêu cầu phi chức năng của hệ thống
   - 3.3. Mô hình hóa chức năng bằng sơ đồ Use Case
+  - 3.4. Mô hình hóa hành vi và quy trình xử lý
+  - 3.5. Thiết kế kiến trúc tổng thể và sơ đồ lớp phân tích
 
 ---
 
@@ -443,3 +445,63 @@ Do nghiệp vụ đặt phòng và thanh toán có nhiều ràng buộc chặt c
 | Luồng sự kiện chính | 1. Truy cập phân hệ Quản lý cơ sở và phòng.<br>2. Thêm hoặc sửa thông tin cơ sở (tên, khu vực, địa chỉ, loại hình, giá tham khảo, ảnh) và gán danh sách tiện nghi.<br>3. Khai báo các hạng phòng (diện tích, số khách tối đa, cấu hình giường, giá ngày thường/cuối tuần) và từng số phòng cụ thể.<br>4. Lưu thay đổi để cập nhật đồng bộ ra cổng đặt phòng của khách hàng. |
 | Ngoại lệ | 2a. Yêu cầu xóa cơ sở hoặc phòng đã có lịch sử đặt phòng: Hệ thống không xóa mất dữ liệu mà chuyển cờ hoạt động sang Tạm ẩn. |
 | Hậu điều kiện | Danh mục phòng và bảng giá mới có hiệu lực ngay trên toàn hệ thống. |
+
+
+**Bảng 16: Đặc tả Use Case UC-14 — Thống kê doanh thu và Công suất phòng**
+
+| Mục đặc tả | Nội dung chi tiết |
+| --- | --- |
+| Tên Use Case | UC-14: Thống kê doanh thu và Công suất phòng |
+| Tác nhân chính | Quản trị viên |
+| Mô tả | Theo dõi doanh thu, số lượt đặt phòng, tỷ lệ lấp đầy phòng và điểm đánh giá theo tháng hoặc theo khu vực. |
+| Tiền điều kiện | Quản trị viên đã đăng nhập vào trang Bảng điều khiển (Dashboard). |
+| Luồng sự kiện chính | 1. Chọn kỳ thống kê (tháng, quý, năm hoặc khoảng ngày) và khu vực muốn xem.<br>2. Hệ thống tổng hợp số liệu từ các hóa đơn đã thanh toán và các đơn đã lưu trú.<br>3. Tính toán tổng doanh thu phòng, doanh thu dịch vụ, tỷ lệ hủy đơn và công suất phòng trung bình.<br>4. Trình bày các chỉ số KPI, biểu đồ so sánh và danh sách cơ sở có doanh thu cao nhất. |
+| Ngoại lệ | 2a. Không có dữ liệu phát sinh trong kỳ đã chọn: Hiển thị giá trị 0 kèm thông báo chưa có giao dịch. |
+| Hậu điều kiện | Người quản lý nắm rõ tình hình kinh doanh để điều chỉnh chính sách giá và vận hành. |
+
+
+## 3.4. Mô hình hóa hành vi và quy trình xử lý
+
+Để mô tả rõ cách hệ thống vận hành qua từng bước nghiệp vụ và cách các đối tượng phối hợp với nhau, nhóm xây dựng 4 sơ đồ hành vi gồm: sơ đồ hoạt động quy trình đặt phòng – lưu trú, hai sơ đồ tuần tự cho nghiệp vụ đặt phòng và tìm kiếm, cùng sơ đồ chuyển đổi trạng thái.
+
+
+### 3.4.1. Sơ đồ hoạt động quy trình Đặt phòng, Nhận phòng và Trả phòng
+
+Hình 4 chia rõ trách nhiệm thành 3 làn: Khách hàng, Hệ thống LuxStay và Lễ tân/Quản lý. Điểm kiểm soát quan trọng nằm ở nút rẽ nhánh kiểm tra phòng trống trước khi cho phép nhập thông tin đặt phòng, cùng bước tự động chuyển trạng thái phòng sang Đang dọn (Cleaning) ngay sau khi lễ tân hoàn tất Check-out.
+
+
+![Hình 4: Sơ đồ hoạt động quy trình Đặt phòng, Check-in và Check-out](diagrams/fig04_activity_booking.png)
+
+*Hình 4: Sơ đồ hoạt động quy trình Đặt phòng, Check-in và Check-out*
+
+
+### 3.4.2. Sơ đồ tuần tự xử lý Đặt phòng và Tìm kiếm phòng trống
+
+Hình 5 minh họa trình tự trao đổi thông điệp giữa trình duyệt khách hàng, lớp điều khiển đặt phòng, tầng nghiệp vụ, tầng truy cập dữ liệu và SQL Server. Toàn bộ thao tác kiểm tra trùng lịch và ghi mới đơn đặt phòng, hóa đơn được đặt trong một giao dịch cô lập mức Serializable. Nếu hệ thống phát hiện có đơn khác đã chiếm khoảng ngày tương ứng, giao dịch sẽ lập tức hoàn tác (Rollback) và trả về thông báo xung đột lịch để khách chọn lại.
+
+
+![Hình 5: Sơ đồ tuần tự nghiệp vụ Đặt phòng và kiểm soát chống trùng lịch](diagrams/fig05_sequence_booking.png)
+
+*Hình 5: Sơ đồ tuần tự nghiệp vụ Đặt phòng và kiểm soát chống trùng lịch*
+
+Đối với nghiệp vụ tìm kiếm và lọc cơ sở lưu trú (Hình 6), yêu cầu từ giao diện được chuyển qua tầng Repository để xây dựng truy vấn đọc không theo dõi thay đổi (AsNoTracking) kết hợp phân trang ngay tại cơ sở dữ liệu, giúp giảm tải bộ nhớ máy chủ khi nhiều khách hàng cùng tra cứu.
+
+
+![Hình 6: Sơ đồ tuần tự nghiệp vụ Tìm kiếm và Lọc phòng trống](diagrams/fig06_sequence_search.png)
+
+*Hình 6: Sơ đồ tuần tự nghiệp vụ Tìm kiếm và Lọc phòng trống*
+
+
+### 3.4.3. Sơ đồ chuyển đổi trạng thái Đơn đặt phòng và Phòng
+
+Trong vận hành khách sạn – homestay, trạng thái của Đơn đặt phòng và trạng thái vật lý của Phòng luôn gắn kết nhưng có vòng đời riêng biệt. Hình 7 quy định rõ các chuyển trạng thái được phép thực hiện, tránh những lỗi nghiệp vụ như trả phòng khi chưa nhận phòng hoặc giao cho khách một căn đang trong quá trình bảo trì.
+
+
+![Hình 7: Sơ đồ trạng thái vòng đời Đơn đặt phòng (BookingStatus) và Tình trạng phòng (RoomStatus)](diagrams/fig09_state_booking.png)
+
+*Hình 7: Sơ đồ trạng thái vòng đời Đơn đặt phòng (BookingStatus) và Tình trạng phòng (RoomStatus)*
+
+
+## 3.5. Thiết kế kiến trúc tổng thể và sơ đồ lớp phân tích
+
+Hệ thống được thiết kế theo mô hình kiến trúc phân tầng rõ ràng như thể hiện ở Hình 8. Cách tổ chức này tách biệt phần giao diện người dùng và điều phối yêu cầu web (dự án homestayweb) khỏi tầng xử lý nghiệp vụ và tầng truy cập cơ sở dữ liệu (dự án Core.Database). Nhờ giao tiếp thông qua các giao diện trừu tượng (Interfaces) và cơ chế Dependency Injection, việc thay đổi giao diện hay mở rộng thêm API cho ứng dụng di động sẽ không làm ảnh hưởng tới phần lõi dữ liệu.
